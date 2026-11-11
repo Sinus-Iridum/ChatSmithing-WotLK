@@ -1,0 +1,7 @@
+ChatSmithing v1.02.013
+
+- Added a second left-rail emote button for a ChatSmithing custom emote menu.
+- Added roadmap notes for the full Blizzard-style right-click player menu and the
+  future proper Control Center rebuild.
+- Increased the Control Center minimum width and tightened the Appearance
+  resize-handle row so the last button should not leave the visible area.

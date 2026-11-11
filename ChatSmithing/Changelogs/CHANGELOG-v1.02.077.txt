@@ -1,0 +1,4 @@
+ChatSmithing v1.02.077
+
+- Adds an independent Clickable web links option (on by default) under Formatting and
+  /cs urls on|off.

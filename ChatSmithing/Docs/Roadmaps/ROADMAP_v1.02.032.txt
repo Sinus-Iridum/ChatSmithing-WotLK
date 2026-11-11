@@ -1,0 +1,14 @@
+ChatSmithing v1.02.032 notes
+
+Added:
+- Experimental native Blizzard editbox mode: /cs nativeinput on|off. This is off by default.
+- Header button reordering foundation: Alt-click to move left, Shift-Alt-click to move right. Slash fallback: /cs headerbutton friends left.
+- Bottom scroll reminder changed to a small blinking dot rather than persistent blue borders.
+
+Important test target:
+- Enable /cs nativeinput on and test /target, /tar, /assist, /focus from the embedded Blizzard editbox.
+- If this still triggers Blizzard blocked-action behavior, the issue is likely deeper than just the editbox wrapper.
+
+Still planned:
+- True drag/drop header-button ordering instead of Alt-click reorder.
+- More robust native editbox restore/repair controls if the experiment works.

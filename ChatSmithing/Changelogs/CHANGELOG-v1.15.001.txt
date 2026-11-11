@@ -1,0 +1,6 @@
+ChatSmithing v1.15.001
+
+- Added clickable (...) menus for side-column overflow and compact layouts.
+- Removed the global 1,000-bookmark ceiling and the old automatic eviction policy.
+- Made button visibility explicit in Chat buttons: selected controls report Hidden,
+  Visible or Overflow.

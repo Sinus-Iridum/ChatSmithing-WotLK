@@ -1,0 +1,17 @@
+ChatSmithing v1.02.033 notes
+
+This build expands the native Blizzard input experiment and starts true header button docking.
+
+Test focus:
+- /cs nativeinput on should also switch keyboard ownership to Blizzard.
+- The left channel selector should say Mode while Blizzard's native editbox shows Say:/Guild:/etc.
+- Selecting channels through ChatSmithing should update Blizzard's embedded editbox mode.
+- The native editbox should stay visible when idle instead of leaving an empty input slot.
+- /cs headerbutton history dockleft should place the button just after the config glyph.
+- /cs headerbutton history dockright should return it to the right side.
+- Channel selector hover borders should no longer stick yellow after mouse-out.
+
+Still mapped:
+- Cleaner GUI for header button order/dock zones.
+- Further native editbox skinning if Blizzard's built-in prompt still looks too messy.
+- Full custom header module editor later.

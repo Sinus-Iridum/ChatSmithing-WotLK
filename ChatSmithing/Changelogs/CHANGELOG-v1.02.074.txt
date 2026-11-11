@@ -1,0 +1,5 @@
+ChatSmithing v1.02.074
+
+- Added filter actions that copy matches to a Filtered tab or save them to a Stash
+  viewer.
+- Added placement options for Find.

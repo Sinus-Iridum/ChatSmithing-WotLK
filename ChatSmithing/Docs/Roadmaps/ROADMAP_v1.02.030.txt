@@ -1,0 +1,14 @@
+ChatSmithing v1.02.030 notes
+
+Bugfix pass after v1.02.029 live feedback.
+
+Fixed/changed:
+- Channel labels should be clickable again without hover tooltips.
+- /target, /tar, /assist, /focus and similar protected target commands are routed to Blizzard's editbox instead of being forced by addon fallback code.
+- Bottom rail highlight clears using stronger bottom detection.
+- Emote popup layout has wider buttons, more spacing, and shorter language labels.
+- Config glyph #8 is now a quill/scribe glyph instead of star/flare/rune/gear.
+
+Still not certified:
+- Complete hidden/private-server emote coverage.
+- Blizzard default popup re-parenting.

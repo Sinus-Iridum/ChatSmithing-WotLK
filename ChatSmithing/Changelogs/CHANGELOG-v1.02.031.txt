@@ -1,0 +1,4 @@
+ChatSmithing v1.02.031
+
+- Warned when protected commands require native input to avoid blocked-action popups.
+- Compacted the emote menu and added a blinking scroll reminder.

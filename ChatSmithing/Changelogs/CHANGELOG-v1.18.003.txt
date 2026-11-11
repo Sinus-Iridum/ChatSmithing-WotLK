@@ -1,0 +1,5 @@
+ChatSmithing v1.18.003
+
+- Repaired Transcript scroll-child sizing, native scroll-range synchronization.
+- Wheel and scrollbar movement no longer get overridden by unfocused/repeated.
+- Transcript tabs now follow CS main-chat order, including split-container.

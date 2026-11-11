@@ -1,0 +1,5 @@
+ChatSmithing v1.02.022
+
+- Rebuilt the Input Control Center page into cleaner setting rows.
+- Added Prat-style whisper formatting, off by default.
+- Changed in v1.02.022:.

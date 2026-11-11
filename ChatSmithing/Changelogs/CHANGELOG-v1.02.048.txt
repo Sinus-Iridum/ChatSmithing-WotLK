@@ -1,0 +1,4 @@
+ChatSmithing v1.02.048
+
+- Fixed raw placeholders in achievement messages and kept rendered achievement lines
+  when Blizzard chat is hidden.

@@ -1,0 +1,11 @@
+ChatSmithing v1.02.007 roadmap notes
+
+Mapped for later builds:
+- Full Prat/Chatter-style channel color and abbreviation editor.
+- User-selectable channel menu direction: above/below/auto, now scaffolded through /cs channelmenu up|down.
+- Full tab routing editor: per-tab event filters, per-tab colors, per-tab channel mappings, and combat log parity.
+- Header/title top-edge resize: drag the header/gap area upward/downward to grow/shrink the chat from the top, with fallback when header is hidden.
+- Profiles: EEN-style save/copy/import/apply profile system for chat windows, tabs, filters, colors, and layout.
+- TitanPanel plugin support.
+- Modular title/header rows for extra buttons, quick emotes, and macros.
+- Full theme editor for both chat windows and Control Center.

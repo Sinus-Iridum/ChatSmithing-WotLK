@@ -1,0 +1,12 @@
+ChatSmithing v1.02.013 notes
+
+- Adds a ChatSmithing-owned emote / voice emote / macro shortcut menu foundation.
+- Keeps the Blizzard emote menu button, but adds a second rail button for the custom menu.
+- Player name links now use ChatSmithing custom hyperlinks instead of native player links, to improve click reliability in the custom ScrollingMessageFrame.
+- Custom channel selector header was redesigned again.
+- Control Center minimum width was increased and Appearance resize-handle controls were tightened to avoid horizontal clipping.
+
+Roadmap reminder:
+- Full Blizzard-style player right-click menu.
+- Full theme editor and per-Control-Center theme controls.
+- Final complete Control Center rebuild after all core systems exist.

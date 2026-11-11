@@ -1,0 +1,4 @@
+ChatSmithing v1.02.016
+
+- Themed the channel menu and scrollbar, preserved captured message colors, and
+  limited Blizzard chat repair to ChatFrame1.

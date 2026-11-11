@@ -1,0 +1,4 @@
+ChatSmithing v1.02.071
+
+- Added a dedicated Filters page with Quick Watch, a rule list, and controls for
+  matching and alerts.

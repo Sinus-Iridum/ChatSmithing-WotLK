@@ -1,0 +1,17 @@
+ChatSmithing v1.02.056 notes
+
+Color pipeline diagnostics and hardening.
+
+Changed:
+- Added /cs colordebug on|off|last|clear.
+- Added /cs colorlast to inspect the active tab's latest stored message record.
+- Color debug entries record capture/route/reconcile steps, source type, event, AddMessage hex, render hex, RGB source, and a short line preview.
+- Added record-level debug logging without changing the native Blizzard editbox docking path.
+
+Purpose:
+- Future color bugs can be diagnosed from ChatSmithing's own metadata instead of guessing from screenshots.
+- This protects the v1.02.055 green reconciliation path while making the next failures easier to locate.
+
+Protected landmarks:
+- v1.02.040 native Blizzard editbox docking path untouched.
+- v1.02.055 AddMessage/inline body color reconciliation kept.

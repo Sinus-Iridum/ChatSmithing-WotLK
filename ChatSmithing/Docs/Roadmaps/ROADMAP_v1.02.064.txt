@@ -1,0 +1,25 @@
+ChatSmithing v1.02.064 - Link and Player Interaction Polish
+===========================================================
+
+Purpose
+-------
+Harden the link/player interaction layer after v1.02.063 restored standard Blizzard hyperlink delegation.
+
+Implemented
+-----------
+- Standard non-ChatSmithing hyperlinks continue to delegate to Blizzard SetItemRef.
+- Hover tooltips for standard links still use GameTooltip:SetHyperlink when supported.
+- Shift-click link insertion now prefers the editbox with focus before falling back to ChatEdit_InsertLink.
+- Shift-click player names inserts the visible name instead of forcing whisper mode.
+- Player left-click continues to choose the whisper/WIM path.
+- Player right-click continues to delegate to Blizzard's player menu through SetItemRef.
+- Optional hyperlink debug entries are recorded only when /cs colordebug is enabled.
+
+Do-not-touch landmarks preserved
+--------------------------------
+- Native Blizzard editbox protected-command path.
+- WIM bridge.
+- Achievement raw %s suppression/dedupe.
+- Guarded color pipeline and rendered FontString probe.
+- Blizzard emote popup anchoring.
+- Scroll and tab layout.

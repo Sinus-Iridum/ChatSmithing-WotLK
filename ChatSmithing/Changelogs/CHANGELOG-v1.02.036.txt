@@ -1,0 +1,4 @@
+ChatSmithing v1.02.036
+
+- Separated native and custom input modes and kept the input shell visible while
+  Blizzard input is idle.

@@ -1,0 +1,52 @@
+# ChatSmithing v1.10.005 — Blizzard spelling highlights
+
+26 October 2026. WotLK 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+Blizzard spelling feedback has a new renderer. Misspelled words use colored
+text instead of native underlines. The clipped display layer follows the native
+editbox's font, channel-prefix insets, size and cursor changes. It measures rich
+text with the client's font engine, retains links/textures when calculating
+positions and reuses its word labels/measurements. Custom input retains its
+working spelling renderer and shares the existing dictionary/suggestion tools.
+
+The spelling display never inserts formatting codes into the native draft.
+GetText, SetText, selection, Enter, parsing, send functions and native history
+retain their original text path. This gives the requested colored-word feedback
+while preserving native input ownership and protected-command behavior. A chosen
+suggestion still deliberately edits just that word using the established guarded
+replacement action. Native replacements remain unavailable during combat; the
+display itself is read-only. WIM remains a separate owner.
+
+The service discovers active and temporary Blizzard chat editboxes and observes
+native activation, cursor, font, inset, scale and text changes. Native draft
+assistance can now attach to the specific activated box instead of only the
+first static box. A native default-handler observer keeps queued checks working
+when another add-on changes the widget's text script. Native right-click choices
+use the insertion position resolved by the editbox, with a channel-header guard.
+Custom input retains pointer targeting. Stale glyphs disappear immediately on
+text changes and are rechecked after the existing short pause.
+
+Inline spelling marks remains the master switch. Its help explains the two
+editors. Spelling color replaces the old Underline color label and controls the
+native word color as well as custom marks. Blizzard inline owner and the local
+/cs spelling status|check fallback remain available. Automatic preserves active
+Misspelled ownership; ChatSmithing explicitly selects this renderer without
+disabling the other add-on.
+
+Font-measurement failures pause the affected painter once with a useful status
+and Retry inline spelling. Work remains bounded to 4096 draft bytes, the configured
+unknown-word limit and a reusable pool. Cursor movement avoids repeated font/text
+updates when those properties have not changed. Idle dictionary workers sleep.
+
+This updates existing runtime files and adds no TOC entries, so /reload is the
+appropriate activation step for the user's already-loaded v1.10.004 module.
+Fresh installations/new files on the original client still require a full restart.
+Dictionary resources, raw sources, manifests/licenses, unrelated runtime modules,
+personal settings and other add-ons are preserved. No migration is performed.
+
+Client acceptance remains necessary for exact glyph alignment, long-line scrolling,
+selection/keyboard behavior and FPS/taint in WoW. Native cursor coordinates are
+used when available; initial/idle placement has a measured-font fallback. Model
+geometry/CPU tests are not a running-game render or taint test.
+
+Validation: 810/810 staged isolated Lua 5.1 checks pass, retaining all 795 prior cases and adding 15 native-color regressions. The previous underline renderer fails the colored-word baseline case as expected. All 47 Lua files load; 43 settings pages construct; six inert historical fixtures preserve/initialize; 126964 current personal scalar values preserve. Original 30300 formatter comparisons pass 39/39, event registration 58/58 and module cases 12/12. The original native send/history routines receive the exact test text and link payload. The model repaint probe averages 0.613 ms over 1000 repaints, pools 5 visible glyph labels, writes no native text and coalesces 1000 queued edits to 1 scan. These are model CPU/geometry results, not native-game FPS/rendering/taint certification. Source hashes, TOC/XML, unchanged language data/licenses, original history and ZIP CRC/hashes pass. Real-client glyph placement, horizontal scrolling, keyboard selection and taint/FPS acceptance remain.

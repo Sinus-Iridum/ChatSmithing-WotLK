@@ -1,0 +1,5 @@
+ChatSmithing v1.03.001
+
+- Hide tab exclamation marks is off by default: existing ! marks stay visible.
+- Resizing no longer reapplies the font and message-buffer limit on every layout pass.
+- Settings use supported UI glyphs, visible slider tracks and explicitly sized thumbs.

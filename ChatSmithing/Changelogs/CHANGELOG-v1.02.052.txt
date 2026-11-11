@@ -1,0 +1,4 @@
+ChatSmithing v1.02.052
+
+- Stored message source and color data so captured colors survive routing, duplicate
+  filtering, and redraw.

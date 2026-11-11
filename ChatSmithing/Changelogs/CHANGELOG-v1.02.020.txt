@@ -1,0 +1,4 @@
+ChatSmithing v1.02.020
+
+- Added player-name bracket styling and /clear for the current tab.
+- Clarified channel selector labels.

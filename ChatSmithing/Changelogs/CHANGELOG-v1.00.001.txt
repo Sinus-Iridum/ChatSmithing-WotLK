@@ -1,0 +1,5 @@
+ChatSmithing v1.00.001
+
+- Adds /csmith and /chatsmith aliases.
+- Adds PLAYER_LOGIN fallback initialization.
+- Guards resize APIs that may not exist on some 3.3.5a clients.

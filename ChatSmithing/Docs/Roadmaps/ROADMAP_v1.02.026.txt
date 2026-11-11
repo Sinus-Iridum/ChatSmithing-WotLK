@@ -1,0 +1,21 @@
+ChatSmithing v1.02.026 notes
+
+This build adds the first custom label replacement layer for Prat-style formatting without replacing the player hyperlink path.
+
+Added:
+- Format page label override presets.
+- /cs labelpreset compact|minimal|reset.
+- /cs labelset <label> <replacement>.
+- /cs labelclear <label>.
+- Live formatting preview on the Format page.
+
+Examples:
+- /cs labelset guild G
+- /cs labelset raidwarning RW
+- /cs labelclear guild
+
+Still mapped:
+- Editable GUI text boxes for label replacements.
+- Per-channel color editor.
+- Timestamp custom pattern editor.
+- Combat Log module.

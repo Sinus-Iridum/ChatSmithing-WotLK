@@ -1,0 +1,4 @@
+ChatSmithing v1.02.033
+
+- Gave Blizzard keyboard control in native-input mode, synchronized channel selection,
+  and added header button dock zones.

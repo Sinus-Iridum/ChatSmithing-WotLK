@@ -1,0 +1,16 @@
+# ChatSmithing v1.03.003
+
+Based on the exact installed v1.03.002. This release implements the latest resize, five-zone toolbar and emote-menu corrections. Original WotLK 3.3.5a / Interface 30300 / Lua 5.1; author Sinus_Iridum.
+
+- Live resize adaptation is restored and is the default, including existing profiles with no new preference. Chat width/height and wrapping follow the drag each UI frame. Layout requests in the same frame are coalesced; buffered history is not cleared/replayed on every drag update. Each visible view refreshes once at release, retaining its tab, search and read position.
+- Window & layout -> Resize adaptation offers On release. Text stays fixed during the drag inside a real clipping viewport, whose bounds follow the resized window. Shrinking does not let frozen text spill into the input. On release the original chat parents/anchors are restored. Top/corner/edge handles and lost mouse-up use the same completion path.
+- Ctrl+left-drag supports five independent zones: Left, Right, Top Left, Top Center, Top Right. Every zone has its own order; drops support both sides of a button, including after the last button. An insertion line shows the position. Hovering an existing button uses its own zone even when its group extends past a header third. Top Right reads left to right in saved order.
+- Top Center automatically hides the ChatSmithing title while occupied. Moving its last enabled control away restores normal title preference/collision behavior. Header & shortcuts -> Reset all button positions restores default zones/order and keeps custom shortcuts/actions. The same settings page offers zone selection and earlier/later movement.
+- The emote menu again shows Emotes, Voice emotes, and Languages and shortcuts together by default. All entries remain available simultaneously; the complete grid scales to fit smaller screens. Existing shortcuts-first ordering is honored. Chat appearance -> Emote menu layout offers Pages and categories for those who prefer it; changing the option updates an open menu immediately.
+- Existing three-zone settings and old header order/docks remain readable without rewriting their saved values. New placements use five explicit zones. Both layout preferences and all zone orders travel with validated profile exports.
+
+The earlier capture, native source colors, URLs/item tooltip handling, NPC identity, ChatFrame2 classifier, WIM/native protected input, themes, notices, archive and combat view are retained. SavedVariables and other add-ons are not installer targets. Prior archives and the original v074 Git snapshot remain preserved.
+
+Actual game rendering, glyph sizes, focus/secure execution, combined add-ons and resize FPS require in-game acceptance. Live native text reflow still has a drawing cost; this release removes repeated history replay and makes release-only text updating available. Automated operation counts are not an FPS measurement.
+
+Validation for v1.03.003: 326/326 isolated Lua 5.1 regression checks, five preserved inert settings fixtures plus their full-startup checks, 39/39 original 30300 formatter comparisons, all 58 catalog chat events, 16 loaded Lua files, TOC/XML/ZIP CRC/hash checks. Actual in-game acceptance remains pending.

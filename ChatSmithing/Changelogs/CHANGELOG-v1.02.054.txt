@@ -1,0 +1,4 @@
+ChatSmithing v1.02.054
+
+- Updated already captured lines when Blizzard supplies a better color and preserved
+  timestamps during recoloring.

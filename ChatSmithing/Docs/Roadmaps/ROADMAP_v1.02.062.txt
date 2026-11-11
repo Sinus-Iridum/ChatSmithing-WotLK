@@ -1,0 +1,38 @@
+ChatSmithing v1.02.062 - regression safety and link guard
+
+Purpose:
+- Harden the v1.02.061 color-pipeline fix before moving to larger features.
+- Protect hyperlinks from semantic/body recoloring.
+- Make color-debug output more useful without reintroducing debug self-spam.
+
+Implemented:
+- v1.02.061 remains the base.
+- Added CS_HasChatHyperlink guard for |H...|h...|h payloads.
+- Semantic/body recoloring now preserves item, achievement, player, spell, quest, and other chat hyperlinks instead of stripping/rebuilding them.
+- Color debug entries now include a decision field when possible.
+- /cs colorlast now reports color decision/linkGuard metadata.
+- Unsafe white/gray rejections can be logged as rejected/unsafe instead of silently disappearing from the diagnostic story.
+
+Do not touch in this build:
+- Native Blizzard editbox docking.
+- Protected commands such as /tar, /target, /assist, /focus.
+- WIM bridge.
+- Player left/right-click behavior.
+- Achievement dedupe/raw %s suppression.
+- Blizzard emote popup anchoring.
+- Scroll behavior.
+- Config UI layout.
+
+Recommended tests:
+- /played
+- /afk and cancel AFK
+- You are not in a guild/party/raid
+- Warmane green/yellow server broadcasts
+- TitanPanel/ButtonForge addon diagnostics
+- item links
+- achievement links
+- player links left/right click
+- /w Name WIM path
+- /tar, /target, /assist, /focus through native input
+- /cs colordebug last 20
+- /cs colorlast

@@ -1,0 +1,4 @@
+ChatSmithing v1.02.055
+
+- Recovered message-body colors embedded in native text, separately from timestamp
+  colors.

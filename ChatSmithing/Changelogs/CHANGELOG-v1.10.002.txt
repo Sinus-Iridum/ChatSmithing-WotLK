@@ -1,0 +1,5 @@
+ChatSmithing v1.10.002
+
+- Repairs the dictionary allocation path, makes native writing behavior explicit,.
+- Restores the previous selection, sources, tree and main reading state.
+- Bundled root/suggestion data now uses prepared sorted blocks with at most.

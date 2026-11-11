@@ -1,0 +1,8 @@
+ChatSmithing v1.02.001
+
+- Added a small Friends button to the ChatSmithing header showing online friends
+  count.
+- Updated Tabs page wording to clarify that this is still the foundation; full per-tab
+  filters, colors, routing, and detailed tab configuration are upcoming.
+- Hardened Hide Blizzard Chat so default chat tabs/buttons are repeatedly hidden while
+  enabled.

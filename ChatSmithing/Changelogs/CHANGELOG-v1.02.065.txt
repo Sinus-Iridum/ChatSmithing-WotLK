@@ -1,0 +1,4 @@
+ChatSmithing v1.02.065
+
+- Added optional link hover tooltips and cleared them when scrolling, changing tabs,
+  or redrawing.

@@ -1,0 +1,16 @@
+ChatSmithing v1.02.036 notes
+
+Native input clarification build.
+
+Goal:
+- Stop the confusing hybrid state where native Blizzard editbox was still embedded while Keyboard Ownership said ChatSmithing.
+
+Changed:
+- Native input on = Blizzard owns keyboard input.
+- Switching priority away from Blizzard disables native input.
+- A visible shell remains in ChatSmithing when Blizzard's native editbox is idle.
+- ChatSmithing's selector attempts to affect Blizzard native chat mode through fields, attributes, and slash promotion.
+
+Important:
+- Selector-to-Blizzard sync is possible for many normal chat modes, but it is inherently fragile because Blizzard's editbox owns its own chat state.
+- Protected slash commands still belong to the native Blizzard input path.

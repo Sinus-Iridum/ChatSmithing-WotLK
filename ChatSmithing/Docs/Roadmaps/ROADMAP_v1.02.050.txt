@@ -1,0 +1,13 @@
+ChatSmithing v1.02.050 notes
+
+Achievement raw-format suppression hotfix.
+
+Problem:
+- Some WotLK/private-server achievement paths emit both the completed Blizzard line and a raw localized format line like %s has earned the achievement [...].
+- v1.02.049 could still let the raw CS_MIRROR/AddMessage path print before the completed line.
+
+Fix:
+- Raw achievement format strings are now suppressed from every route: event, mirror, direct AddMessage capture, and early mirror flush.
+- They are not allowed to enter achievement dedupe first, so they cannot block the completed rendered line.
+
+Native editbox docking remains untouched.

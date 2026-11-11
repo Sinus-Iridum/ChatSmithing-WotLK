@@ -1,0 +1,4 @@
+ChatSmithing v1.02.045
+
+- Fixed semantic color matching and recolored timestamped message bodies while
+  preserving timestamp colors.

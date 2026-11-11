@@ -1,0 +1,48 @@
+# ChatSmithing v1.10.002
+
+Repairs the dictionary allocation path, makes native writing behavior explicit,
+and refines creating, selecting and merging split-workspace panes.
+
+- Bundled root/suggestion data now uses prepared sorted blocks with at most
+  8,192 bytes per block, instead of expanding hundreds of thousands of runtime
+  word hash entries. Affix conditions share tokens and compact rule records.
+  One active expanded language index is retained. Raw pinned dictionaries,
+  original entries, licenses and notices remain unchanged. A failed index job
+  stops once, releases expanded data and reports a recoverable status; personal
+  corrections still work. Retry selected dictionary rebuilds deliberately.
+- Accent-only variants are ranked first: coracao -> coração, acao -> ação.
+  Automatic suggestions wait for the chosen full dictionary to be ready.
+  Prepared data and runtime imports use explicit separators/byte comparisons,
+  avoiding locale-dependent interpretation of UTF-8 bytes as whitespace or
+  controls. The prepared PT-BR index contains 311,603 distinct normalized roots;
+  312,368 original source entries are retained. This remains supported bounded
+  morphology, not every Hunspell algorithm.
+- With Writing assistant enabled, Correct Blizzard drafts while typing applies
+  the chosen corrections/capitalization after a 0.35-second pause by default.
+  It is independent of the aliases/tokens native-assistance switches. First
+  suggestion chooses dictionary candidates; Personal list uses exact saved
+  typo=replacement pairs; Off leaves spelling alone. Capitalization is separate.
+  Native Enter sends the current draft immediately: pause and review it before
+  sending. The patch does not replace native Enter/send, edit WIM/combat drafts,
+  transform slash commands, or replace a word while its cursor is in the middle.
+  This behavior can be disabled or its pause adjusted on Writing assistant.
+- Inspect current draft chooses the actual native draft in native mode, and
+  gives clear feedback when writing is disabled or no draft exists. Dictionary
+  and capitalization descriptions now distinguish native/custom behavior.
+- A newly split pane becomes selected immediately; an outline shows selection.
+  Main-tab clicks and secondary headers/tabs select their respective panes.
+  The main inspector has one primary pane selector, a name field and access to
+  advanced secondary-pane controls. Creating a floating pane also selects it.
+- Merging offers an explicit neighboring destination, retains its tabs and
+  reading positions and selects the survivor. Main is always retained. Undo
+  restores the previous selection, sources, tree and main reading state. Edge
+  tab drops create a clean destination and keep split+move as one Undo action.
+  Invalid sources and excessive nesting fail without changing the profile.
+
+The allocation error is exercised through the reported failure path and bounded
+index tests; exact native allocator/FPS behavior still needs the actual client.
+Comparable isolated Lua memory measurements and full source-hashed regressions
+are retained with the release. SavedVariables and other add-ons are not written
+by installation tools. Exact v1.10.001 and earlier recovery archives are retained.
+
+Validation: 767/767 isolated Lua 5.1 checks pass, retaining all 752 prior cases and adding 15 pane/writing/index regressions. The focused checks cover native pause correction/capitalization and opt-out, slash/combat/WIM/cursor guards, first-record and UTF-8 coverage, compact allocation/failure recovery, selection/merge/Undo and nesting rejection. All 46 TOC Lua files load; 43 settings pages construct, six historical inert data fixtures preserve and initialize, and 128022 current personal CS scalar values preserve without executing or writing personal Lua. Original formatter comparisons pass 39/39, chat event registration 58/58, optional-module cases 11/11. In the comparable model the full PT-BR retained Lua memory changed from 66.3 MiB to 25.6 MiB (including loaded source/UI state); incremental index growth changed from 56.3 to 7.0 MiB. These are isolated Lua measurements, not WoW FPS/allocator or taint certification. Data provenance/licenses, original history, source fingerprints, TOC/XML, unchanged unrelated assets and ZIP CRC/hashes pass. Native rendering/hit testing, keyboard ordering, real memory limits/FPS and protected/server/raid behavior remain client acceptance tests.

@@ -1,0 +1,10 @@
+ChatSmithing v1.02.028 notes
+
+- Title auto-hide threshold relaxed and made configurable with /cs titlesense low|normal|high or /cs titlewidth <number>.
+- Config glyph #8 changed from rune to a non-square flare glyph.
+- Custom emote hover state now resets on mouse leave instead of leaving yellow borders behind.
+- Emote list reordered by likely player usage, with Blizzard-popup favorites front-loaded, then broader slash emotes.
+- Language detection now tries Blizzard language APIs, faction language, and race language fallback.
+- Added /cs emoteshortcuts top|bottom.
+- Restored channel label clicking without player/channel hover tooltips.
+- Active-tab new-message refresh no longer clears/rebuilds the whole chat when the user is scrolled up; bottom rail gets a highlighted unread/new-message state instead.

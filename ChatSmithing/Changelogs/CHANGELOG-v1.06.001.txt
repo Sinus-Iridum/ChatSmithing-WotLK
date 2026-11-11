@@ -1,0 +1,7 @@
+ChatSmithing v1.06.001
+
+- Achievement, item, spell, quest and player link colors no longer become the whole
+  message's base color.
+- Ctrl+Shift+left-click on Clear reaches the clear-all action.
+- Atlas icon families skip drawing legacy rail shapes that would immediately be
+  hidden.

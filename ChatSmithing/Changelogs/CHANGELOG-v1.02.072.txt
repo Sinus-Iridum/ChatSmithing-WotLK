@@ -1,0 +1,4 @@
+ChatSmithing v1.02.072
+
+- Added filter hit counts, previews, test controls, and an option to hide matching
+  lines.

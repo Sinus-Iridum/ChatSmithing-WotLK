@@ -1,0 +1,39 @@
+ChatSmithing v1.02.067 - Chat search and highlight
+===================================================
+
+Goal
+----
+Add a visible, practical search feature for the active ChatSmithing tab without touching the recent color, hyperlink, WIM, protected-command, achievement, emote, or scroll fixes.
+
+Implemented
+-----------
+- Added a Find header button that opens a compact search panel.
+- Added active-tab search using ChatSmithing's stored message buffers.
+- Added live match counting in the panel.
+- Added Previous / Next navigation.
+- Added Clear and Close controls.
+- Added /cs search and /cs find slash commands.
+- Added /cs search next, /cs search prev, and /cs search clear.
+- Matching lines get a small yellow marker.
+- The active search match gets a stronger marker.
+- Search jumps attempt to scroll the selected match into view while preserving the v1.02.066 scroll-safety behavior.
+
+Safety rules
+------------
+- Does not change color-source decisions.
+- Does not rewrite or strip item, achievement, spell, quest, or player hyperlinks.
+- Does not touch native Blizzard editbox docking or protected-command handling.
+- Does not touch WIM bridge internals.
+- Does not touch achievement dedupe/raw %s suppression.
+- Does not touch emote popup anchoring.
+
+Test focus
+----------
+- /cs search text
+- /cs find text
+- /cs search next
+- /cs search prev
+- /cs search clear
+- Header Find button.
+- Search in General, Guild, System, Whispers, and custom tabs.
+- Confirm item/achievement/player links still click after a search marker is visible.

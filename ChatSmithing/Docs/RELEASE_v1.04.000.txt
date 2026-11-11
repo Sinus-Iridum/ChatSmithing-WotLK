@@ -1,0 +1,25 @@
+# ChatSmithing v1.04.000 — new configuration workspace
+
+Based on exact installed v1.03.003; original World of Warcraft 3.3.5a / Interface 30300 / Lua 5.1. Author Sinus_Iridum.
+
+The entire normal configuration GUI is replaced. Nine expandable navigation groups contain 34 explicitly planned pages. All 450 inventoried original descriptor variants—including dynamic selected-item editors—have an explicit destination. Compact grouped cards use labels directly above/beside controls, two columns when appropriate and one at narrow widths. Text/descriptions no longer occupy a distant left column separated from the control. Settings contrast, opacity and scale remain independent of chat. The selected profile, search, page purpose, selected item and scoped actions are visible.
+
+Real checkboxes, visible sliders with exact number entry, readable dropdowns, color swatches, explicit action buttons, dependency explanations and searchable Advanced sections replace the generic row. Long descriptions appear on hover. Search navigates to and highlights the real setting, including options whose collection is currently empty. Page scroll/selection is remembered. Ordinary settings edits support scoped Undo; reset acts on the current page's settings while retaining items/chat. Destructive actions have explicit confirmation.
+
+Tabs, routes, panes, rules, artwork, shortcuts, profiles, archives, catchers, dictionaries and Copy Stack use named item lists beside their editors, or above them in a narrow window. Large lists reuse a bounded pool of visible buttons. Aliases, substitutions, colors, alt mappings, sticky modes and personal words get typed named-entry editors with draft/apply/cancel rather than normal key=value entry. Data import/export and dictionary word-list import remain available.
+
+The Fonts & text page has a real searchable named font dropdown, per-typeface samples, and a chat-style preview with adjacent size/outline/spacing controls. Built-in fonts work without Prat or SharedMedia. Compatible registered fonts appear, including late registrations; existing custom paths stay preserved under Advanced. Invalid/missing fonts use a cached rendering fallback without overwriting the saved choice. Fonts/media files from the supplied reference add-ons are not redistributed.
+
+Confirmed rescan gaps implemented: selectable/auditionable rule/highlight sounds; optional incoming/outgoing category and named-channel sounds with cooldown (off by default); registered background selection for artwork; GUI access to existing follow-new-messages, detached-search and stash-limit behavior. Restored scrollback stays silent. The original media/sound APIs are used; there is no Retail sound-ID substitution.
+
+The five-zone toolbar editor shows Left, Right, Top Left, Top Center, Top Right, with selected-control placement and drag/reorder insertion. Direct Ctrl+left-drag on chat remains. Top Center title suppression, overflow access and position reset are retained; custom shortcuts are kept by reset. Optional layout highlighting is mouse-transparent and exits cleanly.
+
+The descriptive Friends button, tooltip and manager entry are renamed Friend List. Its top-zone width now survives roster updates; compact F: count mode remains available.
+
+Rescan evidence covers 100 prior runtime/package files, ten supplied ZIPs / 2509 files, 248 indexed owned reference sources and 147 recovered ChatSmithing user messages. See FEATURE_RESCAN.md for confirmed gaps and scope. This is not a claim of literal parity with every bundled library or unrelated system. WIM coexistence and WA/ElvUI configuration/layout roles remain deliberate.
+
+Existing capture, source/native colors, URLs/item tooltips, NPC/ChatFrame2 identity, WIM/native protected input, history/search/read position, live resize/default all-at-once emotes, optional notices/archive/combat view and data-only profiles are retained. Existing values are preserved in six inert settings snapshots. The installer excludes personal SavedVariables, other add-ons and the preserved original archive/Git baseline. Exact v1.03.003 recovery is saved first.
+
+Native rendering, actual glyph sizes, focus/secure execution, taint, combined add-ons and FPS require game acceptance. Layout-review images are drawn from modeled widget bounds, not in-game screenshots. Lua operation tests do not measure actual game FPS.
+
+Validation for v1.04.000: 370/370 isolated Lua 5.1 checks; six inert settings fixtures preserve existing values and fully initialize; 21 TOC-loaded Lua files; 39/39 original 30300 formatter comparisons and all 58 catalog events. TOC/XML/ZIP CRC/path/hash checks pass. Standalone luac is unavailable; Lua 5.1 loads all sources. Layout images are modeled bounds, not game screenshots. Actual game rendering/FPS/protected execution/combined-add-on acceptance remains pending.

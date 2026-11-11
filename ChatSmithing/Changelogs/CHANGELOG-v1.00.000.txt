@@ -1,0 +1,6 @@
+ChatSmithing v1.00.000
+
+- Added custom chat frame with Blizzard Familiar styling.
+- Added multi-row tab dock.
+- Added basic message routing for General, Guild, Whispers, Party, Raid, Loot, System,
+  and Trade tabs.

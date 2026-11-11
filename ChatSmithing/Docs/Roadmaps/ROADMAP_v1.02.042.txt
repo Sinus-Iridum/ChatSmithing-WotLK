@@ -1,0 +1,9 @@
+ChatSmithing v1.02.042 notes
+
+This build fixes the failed color parity pass by changing the priority order:
+
+- System/emote/loot/info colors now use hard Blizzard-like semantic colors before possibly-bad ChatTypeInfo values.
+- AddMessage RGB/inline colors are cached even when a duplicated line is later discarded by event dedupe.
+- Event-rendered system lines can inherit the color Blizzard actually used when AddMessage fired.
+
+Native editbox docking from v1.02.040 remains untouched.

@@ -1,0 +1,4 @@
+ChatSmithing v1.17.001
+
+- Corrected Blizzard chat import to append tabs to the current CS profile.
+- Fixed detection that could report only Main while other native tabs were docked.

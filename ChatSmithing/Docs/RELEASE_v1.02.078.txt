@@ -1,0 +1,11 @@
+ChatSmithing v1.02.078 - Native colors and input spacing
+
+Preserves native green/red and mixed-color system/server notices instead of flattening them to a generic yellow. Native color segments and their reset/base RGB are retained. Actual per-message RGB takes priority over generic FontString samples. Player/item hyperlinks remain opaque, and existing white/gray fallback guards remain in place.
+
+Native editbox spacing now measures the visible channel/whisper header instead of using a fixed channel inset. It follows header changes and scale, and restores previous insets when docking ends. Blizzard retains command handling; use native input for protected commands such as /target.
+
+Validation: 120/120 Lua 5.1 mock checks, complete source loading, XML/TOC checks and ZIP integrity/hash checks. In-game color, layout, secure-command and combined-addon acceptance is pending.
+
+After /reload confirm /cs status shows 1.02.078. Compare green realm announcements and red Event Message notices with native chat. Keep native input on and type after a long numbered-channel header; switch to Guild/Whisper and repeat. Check /target through native input, item/URL links, WIM and hide/restore.
+
+Original v1.02.074 remains untouched. Previous v1.02.077 has a recovery snapshot. Personal SavedVariables and other add-ons were not edited. Interface Reforge remains deferred.

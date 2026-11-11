@@ -1,0 +1,12 @@
+ChatSmithing v1.02.051 notes
+
+Hotfix for two regressions:
+- Raw achievement format suppression was checking the wrong literal string. With plain=true, the code must search for "%s", not "%%s". This is why raw achievement messages still leaked.
+- Server broadcast messages such as the Blackrock weekly event were being colored yellow because generic CHAT_MSG_SYSTEM color won before message-specific detection.
+
+Changed:
+- Corrected raw %s achievement detection in all suppression paths.
+- Single-color event formatting now checks the narrow message-specific color inference before generic event color.
+- Added narrow green fallback for known server-broadcast style lines such as realm-time weekly event messages and create-groups/donation broadcasts.
+
+Native Blizzard editbox docking remains untouched.

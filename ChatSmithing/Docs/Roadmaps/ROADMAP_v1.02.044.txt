@@ -1,0 +1,13 @@
+ChatSmithing v1.02.044 notes
+
+This build fixes the v1.02.043 final-render color mistake.
+
+Root cause:
+- The final renderer was reading the first inline color in a line as the line RGB.
+- The first inline color is often the gray timestamp, so the timestamp color bled into message bodies.
+
+Fix:
+- Do not derive final AddMessage RGB from the first inline color.
+- Let inline |cff...|r markup color the text itself.
+- Use semantic inference for mirrored text emotes/system lines before raw AddMessage RGB.
+- Preserve the v1.02.040 native editbox docking path.

@@ -1,0 +1,14 @@
+ChatSmithing v1.02.037 notes
+
+This build keeps the native Blizzard editbox boundary from v1.02.036, but adds a visual detector.
+
+Added:
+- Native input visual chat-mode detector.
+- The Input Channel selector button now mirrors Blizzard editbox state/color when native mode is on.
+- Detects Blizzard editbox chatType/channelTarget/tellTarget when available.
+- Also detects typed slash prefixes like /y, /g, /p, /raid, /rw, /1, /w Name before or while Blizzard promotes them.
+
+Important:
+- This is visual synchronization only.
+- ChatSmithing still should not pretend it fully controls Blizzard's native editbox.
+- The detector does not focus, reopen, or keep alive Blizzard's editbox, so it should not recreate the movement-key trapping issue.

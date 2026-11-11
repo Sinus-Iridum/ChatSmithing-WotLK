@@ -1,0 +1,43 @@
+# ChatSmithing v1.10.004 — native spelling marks
+
+25 October 2026. WotLK 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+with Writing assistant enabled, English selected and Correction level Off,
+and confirmed /reload had already been performed. Off controls automatic
+replacement; it should still allow manual spelling marks and suggestions.
+
+The previous Automatic owner check disabled CS native marks whenever a global
+Misspelled table existed. That table can survive disabling the add-on or
+removing its input hook. Automatic now checks Misspelled's public enabled/hook
+state. A disabled or unhooked instance permits CS checking. An active owner or
+an integration with unknown state retains conservative ownership. CS never
+enables, disables or alters Misspelled. The screenshot's exact runtime partner
+state cannot be established from images or saved files alone; the overly broad
+gate was reproduced against the preserved old build.
+
+Inline spelling marks, Blizzard inline owner, Inline spelling status and Check
+inline spelling now appear immediately after the master Writing assistant
+switch. Status explains disabled switches, the current checker, dictionary
+indexing/failure, paused checking and the last available mark count. It follows
+the chosen native/custom editor. Use Misspelled dictionary remains a separate
+dictionary-source option. The selector can explicitly choose ChatSmithing.
+
+Right-click lookup now tests the mouse against visible word rectangles, including
+the native channel-prefix inset, frame scale and horizontal clipping. It no
+longer assumes that a right click moved the editbox caret to the clicked word.
+Clicking blank space or the channel header does not open the caret word's menu.
+Hidden marks clear their hit rectangles/count. Existing stale-draft, language,
+combat, WIM and read-only rendering guards remain.
+
+New local fallback commands: /cs spelling status and /cs spelling check. They
+explain ownership/readiness and refresh marks without sending or rewriting a
+draft. Normal Enter/send and capitalization/correction policies are unchanged.
+All dictionaries, language manifests, source notices/licenses, other runtime
+modules and existing personal settings are preserved. Only the inline module
+and core/TOC release metadata change outside documentation.
+
+Native font geometry, right-click behavior and the actual active third-party
+hook state still require the short WoW test in TEST_PLAN.md. Isolated geometry
+and hook-state tests do not certify actual client rendering or taint.
+
+Validation: 795/795 staged isolated Lua 5.1 checks pass, retaining all 786 prior cases and adding nine native-inline regressions. The old disabled-partner ownership case fails against the preserved baseline as expected. All 47 Lua files load, 43 settings pages construct, six historical inert fixtures preserve/initialize, and 127311 current personal scalar values preserve. Original 30300 formatter comparisons pass 39/39, event registration 58/58 and optional module cases 12/12. Source hashes, TOC/XML, original history, unchanged language data/licenses and ZIP CRC/hashes are checked. Actual WoW mark placement, pointer targeting, runtime partner state and taint/FPS acceptance remain pending.

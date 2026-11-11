@@ -1,0 +1,4 @@
+ChatSmithing v1.02.024
+
+- Added a dedicated Format page for timestamps, colors, channel labels, brackets, and
+  whispers.

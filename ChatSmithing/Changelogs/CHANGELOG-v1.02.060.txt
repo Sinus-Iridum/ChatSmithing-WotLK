@@ -1,0 +1,4 @@
+ChatSmithing v1.02.060
+
+- Restored the rendered-color check with safety guards and ignored neutral gray as a
+  source body color.

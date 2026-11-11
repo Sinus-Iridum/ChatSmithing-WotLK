@@ -1,0 +1,27 @@
+# ChatSmithing v1.05.000
+
+20 October 2026. Original World of Warcraft 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+The settings preview now uses the chat formatter and selectable Guild, Channel, Whisper, NPC and System samples. It reflects font, outline, spacing, alignment, name/channel style and the chat palette. Formatting preview, combat view and other settings-launched viewers appear above settings; native panels restore their original layer on closing. Dropdowns use an arrow texture and an opaque popup surface.
+
+Settings use a readable single column by default, capped control widths, collapsible sections and a compact selected-item dropdown. Optional paired controls and the previous side-list item browser remain available under Settings appearance. Ten groups contain 41 focused pages. Existing controls remain mapped and searchable; search recognizes the reference names AF/AutoFlood, AutoInvite, STFU, Peace and CombatLogFix.
+
+Tabs & panes now includes native-style Message categories and Joined channels pages: per-tab receive switches, colors and class-name choices. Receive switches affect future messages; overrides leave original records intact. Native Blizzard chat settings and its full combat filter panel remain directly accessible. Short channel labels handle numbered, named, localized and custom channels; explicit label overrides still take precedence.
+
+Appearance offers ten complete new utility-icon families (160 original geometric symbols across ten TGA atlases) and ten new palettes, for 15 total. Existing symbols remain the default. Each tab can opt into a full/short/letter/icon/icon-and-text label, square dimensions, count/mark preferences and individual colors. Full names remain available in tab settings/tooltips; mixed square sizes reserve enough row height, including side tabs. Friend List wording is retained.
+
+Optional features, all off at the master switch by default:
+- Quiet opposing-faction main-language Say/Yell in sanctuaries, following STFU's purpose.
+- Independent Peace-inspired whisper access: exact allow/block lists; friend, guild and group allowances; contacts you whisper first; GM/DEV pass; bounded session-held messages; optional notification, sound and cooled-down replies. Automatic replies do not authorize senders. Blocked whispers do not become the last reply target or enter normal chat/archive.
+- Normalized duplicate suppression and an original local trainable junk classifier. Training requires wanted and junk examples. Event scope, threshold and review list are configurable; rule refinements add exact event names and negative text/sender/channel predicates.
+- Named timed-message schedules with a deliberate session Start/Stop, interval, destination, send limit, optional immediate start, joined-channel resolution and {player}/{zone}/{invite} tokens. They respect outbound filters, use 255-byte messages and avoid catch-up bursts. Reload/profile switch stops running intent; a loading screen pauses and then delays the next send.
+- AutoInvite-inspired keyword invitations: source/channel scope, matching modes, guild-only and blacklist controls, group/leadership checks, limits, optional raid conversion, cooldowns, session queue, manual queue management, online-friend/guild queuing and optional replies/automatic queue processing.
+- Native combat-feed recovery: manual native-buffer reset, optional damage-versus-event stall observation, combat-end deferral and optional instance transition reset. ChatSmithing retained chat/combat records are kept. This is separate from the already-fixed repurposed ChatFrame2 identification issue.
+
+Dictionary suggestions and vocabulary can inspect either focused editbox. Automatic correction, capitalization and substitutions apply to ChatSmithing's custom send path; Blizzard input keeps its native protected-command/Enter handling.
+
+These are original implementations based on the references' behavior. No Peace/reference Lua, bundled library, font or borrowed icon art is installed. Prat comparison and remaining functional differences are documented in REFERENCE_COMPARISON_v1.05.000.md. This is not a claim of universal feature parity or superiority.
+
+The installer excludes personal SavedVariables and other add-ons and creates an exact v1.04.000 recovery before applying this build. Actual WoW rendering, glyph metrics, input focus/secure state, combined add-ons and game FPS require acceptance in game.
+
+Validation for v1.05.000: 452/452 isolated Lua 5.1 checks; six inert settings fixtures preserve old values and fully initialize; 26 TOC Lua files load. 39/39 original client formatter comparisons and all 58 catalog chat events are covered. Static TOC/XML/path/ZIP CRC/hash checks pass. Standalone luac is unavailable; actual Lua 5.1 source loading passes. Model checks cover 41 pages/three widths, virtual lists, preview/search/frame reuse and resize operations. Model images and CPU counts are not game rendering or FPS tests. Actual game acceptance remains pending.

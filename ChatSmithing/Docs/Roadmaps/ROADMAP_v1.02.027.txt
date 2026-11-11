@@ -1,0 +1,19 @@
+ChatSmithing v1.02.027 notes
+
+This build focuses on polish and safety after the formatting foundation.
+
+Changed:
+- More sensitive header title auto-hide.
+- Non-square rune glyph for config style #8.
+- Themed and screen-clamped custom emote menu.
+- Larger emote/voice-emote list, detected player languages, and extra shortcuts.
+- No player/channel hover explanation tooltips.
+- Player-name left-click also opens WIM through the working bridge.
+- Removed the custom channel hyperlink path that could leak hcschan text.
+- ESC closes the Control Center.
+- Manual scroll-up is respected when new messages arrive.
+
+Still mapped:
+- Full emote command completeness audit against WotLK client data.
+- Better right-side/header button customization.
+- Combat Log module.

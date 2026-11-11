@@ -1,0 +1,1 @@
+v1.05.000 implements the 20-Oct-2026 preview/layering/layout/category/tab/icon/theme/channel reports and optional reference-inspired workflows. Actual game acceptance remains pending. See RELEASE_v1.05.000.txt, TEST_PLAN_v1.05.000.md and REFERENCE_COMPARISON_v1.05.000.md. Preserve original baseline, previous builds, exact recovery, personal settings and other add-ons.

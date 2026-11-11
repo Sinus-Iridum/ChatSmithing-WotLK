@@ -1,0 +1,4 @@
+ChatSmithing v1.02.011
+
+- Added clickable player names and early class detection from GUIDs.
+- Made settings pages scroll and added a tab-reorder lock.

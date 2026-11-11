@@ -1,0 +1,4 @@
+ChatSmithing v1.02.028
+
+- Improved title sensitivity and scroll retention, fixed stuck emote hover highlights,
+  and ordered common emotes first.

@@ -1,0 +1,593 @@
+ChatSmithing for WoW 3.3.5a
+Maintainer: Sinus_Iridum
+GitHub profile: https://github.com/Sinus-Iridum
+Project page: https://github.com/Sinus-Iridum/ChatSmithing-WotLK
+
+v1.18.007
+- Added the full release history and the missing per-version changelogs.
+- Updated the release version and maintainer links.
+
+v1.18.006
+- Added Find to the combat log.
+
+v1.18.005
+- Fixed invisible Blizzard input when Hide Blizzard chat is enabled.
+
+v1.18.004
+- Added Resize from top while locked, off by default, under Layout & buttons.
+- Added searchable option/help and profile validation.
+- Fixed.
+
+v1.18.003
+- Repaired Transcript scroll-child sizing, native scroll-range synchronization.
+- Wheel and scrollbar movement no longer get overridden by unfocused/repeated.
+- Transcript tabs now follow CS main-chat order, including split-container.
+
+v1.18.002
+- Custom editor typing and draft clearing no longer detach unchanged message.
+- Settings-search results now leave hidden section cards and appear in the.
+- Native Blizzard input's checkbox and label are centered together in its row.
+
+v1.18.001
+- Show event names is now labelled Show message type labels, with examples such as.
+
+v1.18.000
+- Release details unavailable.
+
+v1.17.002
+- Fixed text sitting too high in ChatSmithing's own input box.
+
+v1.17.001
+- Corrected Blizzard chat import to append tabs to the current CS profile.
+- Fixed detection that could report only Main while other native tabs were docked.
+
+v1.17.000
+- Added Profiles > Import from Blizzard chat.
+- /cs importblizz preview.
+- /cs importblizz create Native import.
+
+v1.16.002
+- Fixed repeated Say messages turning orange: the old color fallback classified zzzz
+  and common words as emotes, then reused that guess for subsequent identical
+  messages.
+
+v1.16.001
+- Fixed a reproducible emote rendering case: a color reset after an inline-colored.
+
+v1.16.000
+- Release details unavailable.
+
+v1.15.001
+- Added clickable (...) menus for side-column overflow and compact layouts.
+- Removed the global 1,000-bookmark ceiling and the old automatic eviction policy.
+- Made button visibility explicit in Chat buttons: selected controls report Hidden,
+  Visible or Overflow.
+
+v1.15.000
+- Fixed selection of hidden action buttons, including Bookmarks & notes.
+- Added formatted toolbar/restore help explaining the feature, state, click action and
+  placement.
+- Added a per-tab unread display limit, an optional threshold color and a custom limit
+  color.
+
+v1.14.000
+- Added Minimize chat to the normal button zones, visible by default before Clear in
+  the uncustomized top-right ordering.
+- Added searchable message bookmarks and personal notes.
+- Every built-in toolbar action has its own utility glyph.
+
+v1.13.001
+- Release details unavailable.
+
+v1.13.000
+- Add a real Combat Log tab from Tabs & panes > Tabs or Combat view, or /cs combat
+  tab.
+- Combat tabs capture original-client combat events into CS-owned, bounded history.
+- Optional combat-tab saving across reloads is off by default.
+
+v1.12.000
+- Release details unavailable.
+
+v1.11.002
+- Transcript previews the chat's timestamp, player, item/link-label and message
+  colors.
+- Incoming chat is first displayed after the native handlers finish the same event
+  dispatch.
+- The session class cache is capped at 2,048 names.
+
+v1.11.001
+- Transcript previews the chat's timestamp, player, item/link-label and message
+  colors.
+- Incoming chat is first displayed after the native handlers finish the same event
+  dispatch.
+- The session class cache is capped at 2,048 names.
+
+v1.11.000
+- Release details unavailable.
+
+v1.10.008
+- Release details unavailable.
+
+v1.10.007
+- Prevent duplicate actions if older posthooks survive.
+
+v1.10.006
+- Release details unavailable.
+
+v1.10.005
+- Updates when those properties have not changed.
+
+v1.10.004
+- Release details unavailable.
+
+v1.10.003
+- Guard unnamed frame/editbox names, and use ASCII token/trim boundaries that.
+
+v1.10.002
+- Repairs the dictionary allocation path, makes native writing behavior explicit,.
+- Restores the previous selection, sources, tree and main reading state.
+- Bundled root/suggestion data now uses prepared sorted blocks with at most.
+
+v1.10.001
+- Fixes the two reported v1.10.000 original-client failures.
+- Add-ons are never written by the installer.
+- Empty or non-string author GUIDs no longer reach GetPlayerInfoByGUID.
+
+v1.10.000
+- Added nested split containers, draggable dividers, pane merging, floating/docking,
+  pane-local tab strips and cross-pane move/copy/reordering.
+- Added complete pinned upstream EN-US (49,568 roots) and VERO PT-BR (312,368 roots)
+  dictionary/affix data, notices and licenses.
+- Added own achievement completion dates and deliberate Grats links, separate item
+  level/type details, timestamp presets/local-server clock selection, copy timestamp
+  removal, inline-color BBCode and direct URL insertion.
+
+v1.09.000
+- Tab/dropdown scrollbars appear only when content overflows, with a proportional
+  thumb.
+- Emote order now has Alphabetical (default), Commonly used (estimated), and My usage.
+- Personal emote counts stay per character outside profiles, with a
+  64-character-record bound and 1,000,000,000 per-token cap.
+
+v1.08.000
+- Every tab can be deleted, including Guild, General and the last tab.
+- Tab menus, settings rows, dropdown entries, item lists and their scrollbars accept
+  wheel input over their interactive contents.
+- Receive-category and joined-channel switches update capture rules directly.
+
+v1.07.000
+- Added a previewable, selectable Prat 3 settings importer under Profiles.
+- Added DBM chat-link actions, specific suppression-policy compatibility and
+  contextual auto-reply precedence, using public DBM methods/options.
+- Audited both supplied archives and recorded concrete remaining interoperability
+  boundaries, including Ouro_Loot, TriviaBot and independent native/private filters.
+
+v1.06.001
+- Achievement, item, spell, quest and player link colors no longer become the whole
+  message's base color.
+- Ctrl+Shift+left-click on Clear reaches the clear-all action.
+- Atlas icon families skip drawing legacy rail shapes that would immediately be
+  hidden.
+
+v1.06.000
+- Release details unavailable.
+
+v1.05.000
+- Quiet opposing-faction main-language Say/Yell in sanctuaries, following STFU's
+  purpose.
+- Normalized duplicate suppression and an original local trainable junk classifier.
+- Named timed-message schedules with a deliberate session Start/Stop, interval,
+  destination, send limit, optional immediate start, joined-channel resolution and
+  {player}/{zone}/{invite} tokens.
+
+v1.04.000
+- Release details unavailable.
+
+v1.03.003
+- Live resize adaptation is restored and is the default, including existing profiles
+  with no new preference.
+- Window & layout -> Resize adaptation offers On release.
+- Ctrl+left-drag supports five independent zones: Left, Right, Top Left, Top Center,
+  Top Right.
+
+v1.03.002
+- Restored the separate S / clipboard history header button immediately after H /
+  latest sent messages.
+- Added the distinct, default-off server-notice filter under Tabs & routing.
+- Added an optional dedicated combat-log window under Chat panes / Blizzard & add-ons.
+
+v1.03.001
+- Hide tab exclamation marks is off by default: existing ! marks stay visible.
+- Resizing no longer reapplies the font and message-buffer limit on every layout pass.
+- Settings use supported UI glyphs, visible slider tracks and explicitly sized thumbs.
+
+v1.03.000
+- Searchable, resizable settings with scrollable inspectors, real dropdown lists,
+  number fields/sliders, color pickers, independent theme/accent, and a height drawer.
+- Named profiles: create defaults or a copy, per-character selection, export/import,
+  deletion safeguards and recovery of the preceding settings.
+- Multiple chat views: floating windows or horizontal, vertical and grid splits;
+  independent tab/search/scroll position; shared working hyperlinks; up to 16
+  secondary panes.
+
+v1.02.078
+- Release details unavailable.
+
+v1.02.077
+- Adds an independent Clickable web links option (on by default) under Formatting and
+  /cs urls on|off.
+
+v1.02.076
+- Release details unavailable.
+
+v1.02.075
+- Release details unavailable.
+
+v1.02.074
+- Added filter actions that copy matches to a Filtered tab or save them to a Stash
+  viewer.
+- Added placement options for Find.
+
+v1.02.073
+- Added real filter scope enforcement:.
+- Added match modes:.
+- Improved filter list rows so they surface more rule info.
+
+v1.02.072
+- Added filter hit counts, previews, test controls, and an option to hide matching
+  lines.
+
+v1.02.071
+- Added a dedicated Filters page with Quick Watch, a rule list, and controls for
+  matching and alerts.
+
+v1.02.070
+- Added text-based Watch Filters with markers, optional sounds, and alerts for
+  inactive tabs.
+
+v1.02.069
+- Added optional world-click dismissal for emotes and captured messages sent through
+  native input in Sent History.
+- Adjusted Transcript bottom spacing.
+
+v1.02.068
+- Kept the Find panel on screen and improved Transcript search and Escape-to-close for
+  emotes.
+
+v1.02.067
+- Added Find for the active tab with highlighted matches and previous and next
+  controls.
+
+v1.02.066
+- Preserved the reading position when new messages arrive or chat redraws.
+- Unified wheel and scroll-rail handling.
+
+v1.02.065
+- Added optional link hover tooltips and cleared them when scrolling, changing tabs,
+  or redrawing.
+
+v1.02.064
+- Unified link handling and directed shift-clicked links to the edit box with focus.
+
+v1.02.063
+- Restored Blizzard click and hover behavior for item, spell, quest, and other
+  standard links.
+- Added shift-click insertion support.
+
+v1.02.062
+- Protected clickable links during recoloring and improved diagnostics for the color
+  source.
+
+v1.02.061
+- Fixed /played and similar system messages staying white because of uninformative
+  inline color codes.
+
+v1.02.060
+- Restored the rendered-color check with safety guards and ignored neutral gray as a
+  source body color.
+
+v1.02.059
+- Added neutral gray RGB detection so timestamp/scrollback gray does not recolor known
+  yellow Blizzard system messages.
+- Protected standard system lines such as guild/party/raid absence, AFK transitions,
+  and inactivity warnings.
+- Fontstring probe now prefers explicit semantic system yellow over neutral gray,
+  while still allowing real green/yellow/orange rendered colors to win.
+
+v1.02.058
+- Added a delayed source chat-frame FontString color probe for non-player AddMessage
+  lines.
+- Added /cs renderprobe on|off.
+- This targets messages where AddMessage RGB says yellow, but Blizzard/Prat final
+  visible line is recolored afterward.
+
+v1.02.057
+- Sent diagnostic output to Blizzard chat and stopped it from being recaptured in a
+  loop.
+
+v1.02.056
+- Added color-source inspection commands and diagnostics for capturing, routing, and
+  displaying messages.
+
+v1.02.055
+- Recovered message-body colors embedded in native text, separately from timestamp
+  colors.
+
+v1.02.054
+- Updated already captured lines when Blizzard supplies a better color and preserved
+  timestamps during recoloring.
+
+v1.02.053
+- Fixed achievement duplicate detection so different achievements earned by one player
+  remain visible.
+
+v1.02.052
+- Stored message source and color data so captured colors survive routing, duplicate
+  filtering, and redraw.
+
+v1.02.051
+- Fixed literal achievement placeholder detection and improved server broadcast
+  colors.
+
+v1.02.050
+- Filtered raw achievement templates from every capture route before duplicate
+  detection.
+
+v1.02.049
+- Filtered unrendered achievement lines and suppressed duplicate achievement messages.
+
+v1.02.048
+- Fixed raw placeholders in achievement messages and kept rendered achievement lines
+  when Blizzard chat is hidden.
+
+v1.02.047
+- Captured important diagnostics and warnings sent directly to any Blizzard chat
+  frame.
+
+v1.02.046
+- Fixed excessive yellow coloring by prioritizing actual colors supplied by Blizzard
+  and add-ons.
+
+v1.02.045
+- Fixed semantic color matching and recolored timestamped message bodies while
+  preserving timestamp colors.
+
+v1.02.044
+- Fixed timestamp gray coloring the whole line and improved mirrored system and emote
+  colors.
+
+v1.02.043
+- Used stored message colors during immediate display and redraw to fix lines
+  reverting to white.
+
+v1.02.042
+- Fixed system and add-on messages appearing white by restoring event colors and
+  remembering native color values.
+
+v1.02.041
+- Restored Blizzard-style text-emote colors and preserved more colors from direct chat
+  output.
+
+v1.02.040
+- Restored automatic docking using position anchors to avoid edit-box recursion.
+
+v1.02.039
+- Fixed recursive native edit-box docking and made docking explicit.
+
+v1.02.038
+- Docked Blizzard's edit box when it opens or gets focus and kept keyboard ownership
+  with Blizzard in native mode.
+
+v1.02.037
+- Matched the channel selector's label and color to Blizzard's detected input mode.
+
+v1.02.036
+- Separated native and custom input modes and kept the input shell visible while
+  Blizzard input is idle.
+
+v1.02.035
+- Made native input open on demand to fix the edit box reopening after Escape.
+- Added /cs nativeopen.
+
+v1.02.034
+- Added a persistent themed native input shell behind Blizzard's editbox so the input
+  area is not left visually empty when Blizzard hides the actual editbox.
+- Native-input left selector now says Chat instead of Mode.
+- Native input channel switching now sets both Blizzard editbox fields and secure
+  attributes where available.
+
+v1.02.033
+- Gave Blizzard keyboard control in native-input mode, synchronized channel selection,
+  and added header button dock zones.
+
+v1.02.032
+- Added an optional experimental Blizzard edit box for native command handling and
+  improved header-button ordering.
+
+v1.02.031
+- Warned when protected commands require native input to avoid blocked-action popups.
+- Compacted the emote menu and added a blinking scroll reminder.
+
+v1.02.030
+- Fixed channel-link clicks and stale new-message indicators.
+- Added a Blizzard input handoff for protected commands.
+
+v1.02.029
+- Hid the title when it collides with header buttons, restored channel links, and
+  refined emote fit and scroll notices.
+
+v1.02.028
+- Improved title sensitivity and scroll retention, fixed stuck emote hover highlights,
+  and ordered common emotes first.
+
+v1.02.027
+- Expanded the custom emote menu, kept it on screen, and improved title crowding,
+  scroll locking, and links.
+
+v1.02.026
+- Added editable channel labels, compact and minimal presets, and a format preview.
+
+v1.02.025
+- Added bracket styles and compact channel labels such as G and RW.
+
+v1.02.024
+- Added a dedicated Format page for timestamps, colors, channel labels, brackets, and
+  whispers.
+
+v1.02.023
+- Added title visibility controls and automatic hiding when the header is too narrow.
+
+v1.02.022
+- Rebuilt the Input Control Center page into cleaner setting rows.
+- Added Prat-style whisper formatting, off by default.
+- Changed in v1.02.022:.
+
+v1.02.021
+- Quieted channel switching, kept drafts when selecting a whisper target, and improved
+  WIM and clear-command handling.
+
+v1.02.020
+- Added player-name bracket styling and /clear for the current tab.
+- Clarified channel selector labels.
+
+v1.02.019
+- Changed in v1.02.019:.
+
+v1.02.018
+- Restored separate Blizzard and ChatSmithing emote buttons and gave Transcript its
+  own header button.
+- Improved whisper entry and the input border.
+
+v1.02.017
+- Rebuilt Transcript as a scrollable copy viewer and gave the custom emote menu click
+  priority.
+
+v1.02.016
+- Themed the channel menu and scrollbar, preserved captured message colors, and
+  limited Blizzard chat repair to ChatFrame1.
+
+v1.02.015
+- Added /cs blizzrepair for Blizzard chat layouts already damaged by older
+  experimental hide/restore builds.
+- Changed in this pass:.
+- Made long unbroken spam strings much more aggressive about breaking.
+
+v1.02.014
+- Added protection against long unbroken spam strings like @@@@@@@@@@... creating huge
+  gaps.
+- Expanded the custom ChatSmithing emote menu:.
+- Detected player language shortcut when the client exposes it.
+
+v1.02.013
+- Added a second left-rail emote button for a ChatSmithing custom emote menu.
+- Added roadmap notes for the full Blizzard-style right-click player menu and the
+  future proper Control Center rebuild.
+- Increased the Control Center minimum width and tightened the Appearance
+  resize-handle row so the last button should not leave the visible area.
+
+v1.02.012
+- Improved player-link clicks and duplicate message suppression.
+- Fixed scrollbar visibility and appearance spacing.
+
+v1.02.011
+- Added clickable player names and early class detection from GUIDs.
+- Made settings pages scroll and added a tab-reorder lock.
+
+v1.02.010
+- Added drag-to-reorder tabs foundation.
+- Added /cs tabdrag lock and /cs tabdrag unlock.
+- Added basic custom tab creation with /cs tabcreate <name> and a New button in Tabs.
+
+v1.02.009
+- Fixed channel colors so the message body uses its chat color and names stay neutral.
+- Displayed add-on notices in ChatSmithing and improved icons and tab overflow.
+
+v1.02.008
+- Replaced the drawn/makeshift config and rail icons with cleaner Blizzard-style
+  texture icons.
+- Added a stronger active-tab highlight.
+- Added right-click tab menu:.
+
+v1.02.007
+- Updated header and scroll icons, added a Blizzard-style resize handle, and improved
+  message mirroring and channel links.
+
+v1.02.006
+- Added roadmap notes for:.
+- Added/fixed now:.
+- /p , /g , /r , /s , /y , /1 etc. now promote the input channel when you press space,
+  Prat-style.
+
+v1.02.005
+- Added a channel picker menu and reorganized the title and settings controls.
+
+v1.02.004
+- Added custom, Blizzard, and automatic input modes, a channel selector, and timestamp
+  and color controls.
+
+v1.02.003
+- Fixed all three.
+
+v1.02.002
+- Removed the risky FCF_HideChatFrame hiding path.
+- Hide Blizzard Chat now suppresses visibility/mouse state instead of altering
+  Blizzard’s dock layout.
+- Added basic button customization on the Appearance page.
+
+v1.02.001
+- Added a small Friends button to the ChatSmithing header showing online friends
+  count.
+- Updated Tabs page wording to clarify that this is still the foundation; full per-tab
+  filters, colors, routing, and detailed tab configuration are upcoming.
+- Hardened Hide Blizzard Chat so default chat tabs/buttons are repeatedly hidden while
+  enabled.
+
+v1.02.000
+- Added tab naming, visibility, ordering, and sizing controls.
+- Captured messages written directly to Blizzard chat, including early login output.
+
+v1.01.002
+- Adds a bottom-center drawer handle to the Control Center.
+- Drag the drawer up/down to resize the Control Center vertically while keeping the
+  top edge anchored.
+- Saves Control Center width/height in the profile, not only position.
+
+v1.01.001
+- Increased the Control Center's safe minimum height.
+- Compacted the Window page's Exact Geometry section so buttons do not overflow below
+  the panel.
+- Shortened one description line to avoid clipping in the current WotLK bootstrap UI.
+
+v1.01.000
+- Added the in-game Control Center with window, appearance, Blizzard fallback, and
+  help pages.
+- Added the first theme presets.
+
+v1.00.005
+- Made centered messages the default for new profiles.
+
+v1.00.004
+- Added message alignment controls and commands for keeping the chat window on screen.
+
+v1.00.003
+- Rebuilt the foundation as one Lua file loaded directly by the TOC.
+- Adds visible startup diagnostics and /cs status.
+- Adds basic custom chat frame, tabs, input, moving, resizing, and Blizzard chat
+  restore commands.
+
+v1.00.002
+- Moved slash command registration earlier in the TOC.
+- Added /cs status diagnostic command.
+- Added protected command handling and fallback Blizzard chat restore.
+
+v1.00.001
+- Adds /csmith and /chatsmith aliases.
+- Adds PLAYER_LOGIN fallback initialization.
+- Guards resize APIs that may not exist on some 3.3.5a clients.
+
+v1.00.000
+- Added custom chat frame with Blizzard Familiar styling.
+- Added multi-row tab dock.
+- Added basic message routing for General, Guild, Whispers, Party, Raid, Loot, System,
+  and Trade tabs.
+

@@ -1,0 +1,8 @@
+ChatSmithing v1.02.045 notes
+
+Color fix for timestamped Blizzard/Prat mirror lines:
+- v1.02.044 fixed gray poisoning but still skipped semantic coloring when the captured line already had an inline timestamp color.
+- This build detects timestamp + body and applies semantic color to the body only.
+- Also fixes case-sensitive system inference after normalization lowercased the text.
+
+Native docking remains untouched.

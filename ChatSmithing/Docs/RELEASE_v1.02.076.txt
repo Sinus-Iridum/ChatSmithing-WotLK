@@ -1,0 +1,11 @@
+ChatSmithing v1.02.076 - Message capture and restore hotfix
+
+Fixes missing Spy/add-on notices, preserves native/Prat URL hyperlink markup, restores native chat without forcing unused chat windows open, and retains the orange emote body after a linked player name (including Flag of Ownership).
+
+Preserves existing routing, filters, settings, WIM integration, hyperlink handlers and v1.02.075 hardening. Interface Reforge remains deferred.
+
+Validation: 72/72 Lua 5.1 mock regression checks, complete source loading, XML/TOC checks and ZIP integrity/hash checks. In-game acceptance is pending.
+
+After reload, confirm /cs status shows 1.02.076. Compare Spy notices and Twitch links with native chat; click a URL; check Flag of Ownership or /e body color. Close any empty native window already exposed by the old build once, then run /cs hideblizz and /cs restoreblizz twice and check that no extra windows appear. Check a WIM whisper and item link too.
+
+Original v1.02.074 remains the untouched baseline. Previous v1.02.075 is retained as a recovery snapshot. Personal SavedVariables were not edited.

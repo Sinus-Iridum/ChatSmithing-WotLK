@@ -1,0 +1,11 @@
+ChatSmithing v1.02.019 notes
+
+- Renamed the user-facing Transcript UI to Transcript.
+- Added header tooltips to core buttons.
+- Input Channel popup now has a darker background and a Default chat modes category header.
+- Custom numbered channels header is borderless/non-clickable.
+- Config glyph #8 changed to a gear-style drawn icon.
+- Player names no longer use channel color in full-color mode; unknown class fallback remains white.
+- Added a tentative WIM compatibility bridge when /w Name promotes into whisper mode.
+
+Known unresolved: player-name click/right-click still likely requires replacing the ScrollingMessageFrame renderer. Blizzard's native emote popup is anchored to Blizzard's own chat menu button; ChatSmithing's custom menu is the correct path for our own anchored popup.

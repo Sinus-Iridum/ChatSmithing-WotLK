@@ -1,0 +1,19 @@
+ChatSmithing v1.02.065 - Link Hover Tooltip Toggle and Scroll Cleanup
+
+Purpose
+-------
+Add a user-facing toggle for item/spell/quest hover previews and prevent link tooltips from sticking when the chat is scrolled while the cursor is still over a link.
+
+Changes
+-------
+- Added /cs linktooltip on|off.
+- Added aliases: /cs itemtooltip, /cs itemtooltips, /cs hoverlinks.
+- Added a Formatting > Player names and links control row for link hover tooltips.
+- Disabled hover previews no longer affects click behavior; item/achievement/player links remain clickable.
+- Chat link hover tooltips are now explicitly hidden when ChatSmithing scrolls, refreshes messages, or changes active tab.
+- Rail scroll buttons also clear active hyperlink tooltips before scrolling.
+- Hyperlink debug can record tooltip-hide reasons when /cs colordebug is enabled.
+
+Validation
+----------
+- Static syntax check only. No live WotLK client test performed here.

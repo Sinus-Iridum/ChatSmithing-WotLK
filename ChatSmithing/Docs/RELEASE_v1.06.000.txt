@@ -1,0 +1,23 @@
+# ChatSmithing v1.06.000
+
+Addresses the reported frozen menu choices, timestamp samples, native channel label, rough utility icons and Timed Messages layout. Adds configurable toolbar visibility and ten optional actions, keyword-triggered sender blocks, rotating blocker replies and contextual auto reply / do not disturb.
+
+Menus now use an interactive fullscreen-dialog layer, explicit child/button levels and enabled pooled rows. Re-clicking the anchor, outside clicks and Escape still dismiss them. Custom-tab right-click menus now include Delete tab with confirmation; built-in tabs can be hidden.
+
+Standard timestamps and custom date formats share the same bracket/space/color controls. All inline sample pages keep their previews above the scrolling form by default; Settings appearance can turn this off. The icon artwork has stronger consistent strokes and less decoration; icon dimensions fit the button height.
+
+The external native-input channel label reads the client's chatType/tellTarget/channelTarget attributes first and observes changes passively. Enter, secure parsing and send handlers are not replaced. Input & channels has an optional Hide Input Channel with Blizzard input switch, off by default.
+
+Whisper access: the broad stranger guard and keyword sender blocking are independent. With only the keyword rule enabled, other strangers pass until their own message matches a literal configured word/phrase. Session blocks can be reviewed/unblocked; optional persistence saves names only. Existing allow/deny/social exceptions and GM/DEV protection remain. Blocked-message notification and sound are separate opt-ins, both off by default. Reply cooldown accepts 0; at most one reply per incoming occurrence even when several frames receive it. Fixed, cycle and random modes are available; configured lists allow 20 messages of 255 bytes each.
+
+Automation / Auto reply & DND provides a manual busy mode, optional quiet holding, and individual rules for boss combat, any combat, dungeon, raid, arena, battleground, away flag, native DND flag, group and outside instances. First enabled matching rule wins; manual DND takes priority. Replies support {player}, {zone}, {instance} and {boss}. Boss naming requires a suitable observed target/focus unit; it is not guaranteed encounter detection. Duplicate native AFK/DND responses are suppressed by default. All these new active features start off.
+
+Five button zones / Visible buttons can pick and remove controls while retaining their settings and positions. Ten additional actions start hidden: held whispers, keyword-blocked senders, timed messages, stop timed messages, DND, whisper guard, archive, combat view, native chat settings and invitation queue. Existing Ctrl+left-drag/reordering works across all five zones. Custom shortcuts can use the same new actions.
+
+Timed Messages now has a pinned Start / Stop / Stop all / status bar, paired related fields and a wider wrapping message editor. Edits stop that schedule. Oversized UTF-8 messages and line breaks are rejected instead of cutting text mid-character. Schedules still require explicit Start after reload/profile changes.
+
+The new /cs tools reference documents raw commands for these features, including /cs timed stop all and /cs stopmessages for macros. Ctrl+Shift+click on Clear clears every ChatSmithing tab's current buffer and unread markers; the archive and sent history remain. Ordinary Clear still clears just the active tab.
+
+See COMMANDS_v1.06.000.md, TEST_PLAN_v1.06.000.md and API_REVIEW_v1.06.000.md. This candidate needs in-game acceptance for mouse hit testing, rendering, FPS and protected input/taint.
+
+Validation: 504/504 isolated Lua 5.1 checks; 29 TOC Lua files load. Six historical inert settings fixtures preserve old values and initialize. Current personal settings: all 441 existing scalar values preserved and all 42 pages constructed, without executing or changing that file. 39 original-client formatter comparisons and all 58 chat catalog events pass. Model checks show zero new frames after navigation warm-up, zero history clears during 120 preview updates, one rebuild for 100 search changes, and zero message replay during 120 held-resize updates. Static TOC/XML/asset/ZIP/hash checks pass. Standalone luac is unavailable; actual Lua 5.1 source loading passes. Native rendering/mouse hit testing/FPS/protected execution/taint and combined-add-on/server behavior require in-game acceptance.

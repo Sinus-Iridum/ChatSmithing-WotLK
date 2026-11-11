@@ -1,0 +1,12 @@
+# ChatSmithing v1.06.001
+
+Maintenance update for the yellow Global-message regression, Ctrl+Shift+Clear failure, and avoidable work in rendered-color fallback.
+
+- Achievement, item, spell, quest and player link colors no longer become the whole message's base color. Links retain their own colors; the body color resumes after each link.
+- Ctrl+Shift+left-click on Clear reaches the clear-all action. The Ctrl-drag handler previously consumed that press. An actual drag still moves the button without clearing messages. Clear-all empties every current tab buffer and unread count, including hidden tabs; saved archives and sent-message history remain available.
+- Rendered-color fallback waits until a retry is due, caches normalized keys, shares one frame-text snapshot per pass, coalesces duplicate pending lines, and limits attempts to four per pass. Native message colors remain authoritative.
+- Atlas icon families skip drawing legacy rail shapes that would immediately be hidden.
+
+No saved settings are changed by the installer. Existing input ownership, protected commands, features and defaults are preserved. See DIAGNOSIS_v1.06.001.md for the measured hotspot and the limits of the supplied logger report. In-game acceptance remains pending.
+
+Validation: 518/518 isolated Lua 5.1 checks, including full mouse-event sequences and color-probe regressions; all 29 TOC Lua files load. Six historical inert settings fixtures preserve values and initialize. All 576 current personal scalar values are preserved and all 42 pages construct, without executing or writing that file. All 39 original-client formatter comparisons and 58 catalog chat events pass. Model navigation/preview/search/resize checks retain their bounds. Synthetic color-probe waiting work: 112,320 string-substitution calls becomes zero across 60 waiting passes. Due work uses one shared frame scan and a four-attempt budget. These are model counts, not native game FPS. Static TOC/XML/assets/ZIP checks pass. Standalone luac is unavailable; actual Lua 5.1 loading passes. In-game rendering, mouse hit testing, FPS and taint acceptance remain pending.

@@ -1,0 +1,5 @@
+ChatSmithing v1.02.010
+
+- Added drag-to-reorder tabs foundation.
+- Added /cs tabdrag lock and /cs tabdrag unlock.
+- Added basic custom tab creation with /cs tabcreate <name> and a New button in Tabs.

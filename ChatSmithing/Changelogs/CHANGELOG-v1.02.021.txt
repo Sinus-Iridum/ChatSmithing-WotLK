@@ -1,0 +1,4 @@
+ChatSmithing v1.02.021
+
+- Quieted channel switching, kept drafts when selecting a whisper target, and improved
+  WIM and clear-command handling.

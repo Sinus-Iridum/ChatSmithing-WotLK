@@ -1,0 +1,4 @@
+ChatSmithing v1.02.061
+
+- Fixed /played and similar system messages staying white because of uninformative
+  inline color codes.

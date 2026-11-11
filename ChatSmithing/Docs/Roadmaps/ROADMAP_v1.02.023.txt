@@ -1,0 +1,5 @@
+ChatSmithing v1.02.023 notes
+
+- Header title can be shown/hidden with /cs title on|off.
+- Header title auto-hide can be toggled with /cs titleauto on|off. Auto-hide is enabled by default.
+- Config glyph #8 is now an abstract sigil instead of a gear. Legacy /cs configbutton gear maps to the sigil style.

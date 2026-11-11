@@ -1,0 +1,4 @@
+ChatSmithing v1.02.044
+
+- Fixed timestamp gray coloring the whole line and improved mirrored system and emote
+  colors.

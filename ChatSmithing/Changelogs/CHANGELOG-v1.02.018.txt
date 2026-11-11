@@ -1,0 +1,5 @@
+ChatSmithing v1.02.018
+
+- Restored separate Blizzard and ChatSmithing emote buttons and gave Transcript its
+  own header button.
+- Improved whisper entry and the input border.

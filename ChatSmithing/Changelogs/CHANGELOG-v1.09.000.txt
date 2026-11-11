@@ -1,0 +1,7 @@
+ChatSmithing v1.09.000
+
+- Tab/dropdown scrollbars appear only when content overflows, with a proportional
+  thumb.
+- Emote order now has Alphabetical (default), Commonly used (estimated), and My usage.
+- Personal emote counts stay per character outside profiles, with a
+  64-character-record bound and 1,000,000,000 per-token cap.

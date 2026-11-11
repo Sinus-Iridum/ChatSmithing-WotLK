@@ -1,0 +1,7 @@
+ChatSmithing v1.03.003
+
+- Live resize adaptation is restored and is the default, including existing profiles
+  with no new preference.
+- Window & layout -> Resize adaptation offers On release.
+- Ctrl+left-drag supports five independent zones: Left, Right, Top Left, Top Center,
+  Top Right.

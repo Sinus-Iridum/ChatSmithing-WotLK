@@ -1,0 +1,5 @@
+ChatSmithing v1.00.002
+
+- Moved slash command registration earlier in the TOC.
+- Added /cs status diagnostic command.
+- Added protected command handling and fallback Blizzard chat restore.

@@ -1,0 +1,6 @@
+ChatSmithing v1.02.002
+
+- Removed the risky FCF_HideChatFrame hiding path.
+- Hide Blizzard Chat now suppresses visibility/mouse state instead of altering
+  Blizzard’s dock layout.
+- Added basic button customization on the Appearance page.

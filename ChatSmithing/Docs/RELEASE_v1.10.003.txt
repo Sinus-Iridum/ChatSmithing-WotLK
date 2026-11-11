@@ -1,0 +1,54 @@
+# ChatSmithing v1.10.003
+
+25 October 2026. WotLK 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+Typing hello with the Portuguese dictionary could become bello, then Bello.
+The broad automatic first-suggestion replacement caused that change;
+capitalization by itself was not substituting the letter. Broad dictionary
+suggestions now require a deliberate choice. The former First suggestion
+setting is called Accents only; its stored enum remains compatible. It applies
+only a unique eligible accent variant with the same unaccented spelling.
+Personal typo=replacement pairs still apply when their correction mode is on.
+Thus hello becomes Hello with capitalization enabled, while coracao can become
+Coração with PT-BR and Accents only. Ambiguous dictionary guesses stay literal.
+
+Capitalization now runs immediately on typed changes, independently of the
+dictionary timer, in the custom editor and the opted-in native draft service.
+It preserves cursor offsets, hyperlinks, URLs, commands, accented letters,
+quotes and line boundaries. Native combat/WIM/ownership exclusions remain.
+Enter and native send handlers are unchanged. Accent/personal corrections in
+Blizzard drafts still occur after the configured pause; Enter does not wait.
+
+Inline spelling marks underline unknown words in an unsent draft. Right-click
+the word to choose a suggestion, Ignore for the session, or Add to dictionary.
+Marks are separate visual textures; they never inject formatting into a message
+and never send text. Replacements validate the original draft and language and
+change only the selected word. Closed, stale or combat-native drafts are left
+alone. Automatic native ownership defers to Misspelled when it is loaded; an
+explicit owner selector is available. WIM editors remain separate.
+
+Inline scans debounce for 0.15 seconds, process one editor per worker update,
+inspect at most 4096 draft bytes and collect at most 32 unknown words by default.
+Marks and width measurements are bounded/reused; the worker sleeps when idle.
+An unexpected worker error pauses that editor and is shown on the Writing
+assistant page with Retry inline spelling. Ignore is session-only; learned
+words use the existing per-language personal vocabulary, bounded to 5000 words.
+
+The reported Lexicon.lua tonumber failure was reproduced: a missing packed
+bucket such as kn:2 returned zero values, which forwarded no argument into
+tonumber. Missing lookups now return explicit nil and conversion uses a local
+value. Related review fixes make optional Prat import lookup values explicit,
+guard unnamed frame/editbox names, and use ASCII token/trim boundaries that
+preserve UTF-8 accents. Plain-text extraction has an explicit single result.
+
+All prepared dictionary resources, raw sources, manifests, notices and licenses
+remain byte-for-byte identical to v1.10.002. Its compact indexing and split-pane
+creation/selection/merge/Undo behavior are retained. No personal settings are
+executed or rewritten by the build/install tools; migration remains deliberate.
+
+See TEST_PLAN.md for the short client walkthrough and GENERAL_RECHECK.md for
+the review scope, evidence and limitations. Real-client font/scroll geometry,
+right-click caret targeting, keyboard event ordering, FPS/taint and server
+behavior still require WoW acceptance. Model timings do not certify game FPS.
+
+Validation: 786/786 isolated Lua 5.1 checks pass, retaining all 767 prior cases and adding 19 writing/inline/import regressions. All 47 TOC Lua files load; 43 settings pages construct; six historical inert fixtures preserve and initialize; 127779 current personal scalar values preserve without executing or writing personal Lua. Original 30300 formatter comparisons pass 39/39, event registration 58/58, optional module cases 12/12. The source audit inventories all 47 Lua files, with generated language data verified separately by loading and hashes. Model mean CPU time: capitalization of a 256-byte draft 0.550 ms; bounded inline refresh of a 4000-byte draft 4.640 ms. 1000 queued changes coalesce to 1 scan. These are model measurements, not native FPS/rendering/taint certification. Language resources/licenses, original history, TOC/XML and source hashes pass. Real-client acceptance remains pending.

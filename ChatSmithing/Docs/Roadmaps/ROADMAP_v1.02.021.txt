@@ -1,0 +1,10 @@
+ChatSmithing v1.02.021 notes
+
+- Input channel selector no longer prints chat-line notifications when a channel is chosen.
+- Channel popup background made darker again.
+- /clear and /cls are intercepted directly by ChatSmithing input and clear the active tab.
+- Player-name left-click now changes the input target to whisper mode without auto-typing /w and without wiping existing draft text.
+- WIM bridge updated after inspecting WIM 3.3.7: uses GetWhisperWindowByUser/CreateWhisperWindow when available and focuses WIM's message box.
+- Blizzard emote fallback attempts to re-anchor DropDownList1 near the ChatSmithing rail button after opening.
+- Config glyph #8 is drawn again instead of using the ugly gear item texture.
+- Old Transcript documentation wording cleaned away from Transcript/textGrab terminology.

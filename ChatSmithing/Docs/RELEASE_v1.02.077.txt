@@ -1,0 +1,11 @@
+ChatSmithing v1.02.077 - Clickable URLs and general add-on output
+
+Adds an independent Clickable web links option (on by default) under Formatting and /cs urls on|off. HTTP/HTTPS and www links become colored/bracketed and open a selected-text copy window on click. Shift-click inserts the URL into the focused chat input. Works without Prat. Existing history follows the option, while item/player/add-on links retain their handlers.
+
+Captures direct add-on output in all regular native chat windows without an add-on-name or notice-text whitelist. Repairs replaced AddMessage hooks, discovers temporary chat windows and coalesces chained-hook observations while preserving repeated notices. Expands the bounded pending queue for startup bursts. The existing mirror and dedupe settings still apply; combat-log behavior remains separate.
+
+Validation: 97/97 Lua 5.1 mock checks, full source loading, XML/TOC checks and ZIP integrity/hash checks. Installed Lua/XML chat entry-point scan: 11,915 files read, 6,565 matches across 250 add-on folders, no read failures. This is a scoped text scan, not a full semantic audit of every add-on. In-game acceptance is pending.
+
+After /reload confirm /cs status reports 1.02.077. Test a Twitch link and copy window, /cs urls off/on, Spy/AutoPopRelease/other add-on notices, notices routed to another regular native window, a temporary window, a load-on-demand add-on, WIM, item links, emotes and hide/restore.
+
+Original v1.02.074 remains untouched. Previous v1.02.076 has a recovery snapshot. Personal SavedVariables were not edited. Interface Reforge remains deferred.

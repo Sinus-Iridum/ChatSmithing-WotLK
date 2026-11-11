@@ -1,0 +1,4 @@
+ChatSmithing v1.02.043
+
+- Used stored message colors during immediate display and redraw to fix lines
+  reverting to white.

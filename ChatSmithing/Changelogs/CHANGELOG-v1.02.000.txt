@@ -1,0 +1,4 @@
+ChatSmithing v1.02.000
+
+- Added tab naming, visibility, ordering, and sizing controls.
+- Captured messages written directly to Blizzard chat, including early login output.

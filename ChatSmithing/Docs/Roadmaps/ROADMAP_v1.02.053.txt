@@ -1,0 +1,16 @@
+ChatSmithing v1.02.053 notes
+
+Achievement dedupe correction after v1.02.052 metadata pipeline.
+
+Problem:
+- Achievement dedupe used the first bracketed token in a rendered line.
+- In Blizzard/Prat achievement lines, the first bracket is often the player name, not the achievement.
+- That made event/AddMessage dedupe unreliable and could also suppress different achievements from the same player.
+
+Fix:
+- Achievement dedupe now uses the last bracket after the phrase "earned the achievement" as the achievement key.
+- The actor/player is included separately in the dedupe key.
+- Raw %s achievement strings still suppress before display.
+- Dedupe window widened slightly for event/AddMessage ordering delays.
+
+Native editbox docking from v1.02.040 remains untouched.

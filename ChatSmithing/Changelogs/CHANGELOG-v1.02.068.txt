@@ -1,0 +1,4 @@
+ChatSmithing v1.02.068
+
+- Kept the Find panel on screen and improved Transcript search and Escape-to-close for
+  emotes.

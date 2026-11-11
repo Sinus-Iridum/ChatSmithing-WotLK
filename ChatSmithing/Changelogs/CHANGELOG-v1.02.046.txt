@@ -1,0 +1,4 @@
+ChatSmithing v1.02.046
+
+- Fixed excessive yellow coloring by prioritizing actual colors supplied by Blizzard
+  and add-ons.

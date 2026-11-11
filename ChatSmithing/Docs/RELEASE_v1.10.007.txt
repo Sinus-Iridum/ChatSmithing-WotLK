@@ -1,0 +1,42 @@
+# ChatSmithing v1.10.007
+
+27 October 2026. The user confirms native red word coloring in v1.10.006, but
+right-clicking produces no suggestions, including after left-clicking the word.
+This focused update repairs the interaction without replacing native coloring.
+
+Prat's editbox attachment routine explicitly clears or replaces OnMouseDown and
+OnMouseUp. ChatSmithing previously attached mouse observers only once; a later
+replacement could leave text checking active while removing the suggestions
+handler. The service now observes mouse-script replacement and appends its mouse
+handler again, preserving the other add-on's handler. It also checks for missing
+observers on text change, show/focus and native activation. Generation guards
+prevent duplicate actions if older posthooks survive. No per-frame repair poll,
+new window, new setting or alternate fixer button is required.
+
+Native click targeting no longer assumes the insertion point moved on a right
+click. A fitting single-line draft uses the actual font's prefix widths to locate
+the clicked word, even with the caret after trailing whitespace. This is a hidden
+click measurement only; the editbox continues drawing its own colored words.
+Scrolled lines retain native caret lookup rather than estimating a scroll offset.
+Failed optional measurement falls back without stopping spelling. The header is
+excluded. The docked CS-owned native editor also recovers its mouse-enabled state.
+
+The screenshot typo Achivmen previously had no suggested spelling. Manual
+suggestions now allow up to three edits for words of at least six characters,
+within the existing candidate cap; short words retain the two-edit limit.
+Achivmen now offers Achievement. Corrections remain a deliberate menu choice;
+automatic capitalization, accent-only correction and personal replacements are
+unchanged. No automatic arbitrary dictionary replacement was added.
+
+Expected user flow: /reload, type Achivmen plus a space in Blizzard's editbox,
+right-click the red word, then choose Achievement. The chosen word replaces the
+typo in the unsent message. No check button or settings window is needed.
+
+Native display/output cleanup, links, native Enter and the secure parser are
+unchanged. The custom editor, WIM exclusion, Misspelled ownership policy, settings,
+dictionaries/resources/licenses and other add-ons remain. No new Lua/XML source
+file or TOC entry; /reload is sufficient. No computer control, reload or actual
+game message was performed during this update. Native color feedback has user
+confirmation; the repaired real-client suggestion click still needs their retest.
+
+Validation: 846/846 staged isolated Lua 5.1 checks pass: all 832 earlier checks retained unchanged plus 14 menu regressions. The prior build fails 11 of the 14 new cases, including overwritten mouse handlers, trailing-space pointer targeting and the exact screenshot correction. All 47 Lua sources load, 43 settings pages construct, six inert historical fixtures preserve/initialize and 126374 current personal scalar values preserve. Original formatter comparisons 39/39, catalog events 58/58 and module opt-outs 12/12 pass. Native color/output functions and all language resources/licenses are unchanged. ZIP/TOC/XML, source hashes and original archive/Git integrity pass. Standalone luac is unavailable; actual Lua 5.1 loading passed. Installed source will be hash-verified and the 14 focused cases rerun; the full suite is not claimed to run twice. Actual client interaction remains pending.

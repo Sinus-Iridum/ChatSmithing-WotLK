@@ -1,0 +1,4 @@
+ChatSmithing v1.02.041
+
+- Restored Blizzard-style text-emote colors and preserved more colors from direct chat
+  output.

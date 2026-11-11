@@ -1,0 +1,4 @@
+ChatSmithing v1.02.066
+
+- Preserved the reading position when new messages arrive or chat redraws.
+- Unified wheel and scroll-rail handling.

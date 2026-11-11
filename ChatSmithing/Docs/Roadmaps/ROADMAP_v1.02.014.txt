@@ -1,0 +1,8 @@
+ChatSmithing v1.02.014 notes
+
+- Added long unbroken word soft-wrapping so spam such as repeated @ characters cannot create huge vertical gaps.
+- Changed the custom emote rail button to prioritize ChatSmithing's own emote/voice/macro menu.
+- Expanded the custom emote menu with common emotes, voice emotes, macro shortcuts, and a detected player language shortcut when the client exposes GetDefaultLanguage.
+- Increased Control Center width and widened scroll pages.
+- Kept native Blizzard chat frames alive during hide to reduce risk of damaging Blizzard resize/dock behavior.
+- Player hyperlink work continued; right-click player menu remains on the roadmap if native link handling still refuses to fire on some 3.3.5a clients.

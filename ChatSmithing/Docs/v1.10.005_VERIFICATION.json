@@ -1,0 +1,3933 @@
+{
+  "version": "1.10.005",
+  "scope": "isolated Lua 5.1 source-hashed checks; native client acceptance pending",
+  "reports": {
+    "candidate-tests.json": {
+      "source": "[local build reference]",
+      "lua": "Lua 5.1",
+      "stricter_contracts": "unsupported OnArrowPressed rejects GetScript/SetScript/HookScript on EditBox",
+      "lua_files": {
+        "ChatSmithing.lua": "516cc1e8221aee38052206529839a88f7ee2c9944b149f27e8486b60a0747442",
+        "Modules\\Data.lua": "4320772e9d322d3f6082f37f20373ccedc5a2d529a75ecde2191a83da292d7f5",
+        "Modules\\Writing.lua": "e337a80f9f1be1b116e3039380ec5e61b103c66edbecfe2d3408df7f5c47e01a",
+        "Languages\\DefaultLanguages\\enUS.lua": "b6d0475d57fdba572c4724c4866a6c321b52ba478406d6586983c3b5b8502e62",
+        "Languages\\DefaultLanguages\\ptBR.lua": "3d5fc024fada863c75c50cbe81bca34428bb0b300f77b5a57e3b0b5edeae011d",
+        "Modules\\Chat.lua": "029645dc05c1ed873032711d0d0ec27145fd472ddc4d57e33697a75368630154",
+        "Modules\\Workspace.lua": "87dd546f248a6499ec1b441302a234bd485a074b7c0e1241dedaf853a5f329a8",
+        "Modules\\Theme.lua": "dd49a90ae6610b158f82676016c54f69b86407fb03b1b1e4068c461374157ae5",
+        "Modules\\Controls.lua": "92dadfe84c982d80db6c5988417ba1ec5c3b3f111b6a96ef129dd732e1009fa4",
+        "Modules\\Compatibility.lua": "34a293e893fa5ddd4f6eead625ea84ae1548dcb6e776d68ccb3b9b1455da715b",
+        "Modules\\Client.lua": "c16a8591d72480b7b16761b4f85fac5dd651b62e55efef60bc32a0fa4c80ba74",
+        "Modules\\Journal.lua": "b0ebde47d6702e0a14da7af17d8b7434f1e3c70b45ce64f24fce2f31a1f0d983",
+        "Modules\\Options.lua": "a3cf7146011203a446ad97a536e8265e3df241e9e1bb245f9b6eef01a0994ca5",
+        "Modules\\Wishes.lua": "3c697bfad9b2a5dc2de1c4628901c4ded8303e4c0e8bee59a0a471fbc5b39f1f",
+        "Modules\\Emotes.lua": "902dca30b9ca3032a55487b2ae2e824da78e921e8d2a5eaabe1ea58d4a56eca4",
+        "Modules\\Combat.lua": "753d5928738bb7c5711c55ad873846befd8b2e4e92bd3156b182bd5dbe5bda81",
+        "Modules\\Media.lua": "f94ef361551da4ff5122005f47f375f0973ffb74d1306975e8bbb010cb8ff79c",
+        "Modules\\ConfigCatalog.lua": "89d435aee2eb1cc0310d5f991c710c18c8f5ed3fd44e8e3f8341346b91051981",
+        "Modules\\ConfigWidgets.lua": "9119318953f13ca64e10532555e76e0ac584898a644dd6b7ff30d5f1ff969fd7",
+        "Modules\\Config.lua": "168181e93758324831ed5aa2010d445fbe8d8b4faa26d771cf30616090df8456",
+        "Modules\\ConfigEditors.lua": "2e8bb860f6ae8f5446180b98ced56019dbeb6f1203f959735ea0952ee2c7ba66",
+        "Modules\\Presentation.lua": "5ae360e309c7053420f494b2228c6e6651761df9408b7cb0578164e3234f826a",
+        "Modules\\Workflow.lua": "e046589fa04aefa9ce107f63554e66f5d1415e39f981297196f884ea4d46259c",
+        "Modules\\Social.lua": "b7adf07183d0804244378fac38439cecb8ba8fd06e3867ca1ec222e59a2a18b7",
+        "Modules\\NativeSettings.lua": "073cf37151a9c57fe8ae370b5700205d91f3e0f56491c3aca913358448562bcb",
+        "Modules\\ConfigPlus.lua": "cb1a4a5a6cdc5c8e6baff77263404b6ad19fbcc2a9436243016e113c15b0540e",
+        "Modules\\Toolbox.lua": "b801520d98781f13a6c750e6cfe49337b5de6f2c17506c45063fd2a74209c1fc",
+        "Modules\\ConfigTools.lua": "b781b30a3ef8de40c0b6dc27ab2e000dc2db857edcaf8a87c94a21fbccf92729",
+        "Modules\\PratImport.lua": "bf911562e097c8f1751a1681fdd19f73843ce66ec03e84bf68d3517c4a7e9189",
+        "Modules\\Interop.lua": "db0ec3ee66e4c9183e385131dfbbb593d8481abb2d3f9e1190ed07ea68fee1c4",
+        "Modules\\PratOptions.lua": "f70971516f4c842a0ab0d8220b8799f7205d2db7952545048dcb2a615eadafe5",
+        "Modules\\Evolution.lua": "2aed59a469896821a5cd4edf93eeb703e402fde211acf6f9587894b1b3ea4b64",
+        "Modules\\Containers.lua": "021cf185cce23e0b8507e7ee46eca7cd67ba4a2fc599574a157150ad5ea11700",
+        "Modules\\ViewStyles.lua": "84959bcaa5a9e7cebd5485e0bf6c34f6545d7e1e51640351621fbdbae69d7a90",
+        "Modules\\InputPlus.lua": "161011b08686990e088265f3101eeb2322d480702bd5211aa5db6bcd0b4f89ba",
+        "Modules\\Lexicon.lua": "68bdd920d41e1ed34d947969b982ded305a77819bba890296651a4ddc46fd2d3",
+        "Languages\\Lexicons\\enUS.lua": "1d38b97852debd3dd8d5d70454e1568a884537d5fbbed156685fb7d1235b1905",
+        "Languages\\Lexicons\\ptBR.lua": "651af1ec1d554eb90bd1bc99797e4f84b8d60a62791b0d9bcd5fc5672cf0284c",
+        "Modules\\Identity.lua": "4aa168c830a8c7d1cfe356673955e963380acbe2cd5c0700f88efd195a471a9d",
+        "Modules\\FormattingPlus.lua": "947f21aeb2cea9badde85b6806a0447609e3e320f41331c82faa53bac4b0452f",
+        "Modules\\RuleOutputs.lua": "833ae98d153b92b515ac69486c95827bad9ae444d12f970bef7dc5aa55c550db",
+        "Modules\\NativeMemory.lua": "eb099d7d1f6e2e15e03dcea5b5d7f317bfd785279d91f85f81b8feb2004dc033",
+        "Modules\\CombatEngine.lua": "866f21465d529f5e99958befc3981351ab0d89f1f2603e96cfa8b5594dc6007c",
+        "Modules\\InteropPlus.lua": "122a2566f696dd3b898a7d64db1a6146c952fea74964f639315d96d859cc2bb7",
+        "Modules\\ImportEvolution.lua": "94a045f020978b7c905098fc6fee88e24c6458b014d166b04759c4c16a529d3c",
+        "Modules\\InlineWriting.lua": "f0ba0510e206f5253691524346e8955b4ea24a7afe1d86a4be02452d56344914",
+        "Modules\\Validation.lua": "3b259fc48f19e8cfe9659c7b3b48f27d1163f99d0d12dd71cf5326c7a280daa2"
+      },
+      "total": 810,
+      "passed": 810,
+      "tests": [
+        {
+          "name": "query_change_resets_search_selection",
+          "passed": true
+        },
+        {
+          "name": "guid_seed_does_not_skip_initial_roster_build",
+          "passed": true
+        },
+        {
+          "name": "event_before_mirror_retains_rendered_probe",
+          "passed": true
+        },
+        {
+          "name": "existing_clear_alias_keeps_owner",
+          "passed": true
+        },
+        {
+          "name": "protected_aliases_detected_without_execution",
+          "passed": true
+        },
+        {
+          "name": "disabled_native_history_stays_empty",
+          "passed": true
+        },
+        {
+          "name": "repeated_history_hook_install_is_idempotent",
+          "passed": true
+        },
+        {
+          "name": "return_to_bottom_then_tab_switch_keeps_bottom",
+          "passed": true
+        },
+        {
+          "name": "superseded_probe_cannot_recolor_history",
+          "passed": true
+        },
+        {
+          "name": "unsafe_new_capture_clears_old_text_cache",
+          "passed": true
+        },
+        {
+          "name": "search_append_matches_full_refresh",
+          "passed": true
+        },
+        {
+          "name": "input_buttons_do_not_steal_foreign_focus",
+          "passed": true
+        },
+        {
+          "name": "full_startup_and_control_pages",
+          "passed": true
+        },
+        {
+          "name": "search_selection_survives_eviction",
+          "passed": true
+        },
+        {
+          "name": "bottom_cancels_delayed_scroll_restore",
+          "passed": true
+        },
+        {
+          "name": "utf8_long_words_preserved",
+          "passed": true
+        },
+        {
+          "name": "long_hyperlink_display_preserved",
+          "passed": true
+        },
+        {
+          "name": "wrapped_transcript_cursor_geometry",
+          "passed": true
+        },
+        {
+          "name": "emote_normalization",
+          "passed": true
+        },
+        {
+          "name": "existing_channels_preserved",
+          "passed": true
+        },
+        {
+          "name": "emote_send",
+          "passed": true
+        },
+        {
+          "name": "reset_cleans_custom_and_filtered_messages",
+          "passed": true
+        },
+        {
+          "name": "append_filter_search_decorations",
+          "passed": true
+        },
+        {
+          "name": "normal_arrival_does_not_repaint_history",
+          "passed": true
+        },
+        {
+          "name": "message_limit_preserved",
+          "passed": true
+        },
+        {
+          "name": "class_roster_cached_and_invalidated",
+          "passed": true
+        },
+        {
+          "name": "color_reconcile_preserves_older_occurrence",
+          "passed": true
+        },
+        {
+          "name": "direct_message_does_not_recolor_previous_direct",
+          "passed": true
+        },
+        {
+          "name": "probe_targets_exact_occurrence",
+          "passed": true
+        },
+        {
+          "name": "filtered_copy_same_occurrence_color",
+          "passed": true
+        },
+        {
+          "name": "unsafe_gray_white_rejected",
+          "passed": true
+        },
+        {
+          "name": "hyperlinks_preserved_by_reconciliation",
+          "passed": true
+        },
+        {
+          "name": "played_semantic_color",
+          "passed": true
+        },
+        {
+          "name": "color_caches_bounded",
+          "passed": true
+        },
+        {
+          "name": "probe_queue_bounded",
+          "passed": true
+        },
+        {
+          "name": "blizzard_restore_extra_window",
+          "passed": true
+        },
+        {
+          "name": "restore_preserves_hidden_window",
+          "passed": true
+        },
+        {
+          "name": "hide_restore_resnapshots_new_state",
+          "passed": true
+        },
+        {
+          "name": "combat_binding_changes_deferred",
+          "passed": true
+        },
+        {
+          "name": "focused_editbox_releases_capture",
+          "passed": true
+        },
+        {
+          "name": "personal_blizzard_input_priority",
+          "passed": true
+        },
+        {
+          "name": "native_history_posthooks_preserve_send_results",
+          "passed": true
+        },
+        {
+          "name": "native_slash_history_before_clear",
+          "passed": true
+        },
+        {
+          "name": "native_history_later_editbox",
+          "passed": true
+        },
+        {
+          "name": "filter_actions_copy_stash_and_stats",
+          "passed": true
+        },
+        {
+          "name": "filter_page_content_height",
+          "passed": true
+        },
+        {
+          "name": "clear_removes_unread_state",
+          "passed": true
+        },
+        {
+          "name": "identical_events_pair_captures_in_arrival_order",
+          "passed": true
+        },
+        {
+          "name": "url_with_percent_and_query_preserves_payload",
+          "passed": true
+        },
+        {
+          "name": "mirror_policy_upgrade_does_not_stack_hooks",
+          "passed": true
+        },
+        {
+          "name": "spy_timestamped_notice_not_discarded",
+          "passed": true
+        },
+        {
+          "name": "addon_notice_with_player_hyperlink_not_discarded",
+          "passed": true
+        },
+        {
+          "name": "addon_notice_delivered_through_actual_frame_hook",
+          "passed": true
+        },
+        {
+          "name": "notice_not_lost_to_short_raw_substring",
+          "passed": true
+        },
+        {
+          "name": "new_event_not_lost_to_past_notice_substring",
+          "passed": true
+        },
+        {
+          "name": "emote_body_keeps_orange_after_name_link",
+          "passed": true
+        },
+        {
+          "name": "flag_ownership_direct_player_link_uses_rgb_body",
+          "passed": true
+        },
+        {
+          "name": "system_hyperlink_reconciles_without_destroying_payload",
+          "passed": true
+        },
+        {
+          "name": "prat_twitch_url_markup_merged_once",
+          "passed": true
+        },
+        {
+          "name": "prat_url_queue_pairs_mirror_before_event",
+          "passed": true
+        },
+        {
+          "name": "prat_url_queue_pairs_event_before_mirror",
+          "passed": true
+        },
+        {
+          "name": "url_merge_does_not_replace_inside_other_hyperlink",
+          "passed": true
+        },
+        {
+          "name": "url_hyperlink_click_delegates_to_existing_handler",
+          "passed": true
+        },
+        {
+          "name": "identical_addon_lines_same_frame_are_separate_occurrences",
+          "passed": true
+        },
+        {
+          "name": "same_notice_across_frames_is_not_duplicated",
+          "passed": true
+        },
+        {
+          "name": "restore_never_calls_show_on_unused_chat_slots",
+          "passed": true
+        },
+        {
+          "name": "restore_without_snapshot_does_not_show_native_editboxes",
+          "passed": true
+        },
+        {
+          "name": "restore_leaves_blizzard_live_docked_selection_alone",
+          "passed": true
+        },
+        {
+          "name": "filtered_url_copy_retains_same_markup",
+          "passed": true
+        },
+        {
+          "name": "blocked_chat_does_not_leak_through_rich_mirror",
+          "passed": true
+        },
+        {
+          "name": "url_works_without_prat_or_native_capture",
+          "passed": true
+        },
+        {
+          "name": "url_setting_toggles_existing_history",
+          "passed": true
+        },
+        {
+          "name": "url_click_opens_own_copy_window",
+          "passed": true
+        },
+        {
+          "name": "url_shift_click_inserts_into_focused_chat",
+          "passed": true
+        },
+        {
+          "name": "url_percent_payload_is_literal",
+          "passed": true
+        },
+        {
+          "name": "url_ignores_item_payload_label_and_texture",
+          "passed": true
+        },
+        {
+          "name": "url_keeps_body_color_after_link",
+          "passed": true
+        },
+        {
+          "name": "url_handles_case_www_punctuation_and_balanced_path",
+          "passed": true
+        },
+        {
+          "name": "url_avoids_double_brackets_and_double_linking",
+          "passed": true
+        },
+        {
+          "name": "prat_url_render_uses_own_copy_handler",
+          "passed": true
+        },
+        {
+          "name": "url_option_independent_of_tooltips_and_color_mode",
+          "passed": true
+        },
+        {
+          "name": "unknown_addon_notice_in_nondefault_chat_is_captured",
+          "passed": true
+        },
+        {
+          "name": "nondefault_notice_keeps_unknown_link_and_color",
+          "passed": true
+        },
+        {
+          "name": "late_addmessage_replacement_is_rehooked_on_addon_load",
+          "passed": true
+        },
+        {
+          "name": "late_addmessage_replacement_is_rehooked_by_watcher",
+          "passed": true
+        },
+        {
+          "name": "chained_hooks_keep_one_copy_and_rich_url",
+          "passed": true
+        },
+        {
+          "name": "chained_hooks_preserve_repeated_identical_notices",
+          "passed": true
+        },
+        {
+          "name": "temporary_chat_outside_static_range_is_captured",
+          "passed": true
+        },
+        {
+          "name": "native_chat_list_discovers_later_frames",
+          "passed": true
+        },
+        {
+          "name": "combat_log_does_not_flood_regular_chat",
+          "passed": true
+        },
+        {
+          "name": "mirror_off_is_respected_on_all_regular_frames",
+          "passed": true
+        },
+        {
+          "name": "registration_is_idempotent_after_method_restore",
+          "passed": true
+        },
+        {
+          "name": "startup_burst_within_history_limit_not_truncated",
+          "passed": true
+        },
+        {
+          "name": "external_chat_filters_are_not_invoked_again",
+          "passed": true
+        },
+        {
+          "name": "url_setting_control_changes_option",
+          "passed": true
+        },
+        {
+          "name": "actual_green_addmessage_rgb_outranks_generic_yellow_region",
+          "passed": true
+        },
+        {
+          "name": "direct_red_addmessage_rgb_outranks_generic_yellow_region",
+          "passed": true
+        },
+        {
+          "name": "uppercase_and_translucent_source_markup_is_preserved",
+          "passed": true
+        },
+        {
+          "name": "green_broadcast_markup_wins_over_yellow_system_rgb",
+          "passed": true
+        },
+        {
+          "name": "red_event_markup_wins_over_yellow_system_rgb",
+          "passed": true
+        },
+        {
+          "name": "mixed_native_notice_keeps_every_color_and_reset_base",
+          "passed": true
+        },
+        {
+          "name": "direct_notice_keeps_source_segments_before_filters",
+          "passed": true
+        },
+        {
+          "name": "later_whole_line_probe_cannot_flatten_native_segments",
+          "passed": true
+        },
+        {
+          "name": "native_segments_preserve_item_payload_and_class_name",
+          "passed": true
+        },
+        {
+          "name": "inline_link_class_color_is_not_body_color",
+          "passed": true
+        },
+        {
+          "name": "native_white_base_can_reset_colored_addon_notice",
+          "passed": true
+        },
+        {
+          "name": "yellow_away_messages_remain_yellow",
+          "passed": true
+        },
+        {
+          "name": "same_text_occurrences_keep_distinct_native_segments",
+          "passed": true
+        },
+        {
+          "name": "filtered_copy_follows_captured_native_segments_once",
+          "passed": true
+        },
+        {
+          "name": "native_channel_inset_measures_actual_long_header",
+          "passed": true
+        },
+        {
+          "name": "native_inset_updates_when_header_text_changes",
+          "passed": true
+        },
+        {
+          "name": "native_header_scale_is_respected",
+          "passed": true
+        },
+        {
+          "name": "native_hidden_header_does_not_reserve_invisible_text",
+          "passed": true
+        },
+        {
+          "name": "native_missing_header_keeps_client_computed_inset",
+          "passed": true
+        },
+        {
+          "name": "native_styling_keeps_enter_handler_text_focus_and_parent",
+          "passed": true
+        },
+        {
+          "name": "native_restore_recovers_prior_insets",
+          "passed": true
+        },
+        {
+          "name": "native_watcher_never_opens_hidden_input",
+          "passed": true
+        },
+        {
+          "name": "protected_custom_target_still_requires_native_ownership",
+          "passed": true
+        },
+        {
+          "name": "live_writing_badge_is_debounced_and_does_not_edit_draft",
+          "passed": true
+        },
+        {
+          "name": "resize_edges_respect_lock_and_visibility",
+          "passed": true
+        },
+        {
+          "name": "panic_restore_closes_secondary_views_and_cancels_queue",
+          "passed": true
+        },
+        {
+          "name": "profile_import_non_table_payload_returns_error",
+          "passed": true
+        },
+        {
+          "name": "profile_switch_preserves_previous_hide_preference_and_backup",
+          "passed": true
+        },
+        {
+          "name": "native_explicit_color_override_changes_display_only",
+          "passed": true
+        },
+        {
+          "name": "addon_traffic_diagnostics_are_opt_in_and_rate_limited",
+          "passed": true
+        },
+        {
+          "name": "channel_color_memory_is_keyed_by_name",
+          "passed": true
+        },
+        {
+          "name": "incoming_messages_do_not_steal_filter_editor_focus",
+          "passed": true
+        },
+        {
+          "name": "spelling_suggestion_changes_editor_before_apply_and_keeps_native_draft",
+          "passed": true
+        },
+        {
+          "name": "color_picker_applies_and_cancel_restores_color",
+          "passed": true
+        },
+        {
+          "name": "profile_import_rejects_malformed_dynamic_objects",
+          "passed": true
+        },
+        {
+          "name": "profile_import_accepts_complete_workspace_and_keeps_code_inert",
+          "passed": true
+        },
+        {
+          "name": "profile_switch_removes_previous_profile_custom_dictionary",
+          "passed": true
+        },
+        {
+          "name": "profile_switch_cancels_queued_sends",
+          "passed": true
+        },
+        {
+          "name": "dictionary_cache_avoids_rebuilding_unchanged_lists",
+          "passed": true
+        },
+        {
+          "name": "hyperlink_split_keeps_space_before_and_after_link",
+          "passed": true
+        },
+        {
+          "name": "rewrites_never_change_color_escape_sequences",
+          "passed": true
+        },
+        {
+          "name": "late_native_markup_keeps_filter_rewrite_and_one_hit",
+          "passed": true
+        },
+        {
+          "name": "tab_all_categories_off_means_unrestricted",
+          "passed": true
+        },
+        {
+          "name": "hidden_tab_still_supplies_its_independent_pane",
+          "passed": true
+        },
+        {
+          "name": "tab_inspector_changes_names_order_and_visibility",
+          "passed": true
+        },
+        {
+          "name": "vertical_and_bottom_tab_positions_load_and_reflow",
+          "passed": true
+        },
+        {
+          "name": "native_input_option_uses_original_ownership_rules",
+          "passed": true
+        },
+        {
+          "name": "blocked_custom_input_keeps_the_draft",
+          "passed": true
+        },
+        {
+          "name": "header_shortcuts_wrap_and_offer_overflow",
+          "passed": true
+        },
+        {
+          "name": "native_sticky_restores_only_values_it_owned",
+          "passed": true
+        },
+        {
+          "name": "item_and_spell_icons_keep_payload_unchanged",
+          "passed": true
+        },
+        {
+          "name": "invite_keyword_links_are_explicit_click_actions",
+          "passed": true
+        },
+        {
+          "name": "broker_registers_without_bundling_or_overwriting_libraries",
+          "passed": true
+        },
+        {
+          "name": "bubble_styling_recognizes_native_texture_and_restores_state",
+          "passed": true
+        },
+        {
+          "name": "keybinding_tab_navigation_wraps",
+          "passed": true
+        },
+        {
+          "name": "settings_rows_expand_for_long_descriptions",
+          "passed": true
+        },
+        {
+          "name": "profile_export_dictionary_roundtrip_with_thousands_of_words",
+          "passed": true
+        },
+        {
+          "name": "startup_full_initialize_and_all_settings_pages",
+          "passed": true
+        },
+        {
+          "name": "profile_character_mapping_survives_reload",
+          "passed": true
+        },
+        {
+          "name": "profile_copy_is_independent_and_default_protected",
+          "passed": true
+        },
+        {
+          "name": "profile_export_roundtrip_and_excludes_captured_text",
+          "passed": true
+        },
+        {
+          "name": "profile_import_validates_nested_types_before_commit",
+          "passed": true
+        },
+        {
+          "name": "profile_switch_in_combat_changes_nothing",
+          "passed": true
+        },
+        {
+          "name": "codec_rejects_code_trailing_duplicate_and_truncated_data",
+          "passed": true
+        },
+        {
+          "name": "codec_nested_false_unicode_and_delimiters_roundtrip",
+          "passed": true
+        },
+        {
+          "name": "codec_rejects_cycles_and_oversize",
+          "passed": true
+        },
+        {
+          "name": "clipboard_dedupes_bounds_and_remains_session_only",
+          "passed": true
+        },
+        {
+          "name": "saved_history_excludes_whispers_and_restores_routes",
+          "passed": true
+        },
+        {
+          "name": "saved_history_keeps_native_color_segments",
+          "passed": true
+        },
+        {
+          "name": "writing_personal_corrections_keep_links_urls_and_caps",
+          "passed": true
+        },
+        {
+          "name": "writing_ptbr_utf8_and_dictionary_import",
+          "passed": true
+        },
+        {
+          "name": "writing_capitalization_and_off_preserve_draft",
+          "passed": true
+        },
+        {
+          "name": "learned_word_retains_default_vocabulary_on_reload",
+          "passed": true
+        },
+        {
+          "name": "writing_check_skips_hyperlinks_and_web_addresses",
+          "passed": true
+        },
+        {
+          "name": "misspelled_adapter_does_not_replace_hooks",
+          "passed": true
+        },
+        {
+          "name": "alias_expansion_and_cycle_block",
+          "passed": true
+        },
+        {
+          "name": "substitutions_writing_and_filters_apply_before_send",
+          "passed": true
+        },
+        {
+          "name": "outbound_block_does_not_send_and_counts_once",
+          "passed": true
+        },
+        {
+          "name": "group_routing_detects_battleground_raid_party",
+          "passed": true
+        },
+        {
+          "name": "long_split_preserves_utf8_and_atomic_hyperlinks",
+          "passed": true
+        },
+        {
+          "name": "queue_cancellation_and_ordered_send",
+          "passed": true
+        },
+        {
+          "name": "oversized_unsplit_message_is_rejected_before_send",
+          "passed": true
+        },
+        {
+          "name": "inbound_outbound_filters_are_separate_and_pattern_errors_contained",
+          "passed": true
+        },
+        {
+          "name": "rewrite_preserves_hyperlink_payloads",
+          "passed": true
+        },
+        {
+          "name": "custom_tab_routing_exclusions_and_category",
+          "passed": true
+        },
+        {
+          "name": "tab_server_filter_is_independent_of_watch_rules",
+          "passed": true
+        },
+        {
+          "name": "duplicate_tab_has_independent_config_shared_occurrences",
+          "passed": true
+        },
+        {
+          "name": "pane_secondary_history_search_and_unread_position",
+          "passed": true
+        },
+        {
+          "name": "three_pane_grid_uses_owned_frames_and_delete_preserves_tabs",
+          "passed": true
+        },
+        {
+          "name": "panel_is_declarative_mouse_transparent_and_anchored",
+          "passed": true
+        },
+        {
+          "name": "header_command_prefills_never_executes",
+          "passed": true
+        },
+        {
+          "name": "mentions_mark_and_cooldown_without_repainting_source",
+          "passed": true
+        },
+        {
+          "name": "name_display_preserves_whisper_link_identity",
+          "passed": true
+        },
+        {
+          "name": "native_wim_click_keeps_wim_focus",
+          "passed": true
+        },
+        {
+          "name": "wim_bridge_can_be_disabled",
+          "passed": true
+        },
+        {
+          "name": "logging_restores_only_owned_state",
+          "passed": true
+        },
+        {
+          "name": "settings_search_finds_new_and_existing_options",
+          "passed": true
+        },
+        {
+          "name": "settings_no_ten_filter_limit",
+          "passed": true
+        },
+        {
+          "name": "settings_profile_import_editor_applies_only_valid_data",
+          "passed": true
+        },
+        {
+          "name": "native_input_font_and_height_restored_after_docking",
+          "passed": true
+        },
+        {
+          "name": "pane_scroll_limit_changes_rebuild_without_dropping_history",
+          "passed": true
+        },
+        {
+          "name": "scaled_pane_position_roundtrip_uses_parent_coordinates",
+          "passed": true
+        },
+        {
+          "name": "repurposed_chatframe2_false_classifier_keeps_messages",
+          "passed": true
+        },
+        {
+          "name": "native_combat_classifier_is_authoritative_for_other_frames",
+          "passed": true
+        },
+        {
+          "name": "combat_index_fallback_only_without_usable_classifier",
+          "passed": true
+        },
+        {
+          "name": "archive_does_not_treat_repurposed_chatframe2_as_combat",
+          "passed": true
+        },
+        {
+          "name": "npc_speakers_are_plain_text_in_every_native_npc_chat_type",
+          "passed": true
+        },
+        {
+          "name": "retained_npc_player_links_and_raw_templates_are_reformatted",
+          "passed": true
+        },
+        {
+          "name": "body_name_color_preserves_links_and_current_body_color",
+          "passed": true
+        },
+        {
+          "name": "self_name_brackets_are_optional_and_do_not_touch_hyperlinks",
+          "passed": true
+        },
+        {
+          "name": "unknown_and_random_name_colors_are_stable_and_configurable",
+          "passed": true
+        },
+        {
+          "name": "retained_level_and_raid_icon_use_known_roster_data",
+          "passed": true
+        },
+        {
+          "name": "private_bnet_types_stay_out_of_saved_scrollback",
+          "passed": true
+        },
+        {
+          "name": "archive_captures_rendered_combat_only_when_enabled",
+          "passed": true
+        },
+        {
+          "name": "archived_session_dividers_are_bounded_and_pause_resumes_session",
+          "passed": true
+        },
+        {
+          "name": "native_filter_functions_are_not_called_by_custom_formatter",
+          "passed": true
+        },
+        {
+          "name": "resize_does_not_reapply_destructive_font_or_limit",
+          "passed": true
+        },
+        {
+          "name": "resize_retains_tab_search_and_read_position",
+          "passed": true
+        },
+        {
+          "name": "font_change_keeps_new_font_after_repaint",
+          "passed": true
+        },
+        {
+          "name": "npc_template_completes_and_native_line_merges_once",
+          "passed": true
+        },
+        {
+          "name": "npc_percent_literal_and_player_percent_stay_intact",
+          "passed": true
+        },
+        {
+          "name": "npc_multiple_names_and_malformed_template_are_safe",
+          "passed": true
+        },
+        {
+          "name": "template_repeated_occurrences_remain_distinct",
+          "passed": true
+        },
+        {
+          "name": "settings_sliders_have_visible_track_and_explicit_thumb",
+          "passed": true
+        },
+        {
+          "name": "control_labels_use_supported_glyphs",
+          "passed": true
+        },
+        {
+          "name": "title_centered_in_first_header_row",
+          "passed": true
+        },
+        {
+          "name": "whole_frame_scale_keeps_layout_size_and_scales_children",
+          "passed": true
+        },
+        {
+          "name": "scaled_geometry_roundtrip_uses_parent_coordinates",
+          "passed": true
+        },
+        {
+          "name": "native_input_scale_restores_original_parent_scale",
+          "passed": true
+        },
+        {
+          "name": "native_scale_option_defers_in_combat",
+          "passed": true
+        },
+        {
+          "name": "missing_controls_indicator_is_optional_and_excludes_disabled_rail",
+          "passed": true
+        },
+        {
+          "name": "hidden_controls_remain_usable_from_indicator",
+          "passed": true
+        },
+        {
+          "name": "notification_exclamation_default_and_opt_out_keep_counts",
+          "passed": true
+        },
+        {
+          "name": "short_tab_names_keep_notification_option",
+          "passed": true
+        },
+        {
+          "name": "transcript_has_inset_clipped_viewport",
+          "passed": true
+        },
+        {
+          "name": "background_link_merge_keeps_chat_item_tooltip",
+          "passed": true
+        },
+        {
+          "name": "chat_refresh_does_not_close_inventory_tooltip",
+          "passed": true
+        },
+        {
+          "name": "url_copy_window_uses_blue_settings_palette",
+          "passed": true
+        },
+        {
+          "name": "retained_player_brackets_update_without_mutating_source",
+          "passed": true
+        },
+        {
+          "name": "custom_player_brackets_and_color_keep_hyperlink_payload",
+          "passed": true
+        },
+        {
+          "name": "name_completion_cycles_speakers_and_preserves_other_text",
+          "passed": true
+        },
+        {
+          "name": "channel_notice_is_localized_and_preserves_channel_metadata",
+          "passed": true
+        },
+        {
+          "name": "bnet_whisper_uses_native_payload_and_private_routing",
+          "passed": true
+        },
+        {
+          "name": "extra_original_events_registered_without_chat_addon_leak",
+          "passed": true
+        },
+        {
+          "name": "archive_allocates_nothing_when_disabled",
+          "passed": true
+        },
+        {
+          "name": "archive_survives_independent_of_tab_scrollback_and_disabled_tabs",
+          "passed": true
+        },
+        {
+          "name": "archive_captures_each_occurrence_once_across_tabs_and_native_mirror",
+          "passed": true
+        },
+        {
+          "name": "archive_private_default_covers_bnet_and_normal_whispers",
+          "passed": true
+        },
+        {
+          "name": "archive_updates_late_source_colors",
+          "passed": true
+        },
+        {
+          "name": "archive_pause_per_log_and_global_keep_existing_text",
+          "passed": true
+        },
+        {
+          "name": "archive_retention_is_bounded_across_catchers",
+          "passed": true
+        },
+        {
+          "name": "archive_exclusions_and_filtered_capture_are_explicit",
+          "passed": true
+        },
+        {
+          "name": "archive_text_is_outside_profile_exports",
+          "passed": true
+        },
+        {
+          "name": "archive_per_character_saved_logs_remain_available_after_restart",
+          "passed": true
+        },
+        {
+          "name": "archive_window_and_options_open_without_enabling_recording",
+          "passed": true
+        },
+        {
+          "name": "temporarily_hidden_controls_keep_their_order_when_other_buttons_move",
+          "passed": true
+        },
+        {
+          "name": "ctrl_drag_escape_works_while_editbox_keeps_focus",
+          "passed": true
+        },
+        {
+          "name": "tooltip_buttons_keep_custom_hover_colors",
+          "passed": true
+        },
+        {
+          "name": "multirow_top_dock_exposes_actions_that_overflow_one_row",
+          "passed": true
+        },
+        {
+          "name": "title_uses_collision_detection_with_adjustable_padding",
+          "passed": true
+        },
+        {
+          "name": "channel_selector_color_is_not_overwritten_by_chrome_palette",
+          "passed": true
+        },
+        {
+          "name": "clipboard_history_default_position_follows_sent_history",
+          "passed": true
+        },
+        {
+          "name": "combat_font_and_retention_changes_keep_visible_history",
+          "passed": true
+        },
+        {
+          "name": "dropdown_reclick_toggles_and_other_anchor_replaces",
+          "passed": true
+        },
+        {
+          "name": "dropdown_outside_click_closes_without_consuming_world",
+          "passed": true
+        },
+        {
+          "name": "dropdown_clicking_its_descendant_keeps_selection_live",
+          "passed": true
+        },
+        {
+          "name": "sent_history_escape_registered_and_no_keyboard_takeover",
+          "passed": true
+        },
+        {
+          "name": "hidden_controls_popup_reclick_world_and_escape_close",
+          "passed": true
+        },
+        {
+          "name": "resize_drag_has_no_history_rebuild_until_release",
+          "passed": true
+        },
+        {
+          "name": "resize_top_and_lost_release_finish_once",
+          "passed": true
+        },
+        {
+          "name": "locked_resize_never_starts",
+          "passed": true
+        },
+        {
+          "name": "every_toolbar_control_moves_across_three_docks",
+          "passed": true
+        },
+        {
+          "name": "both_side_rails_and_header_coexist_with_side_tabs",
+          "passed": true
+        },
+        {
+          "name": "moving_control_before_another_persists_order",
+          "passed": true
+        },
+        {
+          "name": "ctrl_drag_moves_but_does_not_activate_control",
+          "passed": true
+        },
+        {
+          "name": "ordinary_click_still_works_and_alt_no_longer_reorders",
+          "passed": true
+        },
+        {
+          "name": "drag_escape_cancels_and_outside_drop_keeps_layout",
+          "passed": true
+        },
+        {
+          "name": "control_docks_roundtrip_profile_and_validate_bad_data",
+          "passed": true
+        },
+        {
+          "name": "side_header_button_restores_full_width_on_top",
+          "passed": true
+        },
+        {
+          "name": "disabled_rail_really_hides_reparented_controls",
+          "passed": true
+        },
+        {
+          "name": "hidden_header_keeps_explicit_side_utilities_available",
+          "passed": true
+        },
+        {
+          "name": "blue_theme_covers_button_text_icon_border_hover_and_scroll_bottom",
+          "passed": true
+        },
+        {
+          "name": "independent_button_palette_and_source_colors_survive_theme_changes",
+          "passed": true
+        },
+        {
+          "name": "theme_refresh_keeps_selected_and_unread_tab_styles",
+          "passed": true
+        },
+        {
+          "name": "all_palette_options_and_dock_manager_are_searchable",
+          "passed": true
+        },
+        {
+          "name": "notice_filter_is_off_by_default_and_restores_buffer_on_disable",
+          "passed": true
+        },
+        {
+          "name": "notice_filter_never_matches_guild_or_player_channels",
+          "passed": true
+        },
+        {
+          "name": "notice_phrases_exceptions_and_per_tab_selection_are_independent",
+          "passed": true
+        },
+        {
+          "name": "notice_hidden_from_search_copy_and_panes_but_retained_in_source",
+          "passed": true
+        },
+        {
+          "name": "late_native_green_reconciliation_applies_notice_filter",
+          "passed": true
+        },
+        {
+          "name": "notice_catalog_is_bounded_and_deduplicates_observations",
+          "passed": true
+        },
+        {
+          "name": "full_original_emote_catalog_and_voice_tokens_available",
+          "passed": true
+        },
+        {
+          "name": "client_localized_emote_catalog_has_priority_over_fallback",
+          "passed": true
+        },
+        {
+          "name": "all_emote_pages_are_reachable_without_overflow",
+          "passed": true
+        },
+        {
+          "name": "emote_escape_and_optional_world_closing_work",
+          "passed": true
+        },
+        {
+          "name": "languages_come_only_from_client_and_use_real_input_language",
+          "passed": true
+        },
+        {
+          "name": "language_disappearing_is_not_sent_as_a_stale_choice",
+          "passed": true
+        },
+        {
+          "name": "copy_stack_has_dedicated_shortcut_separate_from_sent_history",
+          "passed": true
+        },
+        {
+          "name": "combat_view_uses_only_true_combat_source_and_retains_native_colors",
+          "passed": true
+        },
+        {
+          "name": "combat_capture_is_opt_in_bounded_and_does_not_move_native_frames",
+          "passed": true
+        },
+        {
+          "name": "combat_presets_and_native_config_delegate_once",
+          "passed": true
+        },
+        {
+          "name": "hovering_button_uses_its_group_when_it_extends_past_header_third",
+          "passed": true
+        },
+        {
+          "name": "live_resize_is_default_and_reflows_both_axes_while_held",
+          "passed": true
+        },
+        {
+          "name": "live_resize_coalesces_requests_once_per_frame_without_delay",
+          "passed": true
+        },
+        {
+          "name": "release_resize_uses_clipping_viewport_and_restores_parent",
+          "passed": true
+        },
+        {
+          "name": "release_resize_pane_clipping_and_lost_release_restore_all_views",
+          "passed": true
+        },
+        {
+          "name": "resize_mode_change_during_drag_restores_live_anchors",
+          "passed": true
+        },
+        {
+          "name": "five_zone_drop_targets_include_scaled_pointer_and_overlays",
+          "passed": true
+        },
+        {
+          "name": "five_zone_ordering_accepts_every_permutation_and_both_ends",
+          "passed": true
+        },
+        {
+          "name": "pointer_insertion_can_prepend_append_and_place_between_buttons",
+          "passed": true
+        },
+        {
+          "name": "top_center_hides_title_and_emptying_restores_saved_preference",
+          "passed": true
+        },
+        {
+          "name": "reset_all_positions_restores_defaults_and_keeps_custom_actions",
+          "passed": true
+        },
+        {
+          "name": "legacy_top_order_is_preserved_without_overwriting_stored_values",
+          "passed": true
+        },
+        {
+          "name": "three_top_groups_never_overlap_or_reverse_when_wrapping",
+          "passed": true
+        },
+        {
+          "name": "new_layout_options_profile_roundtrip_and_invalid_values_rejected",
+          "passed": true
+        },
+        {
+          "name": "all_at_once_emote_menu_is_default_with_every_section_visible",
+          "passed": true
+        },
+        {
+          "name": "full_emote_menu_keeps_every_button_inside_small_and_large_screens",
+          "passed": true
+        },
+        {
+          "name": "emote_menu_shortcuts_first_option_reorders_whole_sections",
+          "passed": true
+        },
+        {
+          "name": "emote_layout_switch_rerenders_open_menu_and_reuses_button_pool",
+          "passed": true
+        },
+        {
+          "name": "all_emote_button_callbacks_keep_language_emote_and_command_actions",
+          "passed": true
+        },
+        {
+          "name": "new_resize_emote_and_five_zone_settings_are_searchable",
+          "passed": true
+        },
+        {
+          "name": "config_speaking_language_updates_native_editbox_as_well_as_custom_input",
+          "passed": true
+        },
+        {
+          "name": "config_personal_word_disable_and_removal_refresh_dictionary_cache",
+          "passed": true
+        },
+        {
+          "name": "config_case_variant_font_paths_keep_readable_name_and_selected_marker",
+          "passed": true
+        },
+        {
+          "name": "media_restored_scrollback_and_plain_startup_text_never_play_channel_alerts",
+          "passed": true
+        },
+        {
+          "name": "config_zone_dropdown_refreshes_visual_zone_lists_immediately",
+          "passed": true
+        },
+        {
+          "name": "config_every_dynamic_control_has_an_explicit_planned_destination",
+          "passed": true
+        },
+        {
+          "name": "config_all_34_pages_render_at_narrow_and_wide_width_without_card_leaks",
+          "passed": true
+        },
+        {
+          "name": "config_font_is_a_named_dropdown_not_a_required_path_field",
+          "passed": true
+        },
+        {
+          "name": "config_font_select_applies_without_typing_and_can_be_undone",
+          "passed": true
+        },
+        {
+          "name": "config_font_custom_path_is_preserved_and_optional_under_advanced",
+          "passed": true
+        },
+        {
+          "name": "config_missing_font_uses_cached_fallback_without_rewriting_preference",
+          "passed": true
+        },
+        {
+          "name": "config_sharedmedia_fonts_and_late_registration_are_discovered_without_prat",
+          "passed": true
+        },
+        {
+          "name": "config_font_dropdown_virtualizes_searches_and_reaches_last_entry",
+          "passed": true
+        },
+        {
+          "name": "config_checkboxes_are_tick_controls_with_adjacent_labels",
+          "passed": true
+        },
+        {
+          "name": "config_numeric_slider_previews_then_commits_once_at_mouse_release",
+          "passed": true
+        },
+        {
+          "name": "config_typing_retains_focus_and_escaped_draft_does_not_apply",
+          "passed": true
+        },
+        {
+          "name": "config_dependency_changes_update_controls_without_rebuilding_page",
+          "passed": true
+        },
+        {
+          "name": "config_search_navigates_to_real_control_and_highlights_it",
+          "passed": true
+        },
+        {
+          "name": "config_search_finds_editor_options_even_before_item_creation",
+          "passed": true
+        },
+        {
+          "name": "config_collections_select_correct_item_and_keep_other_items_unchanged",
+          "passed": true
+        },
+        {
+          "name": "config_collection_lists_virtualize_large_rule_sets_and_reach_last",
+          "passed": true
+        },
+        {
+          "name": "config_undo_is_scoped_to_settings_and_does_not_restore_message_buffers",
+          "passed": true
+        },
+        {
+          "name": "config_reset_page_does_not_delete_items_or_run_actions",
+          "passed": true
+        },
+        {
+          "name": "config_delete_action_waits_for_specific_confirmation",
+          "passed": true
+        },
+        {
+          "name": "config_settings_fit_small_screen_without_changing_saved_scale",
+          "passed": true
+        },
+        {
+          "name": "config_group_navigation_and_per_page_scroll_are_preserved",
+          "passed": true
+        },
+        {
+          "name": "config_close_cleans_search_layout_updates_and_input_focus",
+          "passed": true
+        },
+        {
+          "name": "config_five_zone_editor_lists_every_control_and_preserves_independent_orders",
+          "passed": true
+        },
+        {
+          "name": "config_five_zone_drag_can_drop_after_last_item",
+          "passed": true
+        },
+        {
+          "name": "config_layout_mode_highlights_do_not_capture_world_mouse_and_escape_cleans",
+          "passed": true
+        },
+        {
+          "name": "config_map_editor_changes_are_drafts_until_apply_and_cancel_discards",
+          "passed": true
+        },
+        {
+          "name": "config_map_editor_refuses_duplicate_rename_and_keeps_original",
+          "passed": true
+        },
+        {
+          "name": "config_message_color_map_normalizes_keys_without_raw_syntax",
+          "passed": true
+        },
+        {
+          "name": "config_boolean_map_retains_false_values_and_uppercase_sticky_modes",
+          "passed": true
+        },
+        {
+          "name": "config_new_scroll_search_stash_controls_connect_to_existing_values",
+          "passed": true
+        },
+        {
+          "name": "media_sounds_default_off_and_watch_sound_uses_selected_value",
+          "passed": true
+        },
+        {
+          "name": "media_channel_sound_plays_once_for_shared_record_across_tabs_and_cooldown",
+          "passed": true
+        },
+        {
+          "name": "media_channel_sounds_distinguish_own_outgoing_and_incoming_categories",
+          "passed": true
+        },
+        {
+          "name": "media_named_channel_overrides_generic_and_monsters_stay_silent",
+          "passed": true
+        },
+        {
+          "name": "media_sound_preview_does_not_send_chat_or_enable_recording",
+          "passed": true
+        },
+        {
+          "name": "media_sound_settings_roundtrip_and_reject_bad_types_and_unbounded_maps",
+          "passed": true
+        },
+        {
+          "name": "friend_list_descriptive_name_and_canonical_top_width_survive_roster_refresh",
+          "passed": true
+        },
+        {
+          "name": "workflow_new_features_are_off_and_no_timer_runs_or_sends",
+          "passed": true
+        },
+        {
+          "name": "workflow_native_filter_off_returns_no_replacement_arguments",
+          "passed": true
+        },
+        {
+          "name": "workflow_native_filters_registered_once_after_repeated_apply",
+          "passed": true
+        },
+        {
+          "name": "sanctuary_filter_only_opposing_language_say_yell",
+          "passed": true
+        },
+        {
+          "name": "sanctuary_horde_and_localized_languages",
+          "passed": true
+        },
+        {
+          "name": "sanctuary_policy_blocks_native_and_custom_once_without_sending",
+          "passed": true
+        },
+        {
+          "name": "privacy_allow_deny_precedence_gm_self_and_unknown",
+          "passed": true
+        },
+        {
+          "name": "privacy_live_friends_guild_and_group_allowances",
+          "passed": true
+        },
+        {
+          "name": "privacy_exact_realm_names_do_not_trust_foreign_matching_name",
+          "passed": true
+        },
+        {
+          "name": "privacy_manual_outgoing_trust_is_optional_and_session_only",
+          "passed": true
+        },
+        {
+          "name": "privacy_blocked_whispers_not_in_chat_or_archive_and_dedup_count",
+          "passed": true
+        },
+        {
+          "name": "privacy_replies_are_opt_in_cooldown_and_never_authorize_recipient",
+          "passed": true
+        },
+        {
+          "name": "privacy_held_list_is_bounded_and_limits_are_enforced",
+          "passed": true
+        },
+        {
+          "name": "privacy_switch_profile_clears_session_contacts_and_held_messages",
+          "passed": true
+        },
+        {
+          "name": "spam_duplicate_normalization_first_pass_and_time_window",
+          "passed": true
+        },
+        {
+          "name": "spam_duplicate_author_and_event_scopes_are_independent",
+          "passed": true
+        },
+        {
+          "name": "spam_model_requires_wanted_and_junk_and_recognized_words",
+          "passed": true
+        },
+        {
+          "name": "spam_training_words_bounded_and_does_not_send",
+          "passed": true
+        },
+        {
+          "name": "spam_classifier_disabled_keeps_trained_messages",
+          "passed": true
+        },
+        {
+          "name": "rules_new_event_and_exclusion_predicates_preserve_original_matching",
+          "passed": true
+        },
+        {
+          "name": "sender_enable_or_apply_does_not_start_or_send",
+          "passed": true
+        },
+        {
+          "name": "sender_start_respects_delay_then_uses_selected_chat_kind",
+          "passed": true
+        },
+        {
+          "name": "sender_immediate_limit_and_late_ticks_never_burst",
+          "passed": true
+        },
+        {
+          "name": "sender_rejects_empty_long_commands_and_unknown_destinations",
+          "passed": true
+        },
+        {
+          "name": "sender_resolves_joined_channel_at_send_time_and_recovers_when_rejoined",
+          "passed": true
+        },
+        {
+          "name": "sender_obeys_outbound_filter_and_never_bypasses_block",
+          "passed": true
+        },
+        {
+          "name": "sender_edit_or_profile_change_stops_active_schedule",
+          "passed": true
+        },
+        {
+          "name": "invites_keywords_exact_word_and_contains",
+          "passed": true
+        },
+        {
+          "name": "invites_disabled_never_invites_or_replies",
+          "passed": true
+        },
+        {
+          "name": "invites_source_scope_guild_and_blacklist",
+          "passed": true
+        },
+        {
+          "name": "invites_player_cooldown_and_full_group_queue_deduplicate",
+          "passed": true
+        },
+        {
+          "name": "invites_does_not_exceed_party_cap_without_raid_conversion",
+          "passed": true
+        },
+        {
+          "name": "invites_auto_raid_waits_for_conversion_before_inviting",
+          "passed": true
+        },
+        {
+          "name": "invites_queue_waits_for_permission_and_processes_when_slot_opens",
+          "passed": true
+        },
+        {
+          "name": "invites_combat_and_raid_leadership_restrictions",
+          "passed": true
+        },
+        {
+          "name": "combat_manual_recovery_keeps_chat_and_dedicated_records",
+          "passed": true
+        },
+        {
+          "name": "combat_no_recovery_for_idle_or_healthy_feed",
+          "passed": true
+        },
+        {
+          "name": "combat_stall_waits_for_end_and_throttles_recovery",
+          "passed": true
+        },
+        {
+          "name": "combat_recovery_api_absence_or_error_is_contained",
+          "passed": true
+        },
+        {
+          "name": "combat_instance_recovery_only_on_changed_type_when_opted_in",
+          "passed": true
+        },
+        {
+          "name": "categories_receive_switches_preserve_inheritance_and_explicit_false",
+          "passed": true
+        },
+        {
+          "name": "categories_native_channel_notices_distinct_from_joined_channel_chat",
+          "passed": true
+        },
+        {
+          "name": "categories_joined_channel_colors_are_independent_per_tab_and_do_not_mutate_record",
+          "passed": true
+        },
+        {
+          "name": "categories_joined_channel_name_keys_ignore_index_and_zone",
+          "passed": true
+        },
+        {
+          "name": "categories_class_name_choice_does_not_change_npc_or_player_payload",
+          "passed": true
+        },
+        {
+          "name": "categories_matrix_buttons_change_the_selected_tab_only",
+          "passed": true
+        },
+        {
+          "name": "categories_explicit_color_applies_to_system_event_without_overwriting_source",
+          "passed": true
+        },
+        {
+          "name": "short_channels_handles_named_numbered_localized_and_custom_channels",
+          "passed": true
+        },
+        {
+          "name": "short_channel_override_still_takes_precedence",
+          "passed": true
+        },
+        {
+          "name": "preview_scenario_buttons_change_rendered_content_and_keep_history_clean",
+          "passed": true
+        },
+        {
+          "name": "preview_outline_alignment_spacing_theme_and_short_names_are_live",
+          "passed": true
+        },
+        {
+          "name": "preview_popout_and_combat_view_open_above_settings",
+          "passed": true
+        },
+        {
+          "name": "native_combat_configuration_uses_real_source_id_and_restores_layer",
+          "passed": true
+        },
+        {
+          "name": "dropdown_uses_texture_arrow_and_opaque_popup_surface",
+          "passed": true
+        },
+        {
+          "name": "forms_single_column_default_collapsible_and_paired_option",
+          "passed": true
+        },
+        {
+          "name": "icons_ten_families_have_all_utility_glyphs_and_revert_cleanly",
+          "passed": true
+        },
+        {
+          "name": "icons_gallery_click_selects_family_and_keeps_rail_actions",
+          "passed": true
+        },
+        {
+          "name": "themes_ten_new_palettes_available_to_chat_and_settings",
+          "passed": true
+        },
+        {
+          "name": "tabs_letter_square_icon_count_and_tooltip_keep_full_name",
+          "passed": true
+        },
+        {
+          "name": "tabs_mixed_square_sizes_wrap_without_vertical_overlap",
+          "passed": true
+        },
+        {
+          "name": "tabs_reset_appearance_keeps_name_routing_and_history",
+          "passed": true
+        },
+        {
+          "name": "new_profile_settings_roundtrip_preserves_maps_model_jobs_and_tab_style",
+          "passed": true
+        },
+        {
+          "name": "new_profile_validation_rejects_bad_policy_maps_jobs_models_and_icons",
+          "passed": true
+        },
+        {
+          "name": "new_all_pages_have_valid_controls_in_three_widths",
+          "passed": true
+        },
+        {
+          "name": "sender_loading_transition_pauses_and_resumes_without_catchup",
+          "passed": true
+        },
+        {
+          "name": "sender_templates_expand_before_outbound_validation",
+          "passed": true
+        },
+        {
+          "name": "sender_identifier_collision_is_avoided_when_imported_counter_is_old",
+          "passed": true
+        },
+        {
+          "name": "invites_pending_raid_conversion_finishes_without_automatic_wait_queue",
+          "passed": true
+        },
+        {
+          "name": "invites_queue_friends_is_data_only_when_master_is_off",
+          "passed": true
+        },
+        {
+          "name": "category_receive_off_is_not_reintroduced_by_native_addmessage",
+          "passed": true
+        },
+        {
+          "name": "category_builtin_event_aliases_follow_native_groups",
+          "passed": true
+        },
+        {
+          "name": "blocked_whisper_does_not_become_last_reply_target",
+          "passed": true
+        },
+        {
+          "name": "other_config_child_windows_are_foregrounded",
+          "passed": true
+        },
+        {
+          "name": "threshold_precision_and_dropdown_friendly_names_are_visible",
+          "passed": true
+        },
+        {
+          "name": "dictionary_support_scope_is_shown_without_replacing_native_handlers",
+          "passed": true
+        },
+        {
+          "name": "tab_side_placement_respects_square_size_and_row_height",
+          "passed": true
+        },
+        {
+          "name": "icon_mode_switch_restores_centered_glyph_after_icon_text",
+          "passed": true
+        },
+        {
+          "name": "compact_item_picker_selects_tabs_and_restores_optional_side_list",
+          "passed": true
+        },
+        {
+          "name": "category_matrix_keeps_related_controls_close_in_wide_windows",
+          "passed": true
+        },
+        {
+          "name": "theme_undo_restores_related_custom_masters_and_settings_accent",
+          "passed": true
+        },
+        {
+          "name": "preview_uses_measured_space_and_reanchors_cards_without_history_replay",
+          "passed": true
+        },
+        {
+          "name": "native_popup_reopening_reuses_one_cleanup_hook",
+          "passed": true
+        },
+        {
+          "name": "changing_context_or_button_selection_does_not_replay_chat",
+          "passed": true
+        },
+        {
+          "name": "schedule_editor_wraps_text_and_pairs_related_fields_without_changing_global_layout",
+          "passed": true
+        },
+        {
+          "name": "schedule_editor_rejects_overlength_utf8_and_newlines_without_cutting_saved_message",
+          "passed": true
+        },
+        {
+          "name": "actual_theme_dropdown_selects_arctic_and_applies_it",
+          "passed": true
+        },
+        {
+          "name": "custom_tab_context_delete_opens_confirmation_and_removes_only_that_tab",
+          "passed": true
+        },
+        {
+          "name": "popup_rows_live_in_interactive_strata_above_scroll_containers",
+          "passed": true
+        },
+        {
+          "name": "popup_reopening_reraises_all_pooled_rows_and_allows_second_selection",
+          "passed": true
+        },
+        {
+          "name": "popup_inside_mouse_down_does_not_dismiss_before_click",
+          "passed": true
+        },
+        {
+          "name": "popup_world_click_closes_without_selecting",
+          "passed": true
+        },
+        {
+          "name": "popup_tab_delete_confirmation_is_foreground_and_clickable",
+          "passed": true
+        },
+        {
+          "name": "timestamps_standard_format_honors_brackets_and_spacing_independently",
+          "passed": true
+        },
+        {
+          "name": "timestamps_preview_uses_same_prefix_for_all_scenarios",
+          "passed": true
+        },
+        {
+          "name": "timestamp_off_and_custom_date_format_keep_their_semantics",
+          "passed": true
+        },
+        {
+          "name": "previews_are_pinned_by_default_for_every_preview_page",
+          "passed": true
+        },
+        {
+          "name": "previews_unpin_and_repin_without_changing_form_values",
+          "passed": true
+        },
+        {
+          "name": "pinned_preview_growth_moves_viewport_but_not_card_scroll_offsets",
+          "passed": true
+        },
+        {
+          "name": "native_channel_attributes_override_stale_lua_fields",
+          "passed": true
+        },
+        {
+          "name": "native_whisper_and_channel_targets_use_authoritative_attributes",
+          "passed": true
+        },
+        {
+          "name": "native_visual_observers_leave_protected_handlers_and_attributes_intact",
+          "passed": true
+        },
+        {
+          "name": "native_channel_hide_option_is_off_by_default_and_reclaims_input_space",
+          "passed": true
+        },
+        {
+          "name": "keyword_guard_only_blocks_matching_sender_when_broad_guard_is_off",
+          "passed": true
+        },
+        {
+          "name": "keyword_matching_exact_word_and_contains_are_literal_and_case_insensitive",
+          "passed": true
+        },
+        {
+          "name": "keyword_guard_respects_trusted_exceptions_and_always_protects_gm_self",
+          "passed": true
+        },
+        {
+          "name": "keyword_trigger_names_are_session_only_unless_explicitly_persisted",
+          "passed": true
+        },
+        {
+          "name": "keyword_unblock_all_retains_explicit_deny_list_and_configuration",
+          "passed": true
+        },
+        {
+          "name": "keyword_empty_phrases_do_not_trigger_anyone",
+          "passed": true
+        },
+        {
+          "name": "keyword_block_notifications_and_sounds_are_opt_in",
+          "passed": true
+        },
+        {
+          "name": "zero_cooldown_replies_once_per_occurrence_across_multiple_native_frames",
+          "passed": true
+        },
+        {
+          "name": "blocker_cycle_advances_only_on_reply_and_shares_per_sender_cooldown",
+          "passed": true
+        },
+        {
+          "name": "blocker_random_replies_choose_only_from_configured_lines",
+          "passed": true
+        },
+        {
+          "name": "context_auto_reply_defaults_do_not_send_or_hold",
+          "passed": true
+        },
+        {
+          "name": "context_dungeon_reply_expands_instance_and_player_tokens",
+          "passed": true
+        },
+        {
+          "name": "context_priority_manual_then_boss_then_combat_then_instance",
+          "passed": true
+        },
+        {
+          "name": "context_dnd_can_hold_whispers_and_never_sends_two_replies",
+          "passed": true
+        },
+        {
+          "name": "context_respects_trusted_senders_gm_self_and_loading",
+          "passed": true
+        },
+        {
+          "name": "context_native_afk_dnd_replies_are_not_duplicated_by_default",
+          "passed": true
+        },
+        {
+          "name": "boss_name_requires_hostile_boss_actually_in_combat_and_is_not_sticky",
+          "passed": true
+        },
+        {
+          "name": "automatic_replies_reject_expanded_overlength_text_without_truncation",
+          "passed": true
+        },
+        {
+          "name": "reply_lists_are_data_only_bounded_and_validate_each_message",
+          "passed": true
+        },
+        {
+          "name": "optional_toolbar_buttons_start_hidden_and_can_be_selected_moved_removed",
+          "passed": true
+        },
+        {
+          "name": "all_toolbar_action_buttons_open_their_intended_tools",
+          "passed": true
+        },
+        {
+          "name": "clear_ctrl_shift_click_clears_all_tabs_not_archive_or_sent_history",
+          "passed": true
+        },
+        {
+          "name": "clear_plain_click_still_only_clears_selected_tab",
+          "passed": true
+        },
+        {
+          "name": "timed_stop_all_macro_works_with_config_closed_and_never_sends",
+          "passed": true
+        },
+        {
+          "name": "timed_commands_create_edit_start_stop_and_delete_by_stable_id",
+          "passed": true
+        },
+        {
+          "name": "timed_command_rejects_invalid_edits_without_stopping_or_corrupting_job",
+          "passed": true
+        },
+        {
+          "name": "typed_raw_commands_validate_ranges_enums_maps_without_lua_execution",
+          "passed": true
+        },
+        {
+          "name": "guard_commands_enable_keyword_only_and_disable_all_guard_modes",
+          "passed": true
+        },
+        {
+          "name": "responder_commands_configure_context_and_internal_dnd_without_native_flags",
+          "passed": true
+        },
+        {
+          "name": "timed_ui_keeps_start_stop_and_status_above_scrolling_editor",
+          "passed": true
+        },
+        {
+          "name": "new_options_and_reply_contexts_construct_on_all_pages_at_three_widths",
+          "passed": true
+        },
+        {
+          "name": "new_profile_validation_rejects_trigger_reply_and_button_corruption",
+          "passed": true
+        },
+        {
+          "name": "achievement_link_tint_never_becomes_global_chat_base_color",
+          "passed": true
+        },
+        {
+          "name": "item_spell_and_player_link_colors_are_opaque_to_message_color_extraction",
+          "passed": true
+        },
+        {
+          "name": "real_explicit_body_colors_remain_authoritative_around_links",
+          "passed": true
+        },
+        {
+          "name": "native_prat_capture_cannot_reintroduce_achievement_link_base_color",
+          "passed": true
+        },
+        {
+          "name": "clear_ctrl_shift_full_mouse_sequence_clears_every_tab",
+          "passed": true
+        },
+        {
+          "name": "clear_ctrl_only_mouse_press_does_not_accidentally_clear",
+          "passed": true
+        },
+        {
+          "name": "clear_ctrl_shift_drag_never_fires_clear_on_release",
+          "passed": true
+        },
+        {
+          "name": "probe_waiting_frames_do_not_rescan_history_or_regions",
+          "passed": true
+        },
+        {
+          "name": "probe_pass_limits_attempts_and_reuses_one_region_snapshot_per_frame",
+          "passed": true
+        },
+        {
+          "name": "probe_latest_occurrence_coalesces_before_the_frame_runs",
+          "passed": true
+        },
+        {
+          "name": "probe_disabled_option_cancels_pending_work_and_hides_timer",
+          "passed": true
+        },
+        {
+          "name": "probe_retries_still_reconcile_unknown_color_without_repainting_other_occurrences",
+          "passed": true
+        },
+        {
+          "name": "probe_new_work_wakes_before_an_older_retry_deadline",
+          "passed": true
+        },
+        {
+          "name": "atlas_rail_refresh_does_not_redraw_hidden_legacy_vectors",
+          "passed": true
+        },
+        {
+          "name": "prat_missing_source_is_a_clear_error_not_a_broken_profiles_page",
+          "passed": true
+        },
+        {
+          "name": "prat_profile_list_includes_empty_assigned_ace_profiles_and_ignores_invalid_names",
+          "passed": true
+        },
+        {
+          "name": "prat_no_metatable_reads_and_source_remains_byte_identical",
+          "passed": true
+        },
+        {
+          "name": "prat_selected_frame_and_wildcard_values_and_false_are_preserved",
+          "passed": true
+        },
+        {
+          "name": "prat_font_media_names_resolve_to_real_paths_and_missing_media_is_reported",
+          "passed": true
+        },
+        {
+          "name": "prat_modules_disabled_by_ace_state_do_not_reactivate_stale_settings",
+          "passed": true
+        },
+        {
+          "name": "prat_custom_timestamp_delimiters_and_colors_transfer",
+          "passed": true
+        },
+        {
+          "name": "prat_migration_is_new_profile_only_does_not_switch_or_copy_chat_text",
+          "passed": true
+        },
+        {
+          "name": "prat_preview_does_not_mutate_the_active_cs_profile",
+          "passed": true
+        },
+        {
+          "name": "prat_malformed_foreign_shapes_are_rejected_without_executing_values",
+          "passed": true
+        },
+        {
+          "name": "prat_unselected_groups_preserve_cs_choices_and_native_input_ownership",
+          "passed": true
+        },
+        {
+          "name": "prat_history_maps_settings_but_never_imports_old_lines_or_commands",
+          "passed": true
+        },
+        {
+          "name": "prat_simple_aliases_are_copied_as_data_and_executable_aliases_skipped",
+          "passed": true
+        },
+        {
+          "name": "prat_block_and_plain_rewrite_filters_transfer_with_exact_sensitive_matching",
+          "passed": true
+        },
+        {
+          "name": "prat_imported_profile_can_validate_export_and_apply",
+          "passed": true
+        },
+        {
+          "name": "prat_profile_controls_are_data_selectors_with_no_history_replay",
+          "passed": true
+        },
+        {
+          "name": "dbm_long_and_localized_protocol_prefixes_match_native_filter_intent",
+          "passed": true
+        },
+        {
+          "name": "dbm_incoming_status_and_spam_options_are_read_live",
+          "passed": true
+        },
+        {
+          "name": "dbm_raid_party_spam_filter_does_not_hide_normal_raid_messages",
+          "passed": true
+        },
+        {
+          "name": "dbm_suppressed_events_do_not_reach_archive_or_auto_reply",
+          "passed": true
+        },
+        {
+          "name": "dbm_network_packets_are_never_considered_display_filter_messages",
+          "passed": true
+        },
+        {
+          "name": "dbm_link_cancel_dispatches_once_and_retains_colons_in_timer_title",
+          "passed": true
+        },
+        {
+          "name": "dbm_ignore_link_requires_confirmation_before_mutating_dbm",
+          "passed": true
+        },
+        {
+          "name": "dbm_ignore_cancel_and_escape_are_non_mutating",
+          "passed": true
+        },
+        {
+          "name": "dbm_update_and_shared_note_links_use_public_methods",
+          "passed": true
+        },
+        {
+          "name": "dbm_malformed_or_missing_public_api_does_not_throw_or_fall_into_item_tooltip",
+          "passed": true
+        },
+        {
+          "name": "dbm_opt_out_and_absent_addon_preserve_ordinary_link_delegation",
+          "passed": true
+        },
+        {
+          "name": "dbm_contextual_auto_replies_defer_to_encounter_responder",
+          "passed": true
+        },
+        {
+          "name": "dbm_direct_output_on_a_selected_nondefault_frame_keeps_rgb_and_link",
+          "passed": true
+        },
+        {
+          "name": "disabled_custom_tab_appearance_no_longer_keeps_large_horizontal_row_height",
+          "passed": true
+        },
+        {
+          "name": "prat_alt_names_import_current_realm_relationships_not_ui_indexes",
+          "passed": true
+        },
+        {
+          "name": "prat_imported_block_rules_match_event_body_even_with_cs_prefixes",
+          "passed": true
+        },
+        {
+          "name": "prat_name_brackets_and_unknown_color_follow_supported_prat_fields",
+          "passed": true
+        },
+        {
+          "name": "prat_zero_selected_settings_cannot_create_a_misleading_profile",
+          "passed": true
+        },
+        {
+          "name": "prat_sound_assignments_resolve_available_media_and_report_missing_names",
+          "passed": true
+        },
+        {
+          "name": "central_build_metadata_matches_the_release_version",
+          "passed": true
+        },
+        {
+          "name": "interoperability_controls_preserve_all_prior_native_capture_settings",
+          "passed": true
+        },
+        {
+          "name": "prat_channel_label_delimiters_and_normalized_keys_are_not_duplicated",
+          "passed": true
+        },
+        {
+          "name": "prat_appended_rules_never_reuse_an_existing_filter_identifier",
+          "passed": true
+        },
+        {
+          "name": "prat_utf8_alt_and_channel_keys_use_the_existing_language_aware_normalizer",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_guild_delete_is_permanent_after_database_and_tab_reinit",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_all_deleted_remain_empty_through_reload_and_capture",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_empty_profile_export_import_and_switch_keep_zero_tabs",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_can_create_after_last_deleted_and_reset_restores_templates",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_deleted_pane_source_is_empty_until_explicit_selection",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_delete_filtered_stops_automatic_recreation_until_explicit_enable",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_can_hide_every_tab_without_unhiding_general",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_all_settings_pages_construct_with_no_tabs_or_pane_source",
+          "passed": true
+        },
+        {
+          "name": "routing_receive_click_does_no_global_apply_layout_or_history_replay",
+          "passed": true
+        },
+        {
+          "name": "routing_category_and_joined_channel_receive_are_scoped_and_undoable",
+          "passed": true
+        },
+        {
+          "name": "routing_category_color_repaints_only_views_of_the_edited_tab",
+          "passed": true
+        },
+        {
+          "name": "routing_navigation_places_categories_and_channels_immediately_after_tabs",
+          "passed": true
+        },
+        {
+          "name": "scroll_tab_popup_rows_and_bar_forward_wheel_then_allow_selection",
+          "passed": true
+        },
+        {
+          "name": "scroll_tab_settings_row_checkbox_edit_and_slider_forward_to_content",
+          "passed": true
+        },
+        {
+          "name": "toolbar_no_overflow_has_no_permanent_right_reservation",
+          "passed": true
+        },
+        {
+          "name": "launcher_uses_inscription_icon_on_creation_and_existing_object_refresh",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_open_stays_opt_in_and_has_visible_log_browser",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_paints_at_most_200_and_copy_includes_all_matches",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_first_previous_next_latest_cover_full_retained_log",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_search_is_debounced_then_searches_all_retained_entries",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_logs_switch_directly_filter_by_name_and_type_without_replay",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_session_selector_and_export_match_without_changing_stored_logs",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_holding_latest_keeps_message_after_same_id_session_marker",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_read_position_survives_append_and_retention_until_anchor_expires",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_global_pause_and_per_log_toggle_keep_stored_messages",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_clear_requires_confirmation_and_retains_other_logs",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_resize_and_navigation_reuse_frames_without_history_replay",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_wheel_stops_following_and_control_wheel_navigates_pages",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_new_arrivals_coalesce_and_keep_owned_link_tooltip_open",
+          "passed": true
+        },
+        {
+          "name": "scroll_tab_context_in_small_viewport_scrollbar_drag_clamps_and_escape_closes",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_bulk_delete_requires_confirmation_clears_once_and_keeps_archive",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_new_tab_cannot_reuse_a_stale_buffer_from_another_profile",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_hidden_filtered_stays_hidden_and_bulk_empty_blocks_automatic_tab",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_archive_and_whisper_privacy_continue_when_no_tabs_exist",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_validation_rejects_invalid_empty_state_flags",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_options_opens_settings_without_a_window_covering_it",
+          "passed": true
+        },
+        {
+          "name": "archive_viewer_header_and_sidebar_fit_minimum_and_large_window_sizes",
+          "passed": true
+        },
+        {
+          "name": "emote_default_is_localized_alphabetical_for_text_and_voice",
+          "passed": true
+        },
+        {
+          "name": "emote_estimated_mode_prioritizes_common_choices_and_keeps_complete_catalog",
+          "passed": true
+        },
+        {
+          "name": "emote_personal_tracks_native_requests_silent_tokens_and_buttons_once",
+          "passed": true
+        },
+        {
+          "name": "emote_observer_is_idempotent_and_does_not_replace_protected_input",
+          "passed": true
+        },
+        {
+          "name": "emote_personal_ignores_non_tokens_and_caps_counter_without_nan",
+          "passed": true
+        },
+        {
+          "name": "emote_personal_cache_invalidates_only_after_count_and_respects_alpha_ties",
+          "passed": true
+        },
+        {
+          "name": "emote_usage_is_per_character_outside_profile_exports_and_reset_is_scoped",
+          "passed": true
+        },
+        {
+          "name": "emote_counts_survive_reinitialize_and_stop_when_personal_mode_not_selected",
+          "passed": true
+        },
+        {
+          "name": "emote_observation_does_no_history_layout_menu_or_sort_work",
+          "passed": true
+        },
+        {
+          "name": "emote_storage_character_limit_and_malformed_root_do_not_break_native_emotes",
+          "passed": true
+        },
+        {
+          "name": "emote_close_button_is_optional_off_by_default_for_both_layouts",
+          "passed": true
+        },
+        {
+          "name": "emote_order_controls_are_named_placed_and_strictly_validated",
+          "passed": true
+        },
+        {
+          "name": "tab_context_scrollbar_hidden_when_all_ten_entries_fit",
+          "passed": true
+        },
+        {
+          "name": "scroll_range_ignores_subpixel_roundoff_and_shrinks_thumb_for_true_overflow",
+          "passed": true
+        },
+        {
+          "name": "tab_popup_long_list_has_real_wheel_and_bar_overflow_then_filter_resets",
+          "passed": true
+        },
+        {
+          "name": "start_about_follows_overview_and_profiles_integration_follow_automation",
+          "passed": true
+        },
+        {
+          "name": "overview_explains_input_and_navigation_button_only_opens_exact_setting",
+          "passed": true
+        },
+        {
+          "name": "header_punctuation_changes_only_sender_separators_not_body_or_hyperlinks",
+          "passed": true
+        },
+        {
+          "name": "header_punctuation_supports_channel_whisper_plain_full_and_emote_exclusion",
+          "passed": true
+        },
+        {
+          "name": "achievement_titles_never_use_emote_substrings_or_actions_as_event_color",
+          "passed": true
+        },
+        {
+          "name": "achievement_after_orange_text_emote_keeps_native_yellow_body_and_actor",
+          "passed": true
+        },
+        {
+          "name": "achievement_player_default_brackets_apply_to_both_event_types",
+          "passed": true
+        },
+        {
+          "name": "achievement_actual_client_format_event_preserves_original_args_and_links",
+          "passed": true
+        },
+        {
+          "name": "achievement_name_bracket_and_alias_preferences_apply_live_without_payload_changes",
+          "passed": true
+        },
+        {
+          "name": "achievement_existing_player_hyperlink_is_restyled_without_nested_links",
+          "passed": true
+        },
+        {
+          "name": "achievement_actor_matching_ignores_title_links_and_longer_player_names",
+          "passed": true
+        },
+        {
+          "name": "achievement_native_rgb_capture_matches_same_occurrence_and_wins_over_probe",
+          "passed": true
+        },
+        {
+          "name": "achievement_explicit_native_body_segments_and_base_survive_format_refresh",
+          "passed": true
+        },
+        {
+          "name": "achievement_known_event_respects_explicit_body_and_message_color_customization",
+          "passed": true
+        },
+        {
+          "name": "achievement_intentional_white_name_colors_do_not_fall_back_to_yellow",
+          "passed": true
+        },
+        {
+          "name": "achievement_direct_mirror_does_not_guess_orange_from_achievement_title",
+          "passed": true
+        },
+        {
+          "name": "achievement_embedded_in_global_chat_keeps_channel_body_and_opaque_link",
+          "passed": true
+        },
+        {
+          "name": "achievement_npc_and_text_emote_names_keep_their_own_formatting",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_startup_after_delete_all_leaves_all_buffers_unread_and_archive_empty",
+          "passed": true
+        },
+        {
+          "name": "free_tabs_deleted_system_is_not_recreated_as_startup_buffer",
+          "passed": true
+        },
+        {
+          "name": "prat_presentation_defaults_preserve_existing_font_and_url_appearance",
+          "passed": true
+        },
+        {
+          "name": "prat_font_monochrome_combines_outline_and_disables_cleanly",
+          "passed": true
+        },
+        {
+          "name": "prat_font_shadow_controls_and_disabled_state_restore_original_shadow",
+          "passed": true
+        },
+        {
+          "name": "prat_font_120_unchanged_layout_font_passes_do_zero_extra_setters",
+          "passed": true
+        },
+        {
+          "name": "prat_font_120_held_resize_updates_do_no_font_or_shadow_setters",
+          "passed": true
+        },
+        {
+          "name": "prat_font_preserves_per_pane_size_override_and_global_settings",
+          "passed": true
+        },
+        {
+          "name": "prat_url_color_brackets_and_payload_preserve_body_and_timestamp_colors",
+          "passed": true
+        },
+        {
+          "name": "prat_url_inherited_color_and_explicit_named_link_leave_other_links_opaque",
+          "passed": true
+        },
+        {
+          "name": "prat_url_existing_unwrapped_link_retains_immediate_surrounding_body_color",
+          "passed": true
+        },
+        {
+          "name": "prat_url_disabled_remains_plain_and_no_hyperlink_tooltip_hooks_are_added",
+          "passed": true
+        },
+        {
+          "name": "prat_new_visual_fields_strictly_validate_and_optional_old_profiles_merge",
+          "passed": true
+        },
+        {
+          "name": "prat_new_visual_rows_are_named_placed_and_undoable",
+          "passed": true
+        },
+        {
+          "name": "prat_preview_font_and_url_changes_do_not_replay_chat_history",
+          "passed": true
+        },
+        {
+          "name": "prat_header_helper_defaults_and_switches_are_independent",
+          "passed": true
+        },
+        {
+          "name": "prat_empty_tab_profile_keeps_visual_customization_without_recreating_tabs",
+          "passed": true
+        },
+        {
+          "name": "evolution_profile_roundtrip_keeps_deep_nested_workspace_inactive",
+          "passed": true
+        },
+        {
+          "name": "evolution_large_dictionary_profile_roundtrip_and_budget_rejection_preserve_data",
+          "passed": true
+        },
+        {
+          "name": "evolution_bonus_about_is_technical_and_profiles_follow_integrations",
+          "passed": true
+        },
+        {
+          "name": "evolution_modules_construct_all_current_pages_without_unmapped_controls",
+          "passed": true
+        },
+        {
+          "name": "evolution_nested_split_uses_stable_shared_sources_and_valid_profile",
+          "passed": true
+        },
+        {
+          "name": "evolution_flat_free_layout_keeps_geometry_and_floating_sources_on_migration",
+          "passed": true
+        },
+        {
+          "name": "evolution_container_move_copy_reorder_does_not_copy_message_buffers",
+          "passed": true
+        },
+        {
+          "name": "evolution_remove_source_keeps_global_tab_and_empty_main_view",
+          "passed": true
+        },
+        {
+          "name": "evolution_merge_keeps_tabs_and_undo_restores_exact_container_tree",
+          "passed": true
+        },
+        {
+          "name": "evolution_float_dock_and_divider_resize_never_replays_during_drag",
+          "passed": true
+        },
+        {
+          "name": "evolution_tab_drag_cancel_does_not_move_or_lose_source",
+          "passed": true
+        },
+        {
+          "name": "evolution_deleted_tabs_do_not_leave_invalid_container_profile",
+          "passed": true
+        },
+        {
+          "name": "evolution_invalid_tree_duplicate_unknown_leaf_ratio_and_types_rejected",
+          "passed": true
+        },
+        {
+          "name": "evolution_per_view_font_inherits_and_restores_without_redundant_setters",
+          "passed": true
+        },
+        {
+          "name": "evolution_tab_defaults_apply_to_matching_views_only_and_view_override_wins",
+          "passed": true
+        },
+        {
+          "name": "evolution_view_labels_keep_shared_record_and_other_view_formatting",
+          "passed": true
+        },
+        {
+          "name": "evolution_all_events_ring_incremental_and_privacy_block_stays_excluded",
+          "passed": true
+        },
+        {
+          "name": "evolution_combat_tab_switch_and_delete_clear_independent_source",
+          "passed": true
+        },
+        {
+          "name": "evolution_combat_main_hides_collector_with_window_and_keeps_tab_style_separate",
+          "passed": true
+        },
+        {
+          "name": "evolution_scrolling_disabled_modified_and_return_timer_are_per_view",
+          "passed": true
+        },
+        {
+          "name": "evolution_finite_tab_alert_stops_ticker_and_does_not_run_while_disabled",
+          "passed": true
+        },
+        {
+          "name": "evolution_tab_shapes_color_alpha_geometry_restore_and_validation",
+          "passed": true
+        },
+        {
+          "name": "evolution_import_visual_fields_are_inactive_read_only_and_selected",
+          "passed": true
+        },
+        {
+          "name": "evolution_editor_growth_preserves_split_geometry_and_hidden_panes_collapse",
+          "passed": true
+        },
+        {
+          "name": "evolution_notification_reentry_and_per_view_disable_do_not_duplicate_actions",
+          "passed": true
+        },
+        {
+          "name": "evolution_width_height_and_label_controls_use_configured_bounds",
+          "passed": true
+        },
+        {
+          "name": "editor_multiline_default_shift_enter_keeps_draft_enter_sends",
+          "passed": true
+        },
+        {
+          "name": "editor_failed_send_preserves_text_and_history_position",
+          "passed": true
+        },
+        {
+          "name": "editor_growth_is_capped_and_scroll_range_keeps_full_utf8_draft",
+          "passed": true
+        },
+        {
+          "name": "editor_attachment_media_font_insets_and_alt_policy_are_applied",
+          "passed": true
+        },
+        {
+          "name": "editor_sent_history_restores_unsent_draft",
+          "passed": true
+        },
+        {
+          "name": "alias_no_overwrite_preserves_client_and_other_addon_commands",
+          "passed": true
+        },
+        {
+          "name": "substitution_expansion_has_boundaries_braces_unknowns_and_opaque_links",
+          "passed": true
+        },
+        {
+          "name": "mentions_completion_uses_cursor_and_keeps_remainder",
+          "passed": true
+        },
+        {
+          "name": "mentions_outbound_copies_default_off_and_use_shared_pacing",
+          "passed": true
+        },
+        {
+          "name": "native_assistance_defaults_off_preserves_enter_and_arbitrary_commands",
+          "passed": true
+        },
+        {
+          "name": "native_assistance_edits_opted_in_drafts_only_and_never_sends",
+          "passed": true
+        },
+        {
+          "name": "native_typing_timer_is_debounced_sleeps_and_ignores_programmatic_edits",
+          "passed": true
+        },
+        {
+          "name": "input_bindings_select_destinations_without_sending",
+          "passed": true
+        },
+        {
+          "name": "new_editor_profiles_validate_and_reject_malformed_limits",
+          "passed": true
+        },
+        {
+          "name": "dictionary_resources_are_full_pinned_sources_and_indexes_lazy",
+          "passed": true
+        },
+        {
+          "name": "dictionary_enus_roots_suffix_prefix_cross_and_apostrophes",
+          "passed": true
+        },
+        {
+          "name": "dictionary_ptbr_full_accents_inflection_and_case",
+          "passed": true
+        },
+        {
+          "name": "dictionary_suggestions_are_indexed_bounded_and_personal_replacements_win",
+          "passed": true
+        },
+        {
+          "name": "dictionary_suggestions_do_not_scan_root_table",
+          "passed": true
+        },
+        {
+          "name": "dictionary_personal_vocabulary_does_not_rebuild_full_index",
+          "passed": true
+        },
+        {
+          "name": "dictionary_data_only_import_affixes_and_forbidden_words",
+          "passed": true
+        },
+        {
+          "name": "dictionary_links_urls_names_and_nonwords_are_skipped",
+          "passed": true
+        },
+        {
+          "name": "dictionary_missing_resource_falls_back_honestly",
+          "passed": true
+        },
+        {
+          "name": "dictionary_work_bounds_are_validated_and_disabled_worker_does_no_idle_work",
+          "passed": true
+        },
+        {
+          "name": "input_and_dictionary_controls_have_existing_page_destinations",
+          "passed": true
+        },
+        {
+          "name": "identity_defaults_preserve_alt_and_item_preferences",
+          "passed": true
+        },
+        {
+          "name": "identity_alt_placement_custom_color_and_no_clobber_preview",
+          "passed": true
+        },
+        {
+          "name": "identity_guild_discovery_requires_opt_in_and_exact_known_main",
+          "passed": true
+        },
+        {
+          "name": "identity_guildgreet_and_libalts_imports_are_inactive_previews",
+          "passed": true
+        },
+        {
+          "name": "identity_retention_is_bounded_expiring_and_disabled_by_default",
+          "passed": true
+        },
+        {
+          "name": "identity_realm_color_is_stable_and_custom_labels_preserve_name",
+          "passed": true
+        },
+        {
+          "name": "identity_queries_use_only_loaded_library_and_queue_deduplicates",
+          "passed": true
+        },
+        {
+          "name": "formatting_item_detail_switch_migrates_combined_without_payload_change",
+          "passed": true
+        },
+        {
+          "name": "formatting_server_timestamp_never_invents_seconds_or_date",
+          "passed": true
+        },
+        {
+          "name": "formatting_copy_timestamp_suppression_and_bbcode_inline_colors",
+          "passed": true
+        },
+        {
+          "name": "formatting_achievement_annotations_and_grats_never_send_on_receipt",
+          "passed": true
+        },
+        {
+          "name": "formatting_url_insertion_has_no_popup_when_selected",
+          "passed": true
+        },
+        {
+          "name": "outputs_rule_sound_plays_selected_once_and_hit_counter_once",
+          "passed": true
+        },
+        {
+          "name": "outputs_header_vs_body_and_builtin_destination_are_real",
+          "passed": true
+        },
+        {
+          "name": "outputs_match_highlight_preserves_hyperlink_payload_and_existing_tint",
+          "passed": true
+        },
+        {
+          "name": "outputs_libsink_routes_with_per_rule_storage_and_falls_back",
+          "passed": true
+        },
+        {
+          "name": "outputs_leader_sound_is_distinct_and_does_not_double_play",
+          "passed": true
+        },
+        {
+          "name": "history_sent_limit_500_is_independent_of_existing_count",
+          "passed": true
+        },
+        {
+          "name": "history_age_and_per_tab_limit_keep_other_tab_independent",
+          "passed": true
+        },
+        {
+          "name": "history_save_keeps_epoch_and_replay_removes_only_saved_notices",
+          "passed": true
+        },
+        {
+          "name": "memory_capture_preview_restore_is_explicit_and_has_recovery",
+          "passed": true
+        },
+        {
+          "name": "memory_profile_apply_does_not_restore_native_snapshot",
+          "passed": true
+        },
+        {
+          "name": "identity_format_output_memory_controls_are_on_existing_pages",
+          "passed": true
+        },
+        {
+          "name": "combat_dispeled_failed_shield_split_and_extra_spell_original_payloads",
+          "passed": true
+        },
+        {
+          "name": "combat_invalid_runtime_profile_and_missing_main_output_do_not_collect_or_freeze",
+          "passed": true
+        },
+        {
+          "name": "combat_deleted_builtin_profiles_remain_deleted_across_apply_validate_reinitialize",
+          "passed": true
+        },
+        {
+          "name": "combat_default_off_creates_no_collector_and_preserves_native_settings",
+          "passed": true
+        },
+        {
+          "name": "combat_original_30300_common_payload_positions_and_effective_damage",
+          "passed": true
+        },
+        {
+          "name": "combat_original_swing_heal_periodic_range_environment_and_miss_layouts",
+          "passed": true
+        },
+        {
+          "name": "combat_sources_pet_guardian_friend_enemy_neutral_unknown_are_independent",
+          "passed": true
+        },
+        {
+          "name": "combat_independent_compiled_source_target_type_school_crit_amount_predicates",
+          "passed": true
+        },
+        {
+          "name": "combat_either_both_exact_event_and_miss_filters",
+          "passed": true
+        },
+        {
+          "name": "combat_one_collector_shared_bounded_ring_incremental_multi_pane_without_history_replay",
+          "passed": true
+        },
+        {
+          "name": "combat_per_pane_filters_append_only_matches_and_do_not_change_global_native_filter",
+          "passed": true
+        },
+        {
+          "name": "combat_hidden_last_view_and_disabled_capture_unregister_without_idle_scripts",
+          "passed": true
+        },
+        {
+          "name": "combat_ordinary_incoming_never_replays_main_or_secondary_selected_combat",
+          "passed": true
+        },
+        {
+          "name": "combat_profile_copy_edit_delete_and_native_source_recovery",
+          "passed": true
+        },
+        {
+          "name": "combat_custom_format_colors_and_raw_effective_modes_are_per_profile",
+          "passed": true
+        },
+        {
+          "name": "combat_validation_rejects_malformed_profiles_and_preserves_valid_old_profile",
+          "passed": true
+        },
+        {
+          "name": "combat_config_uses_existing_page_named_choices_and_bound_profile_undo",
+          "passed": true
+        },
+        {
+          "name": "combat_raw_commands_validate_edits_and_recompile_without_foreign_changes",
+          "passed": true
+        },
+        {
+          "name": "interop_trivia_raw_prefix_case_and_show_preferences_suppress_before_routing",
+          "passed": true
+        },
+        {
+          "name": "interop_stfu_reads_exposed_policy_only_on_say_yell_and_language",
+          "passed": true
+        },
+        {
+          "name": "interop_broker_afk_dnd_coalesces_in_own_cache_without_filters_or_foreign_mutation",
+          "passed": true
+        },
+        {
+          "name": "interop_peace_is_explicit_privacy_policy_no_side_effects_and_gm_bypass",
+          "passed": true
+        },
+        {
+          "name": "interop_wim_display_owner_is_independent_from_external_guard_and_mirror_default",
+          "passed": true
+        },
+        {
+          "name": "interop_ouro_public_open_help_once_and_private_actions_deliberately_handoff",
+          "passed": true
+        },
+        {
+          "name": "interop_dbm_precedence_protocol_and_confirmed_action_are_not_wrapped_twice",
+          "passed": true
+        },
+        {
+          "name": "interop_controls_commands_and_profile_validation_own_only_cs_settings",
+          "passed": true
+        },
+        {
+          "name": "hotfix_empty_guid_does_not_call_client_api",
+          "passed": true
+        },
+        {
+          "name": "hotfix_rejected_guid_is_nonfatal_and_does_not_cache_wrong_identity",
+          "passed": true
+        },
+        {
+          "name": "hotfix_valid_guid_is_looked_up_once_and_shared_with_identity",
+          "passed": true
+        },
+        {
+          "name": "hotfix_missing_or_unknown_guid_api_retains_normal_chat",
+          "passed": true
+        },
+        {
+          "name": "hotfix_original_client_editbox_initializes_without_arrow_script",
+          "passed": true
+        },
+        {
+          "name": "hotfix_keydown_history_modifier_policies_and_draft_restore",
+          "passed": true
+        },
+        {
+          "name": "hotfix_keydown_preserves_existing_escape_and_native_handler",
+          "passed": true
+        },
+        {
+          "name": "repair_advanced_pane_selector_stays_in_sync_with_primary_inspector",
+          "passed": true
+        },
+        {
+          "name": "repair_unicode_dictionary_roots_are_not_split_by_ansi_character_classes",
+          "passed": true
+        },
+        {
+          "name": "repair_main_tab_selects_main_pane_after_secondary_selection",
+          "passed": true
+        },
+        {
+          "name": "repair_compiled_block_first_records_keep_their_leading_newline",
+          "passed": true
+        },
+        {
+          "name": "repair_native_pause_corrects_accents_and_capitalization_without_sending",
+          "passed": true
+        },
+        {
+          "name": "repair_native_writing_respects_opt_out_commands_combat_wim_and_cursor",
+          "passed": true
+        },
+        {
+          "name": "repair_personal_mode_is_explicit_and_survives_index_failure",
+          "passed": true
+        },
+        {
+          "name": "repair_workspace_split_selects_new_pane_and_merge_keeps_named_destination",
+          "passed": true
+        },
+        {
+          "name": "repair_workspace_main_merge_keeps_main_and_unrelated_sibling",
+          "passed": true
+        },
+        {
+          "name": "repair_workspace_rejects_unknown_moves_and_too_deep_split_without_mutation",
+          "passed": true
+        },
+        {
+          "name": "repair_workspace_inspector_exposes_one_primary_selection_and_advanced_access",
+          "passed": true
+        },
+        {
+          "name": "repair_ptbr_accents_rank_before_bucket_noise",
+          "passed": true
+        },
+        {
+          "name": "repair_index_allocation_is_compact_and_conditions_shared",
+          "passed": true
+        },
+        {
+          "name": "repair_index_failure_stops_once_and_preserves_personal_corrections",
+          "passed": true
+        },
+        {
+          "name": "repair_language_switch_releases_inactive_expanded_index",
+          "passed": true
+        },
+        {
+          "name": "inline_personal_vocabulary_editor_preserves_accented_words",
+          "passed": true
+        },
+        {
+          "name": "inline_closed_drafts_and_paused_renderers_stay_untouched",
+          "passed": true
+        },
+        {
+          "name": "inline_native_fast_sequences_keep_enter_and_commands_intact",
+          "passed": true
+        },
+        {
+          "name": "inline_partial_prat_data_and_missing_optional_values_remain_safe",
+          "passed": true
+        },
+        {
+          "name": "inline_worker_failure_pauses_and_retry_is_explicit",
+          "passed": true
+        },
+        {
+          "name": "inline_curly_quotes_do_not_block_capitalization_or_word_selection",
+          "passed": true
+        },
+        {
+          "name": "inline_ranges_skip_opaque_links_urls_mentions_digits_and_known_words",
+          "passed": true
+        },
+        {
+          "name": "inline_underlines_never_rewrite_or_send_draft_text",
+          "passed": true
+        },
+        {
+          "name": "inline_context_menu_replaces_only_selected_word_and_preserves_links",
+          "passed": true
+        },
+        {
+          "name": "inline_stale_menu_combat_and_language_switch_never_overwrite_drafts",
+          "passed": true
+        },
+        {
+          "name": "inline_ignore_is_session_only_and_learning_uses_personal_dictionary",
+          "passed": true
+        },
+        {
+          "name": "inline_native_ownership_defers_to_misspelled_and_preserves_native_scripts",
+          "passed": true
+        },
+        {
+          "name": "inline_geometry_handles_wrapping_and_markup_without_counting_hidden_bytes",
+          "passed": true
+        },
+        {
+          "name": "inline_work_is_debounced_bounded_and_worker_sleeps",
+          "passed": true
+        },
+        {
+          "name": "inline_ascii_trim_and_learning_preserve_utf8_ending_bytes",
+          "passed": true
+        },
+        {
+          "name": "inline_missing_bucket_kn_never_throws",
+          "passed": true
+        },
+        {
+          "name": "inline_capitalization_cannot_turn_hello_into_bello",
+          "passed": true
+        },
+        {
+          "name": "inline_capitalization_preserves_markup_quotes_utf8_and_newlines",
+          "passed": true
+        },
+        {
+          "name": "inline_native_capitalizes_before_fast_enter_without_dictionary_lookup",
+          "passed": true
+        },
+        {
+          "name": "native_marks_status_follows_custom_input_selection",
+          "passed": true
+        },
+        {
+          "name": "native_marks_disabled_or_unhooked_misspelled_does_not_suppress_cs",
+          "passed": true
+        },
+        {
+          "name": "native_marks_unknown_or_broken_partner_keeps_conservative_ownership",
+          "passed": true
+        },
+        {
+          "name": "native_marks_screenshot_words_render_with_header_inset_and_correction_off",
+          "passed": true
+        },
+        {
+          "name": "native_marks_right_click_uses_pointer_word_even_when_caret_is_at_end",
+          "passed": true
+        },
+        {
+          "name": "native_marks_right_click_outside_words_never_uses_the_caret_word",
+          "passed": true
+        },
+        {
+          "name": "native_marks_primary_controls_follow_master_and_are_not_duplicated",
+          "passed": true
+        },
+        {
+          "name": "native_marks_status_explains_switch_ownership_loading_and_error",
+          "passed": true
+        },
+        {
+          "name": "native_marks_status_command_and_manual_check_never_change_or_send",
+          "passed": true
+        },
+        {
+          "name": "native_color_default_handler_observer_survives_replaced_widget_text_script",
+          "passed": true
+        },
+        {
+          "name": "native_color_cursor_tracking_preserves_native_selection_and_event_scripts",
+          "passed": true
+        },
+        {
+          "name": "native_color_language_switch_and_native_choice_keep_original_link_payload",
+          "passed": true
+        },
+        {
+          "name": "native_color_words_use_fontstrings_without_underlines_or_draft_mutation",
+          "passed": true
+        },
+        {
+          "name": "native_color_font_metrics_keep_links_textures_and_utf8_opaque",
+          "passed": true
+        },
+        {
+          "name": "native_color_cursor_coordinates_drive_horizontal_scroll_and_hits",
+          "passed": true
+        },
+        {
+          "name": "native_color_text_changes_hide_stale_glyphs_before_debounce",
+          "passed": true
+        },
+        {
+          "name": "native_color_font_header_and_scale_changes_relayout_without_rewriting",
+          "passed": true
+        },
+        {
+          "name": "native_color_original_send_and_history_receive_only_user_text",
+          "passed": true
+        },
+        {
+          "name": "native_color_protected_commands_and_whispers_keep_native_ownership",
+          "passed": true
+        },
+        {
+          "name": "native_color_dynamic_active_chat_boxes_are_discovered_and_assisted",
+          "passed": true
+        },
+        {
+          "name": "native_color_native_mouseup_uses_engine_cursor_and_keeps_header_clear",
+          "passed": true
+        },
+        {
+          "name": "native_color_hide_opt_out_and_partner_handoff_remove_visuals",
+          "passed": true
+        },
+        {
+          "name": "native_color_failed_font_metrics_pause_once_and_report",
+          "passed": true
+        },
+        {
+          "name": "native_color_pooling_bounds_and_combat_drafts_remain_read_only",
+          "passed": true
+        },
+        {
+          "name": "saved_values_preserved:ChatSmithing_SavedVariables_2026-10-16.lua",
+          "passed": true
+        },
+        {
+          "name": "saved_values_full_initialize:ChatSmithing_SavedVariables_2026-10-16.lua",
+          "passed": true
+        },
+        {
+          "name": "saved_values_preserved:ChatSmithing_SavedVariables_2026-10-17_f00ad6f2685c.lua",
+          "passed": true
+        },
+        {
+          "name": "saved_values_full_initialize:ChatSmithing_SavedVariables_2026-10-17_f00ad6f2685c.lua",
+          "passed": true
+        },
+        {
+          "name": "saved_values_preserved:ChatSmithing_SavedVariables_2026-10-19_after_103000.lua",
+          "passed": true
+        },
+        {
+          "name": "saved_values_full_initialize:ChatSmithing_SavedVariables_2026-10-19_after_103000.lua",
+          "passed": true
+        },
+        {
+          "name": "saved_values_preserved:ChatSmithing_SavedVariables_2026-10-19_after_103001.lua",
+          "passed": true
+        },
+        {
+          "name": "saved_values_full_initialize:ChatSmithing_SavedVariables_2026-10-19_after_103001.lua",
+          "passed": true
+        },
+        {
+          "name": "saved_values_preserved:ChatSmithing_SavedVariables_2026-10-19_after_103002.lua",
+          "passed": true
+        },
+        {
+          "name": "saved_values_full_initialize:ChatSmithing_SavedVariables_2026-10-19_after_103002.lua",
+          "passed": true
+        },
+        {
+          "name": "saved_values_preserved:ChatSmithing_SavedVariables_2026-10-19_after_103003.lua",
+          "passed": true
+        },
+        {
+          "name": "saved_values_full_initialize:ChatSmithing_SavedVariables_2026-10-19_after_103003.lua",
+          "passed": true
+        }
+      ]
+    },
+    "client-api-checks.json": {
+      "original_source_url": "https://github.com/wowgaming/3.3.5-interface-files/blob/main/ChatFrame.lua",
+      "source_sha256": "6a461331d2ab5392d5ad5358008e95baddfb17719c5afacc266760ec6d007e31",
+      "catalog_chat_events": 58,
+      "registered_catalog_chat_events": 58,
+      "comparisons": [
+        {
+          "event": "MONSTER_EMOTE",
+          "body": "%s taps his foot impatiently.",
+          "passed": true
+        },
+        {
+          "event": "MONSTER_EMOTE",
+          "body": "%s turns to %s and winks.",
+          "passed": true
+        },
+        {
+          "event": "MONSTER_EMOTE",
+          "body": "%s is 100%% ready.",
+          "passed": true
+        },
+        {
+          "event": "RAID_BOSS_EMOTE",
+          "body": "%s glares at the raid.",
+          "passed": true
+        },
+        {
+          "event": "MONSTER_SAY",
+          "body": "Hello, player.",
+          "passed": true
+        },
+        {
+          "event": "MONSTER_YELL",
+          "body": "Beware!",
+          "passed": true
+        },
+        {
+          "event": "MONSTER_WHISPER",
+          "body": "A secret.",
+          "passed": true
+        },
+        {
+          "event": "MONSTER_PARTY",
+          "body": "Follow me.",
+          "passed": true
+        },
+        {
+          "event": "RAID_BOSS_WHISPER",
+          "body": "Beware.",
+          "passed": true
+        },
+        {
+          "event": "MONSTER_SAY",
+          "body": "Another language.",
+          "passed": true
+        },
+        {
+          "event": "SYSTEM",
+          "body": "A server message.",
+          "passed": true
+        },
+        {
+          "event": "COMBAT_MISC_INFO",
+          "body": "An attack.",
+          "passed": true
+        },
+        {
+          "event": "IGNORED",
+          "body": "",
+          "passed": true
+        },
+        {
+          "event": "FILTERED",
+          "body": "",
+          "passed": true
+        },
+        {
+          "event": "RESTRICTED",
+          "body": "",
+          "passed": true
+        },
+        {
+          "event": "AFK",
+          "body": "Away",
+          "passed": true
+        },
+        {
+          "event": "DND",
+          "body": "Busy",
+          "passed": true
+        },
+        {
+          "event": "CHANNEL_NOTICE",
+          "body": "YOU_JOINED",
+          "passed": true
+        },
+        {
+          "event": "CHANNEL_NOTICE_USER",
+          "body": "INVITE",
+          "passed": true
+        },
+        {
+          "event": "CHANNEL_NOTICE_USER",
+          "body": "PLAYER_KICKED",
+          "passed": true
+        },
+        {
+          "event": "CHANNEL_NOTICE",
+          "body": "YOU_LEFT",
+          "passed": true
+        },
+        {
+          "event": "CHANNEL_LIST",
+          "body": "Alice Bob",
+          "passed": true
+        },
+        {
+          "event": "CHANNEL_JOIN",
+          "body": "",
+          "passed": true
+        },
+        {
+          "event": "CHANNEL_LEAVE",
+          "body": "",
+          "passed": true
+        },
+        {
+          "event": "BN_WHISPER",
+          "body": "hello",
+          "passed": true
+        },
+        {
+          "event": "BN_WHISPER_INFORM",
+          "body": "reply",
+          "passed": true
+        },
+        {
+          "event": "BN_CONVERSATION",
+          "body": "hello",
+          "passed": true
+        },
+        {
+          "event": "BN_CONVERSATION_NOTICE",
+          "body": "MEMBER_JOINED",
+          "passed": true
+        },
+        {
+          "event": "BN_CONVERSATION_LIST",
+          "body": "Friend Other",
+          "passed": true
+        },
+        {
+          "event": "BN_INLINE_TOAST_ALERT",
+          "body": "FRIEND_ONLINE",
+          "passed": true
+        },
+        {
+          "event": "BN_INLINE_TOAST_ALERT",
+          "body": "FRIEND_OFFLINE",
+          "passed": true
+        },
+        {
+          "event": "BN_INLINE_TOAST_ALERT",
+          "body": "FRIEND_REQUEST",
+          "passed": true
+        },
+        {
+          "event": "BN_INLINE_TOAST_ALERT",
+          "body": "FRIEND_PENDING",
+          "passed": true
+        },
+        {
+          "event": "BN_INLINE_TOAST_ALERT",
+          "body": "FRIEND_REMOVED",
+          "passed": true
+        },
+        {
+          "event": "BN_INLINE_TOAST_BROADCAST",
+          "body": "Broadcast",
+          "passed": true
+        },
+        {
+          "event": "BN_INLINE_TOAST_BROADCAST_INFORM",
+          "body": "Broadcast",
+          "passed": true
+        },
+        {
+          "event": "BN_INLINE_TOAST_CONVERSATION",
+          "body": "2",
+          "passed": true
+        },
+        {
+          "event": "BN_INLINE_TOAST_BROADCAST",
+          "body": "",
+          "passed": true
+        },
+        {
+          "event": "BN_INLINE_TOAST_BROADCAST_INFORM",
+          "body": "",
+          "passed": true
+        }
+      ],
+      "total": 39,
+      "passed": 39,
+      "lua_files": {
+        "ChatSmithing.lua": "516cc1e8221aee38052206529839a88f7ee2c9944b149f27e8486b60a0747442",
+        "Modules\\Data.lua": "4320772e9d322d3f6082f37f20373ccedc5a2d529a75ecde2191a83da292d7f5",
+        "Modules\\Writing.lua": "e337a80f9f1be1b116e3039380ec5e61b103c66edbecfe2d3408df7f5c47e01a",
+        "Languages\\DefaultLanguages\\enUS.lua": "b6d0475d57fdba572c4724c4866a6c321b52ba478406d6586983c3b5b8502e62",
+        "Languages\\DefaultLanguages\\ptBR.lua": "3d5fc024fada863c75c50cbe81bca34428bb0b300f77b5a57e3b0b5edeae011d",
+        "Modules\\Chat.lua": "029645dc05c1ed873032711d0d0ec27145fd472ddc4d57e33697a75368630154",
+        "Modules\\Workspace.lua": "87dd546f248a6499ec1b441302a234bd485a074b7c0e1241dedaf853a5f329a8",
+        "Modules\\Theme.lua": "dd49a90ae6610b158f82676016c54f69b86407fb03b1b1e4068c461374157ae5",
+        "Modules\\Controls.lua": "92dadfe84c982d80db6c5988417ba1ec5c3b3f111b6a96ef129dd732e1009fa4",
+        "Modules\\Compatibility.lua": "34a293e893fa5ddd4f6eead625ea84ae1548dcb6e776d68ccb3b9b1455da715b",
+        "Modules\\Client.lua": "c16a8591d72480b7b16761b4f85fac5dd651b62e55efef60bc32a0fa4c80ba74",
+        "Modules\\Journal.lua": "b0ebde47d6702e0a14da7af17d8b7434f1e3c70b45ce64f24fce2f31a1f0d983",
+        "Modules\\Options.lua": "a3cf7146011203a446ad97a536e8265e3df241e9e1bb245f9b6eef01a0994ca5",
+        "Modules\\Wishes.lua": "3c697bfad9b2a5dc2de1c4628901c4ded8303e4c0e8bee59a0a471fbc5b39f1f",
+        "Modules\\Emotes.lua": "902dca30b9ca3032a55487b2ae2e824da78e921e8d2a5eaabe1ea58d4a56eca4",
+        "Modules\\Combat.lua": "753d5928738bb7c5711c55ad873846befd8b2e4e92bd3156b182bd5dbe5bda81",
+        "Modules\\Media.lua": "f94ef361551da4ff5122005f47f375f0973ffb74d1306975e8bbb010cb8ff79c",
+        "Modules\\ConfigCatalog.lua": "89d435aee2eb1cc0310d5f991c710c18c8f5ed3fd44e8e3f8341346b91051981",
+        "Modules\\ConfigWidgets.lua": "9119318953f13ca64e10532555e76e0ac584898a644dd6b7ff30d5f1ff969fd7",
+        "Modules\\Config.lua": "168181e93758324831ed5aa2010d445fbe8d8b4faa26d771cf30616090df8456",
+        "Modules\\ConfigEditors.lua": "2e8bb860f6ae8f5446180b98ced56019dbeb6f1203f959735ea0952ee2c7ba66",
+        "Modules\\Presentation.lua": "5ae360e309c7053420f494b2228c6e6651761df9408b7cb0578164e3234f826a",
+        "Modules\\Workflow.lua": "e046589fa04aefa9ce107f63554e66f5d1415e39f981297196f884ea4d46259c",
+        "Modules\\Social.lua": "b7adf07183d0804244378fac38439cecb8ba8fd06e3867ca1ec222e59a2a18b7",
+        "Modules\\NativeSettings.lua": "073cf37151a9c57fe8ae370b5700205d91f3e0f56491c3aca913358448562bcb",
+        "Modules\\ConfigPlus.lua": "cb1a4a5a6cdc5c8e6baff77263404b6ad19fbcc2a9436243016e113c15b0540e",
+        "Modules\\Toolbox.lua": "b801520d98781f13a6c750e6cfe49337b5de6f2c17506c45063fd2a74209c1fc",
+        "Modules\\ConfigTools.lua": "b781b30a3ef8de40c0b6dc27ab2e000dc2db857edcaf8a87c94a21fbccf92729",
+        "Modules\\PratImport.lua": "bf911562e097c8f1751a1681fdd19f73843ce66ec03e84bf68d3517c4a7e9189",
+        "Modules\\Interop.lua": "db0ec3ee66e4c9183e385131dfbbb593d8481abb2d3f9e1190ed07ea68fee1c4",
+        "Modules\\PratOptions.lua": "f70971516f4c842a0ab0d8220b8799f7205d2db7952545048dcb2a615eadafe5",
+        "Modules\\Evolution.lua": "2aed59a469896821a5cd4edf93eeb703e402fde211acf6f9587894b1b3ea4b64",
+        "Modules\\Containers.lua": "021cf185cce23e0b8507e7ee46eca7cd67ba4a2fc599574a157150ad5ea11700",
+        "Modules\\ViewStyles.lua": "84959bcaa5a9e7cebd5485e0bf6c34f6545d7e1e51640351621fbdbae69d7a90",
+        "Modules\\InputPlus.lua": "161011b08686990e088265f3101eeb2322d480702bd5211aa5db6bcd0b4f89ba",
+        "Modules\\Lexicon.lua": "68bdd920d41e1ed34d947969b982ded305a77819bba890296651a4ddc46fd2d3",
+        "Languages\\Lexicons\\enUS.lua": "1d38b97852debd3dd8d5d70454e1568a884537d5fbbed156685fb7d1235b1905",
+        "Languages\\Lexicons\\ptBR.lua": "651af1ec1d554eb90bd1bc99797e4f84b8d60a62791b0d9bcd5fc5672cf0284c",
+        "Modules\\Identity.lua": "4aa168c830a8c7d1cfe356673955e963380acbe2cd5c0700f88efd195a471a9d",
+        "Modules\\FormattingPlus.lua": "947f21aeb2cea9badde85b6806a0447609e3e320f41331c82faa53bac4b0452f",
+        "Modules\\RuleOutputs.lua": "833ae98d153b92b515ac69486c95827bad9ae444d12f970bef7dc5aa55c550db",
+        "Modules\\NativeMemory.lua": "eb099d7d1f6e2e15e03dcea5b5d7f317bfd785279d91f85f81b8feb2004dc033",
+        "Modules\\CombatEngine.lua": "866f21465d529f5e99958befc3981351ab0d89f1f2603e96cfa8b5594dc6007c",
+        "Modules\\InteropPlus.lua": "122a2566f696dd3b898a7d64db1a6146c952fea74964f639315d96d859cc2bb7",
+        "Modules\\ImportEvolution.lua": "94a045f020978b7c905098fc6fee88e24c6458b014d166b04759c4c16a529d3c",
+        "Modules\\InlineWriting.lua": "f0ba0510e206f5253691524346e8955b4ea24a7afe1d86a4be02452d56344914",
+        "Modules\\Validation.lua": "3b259fc48f19e8cfe9659c7b3b48f27d1163f99d0d12dd71cf5326c7a280daa2"
+      }
+    },
+    "current-settings-check.json": {
+      "savedvariables_sha256": "7146a85456cd0ebf46f716c68b74beb88bb32a598d6394b1557527a319af9b08",
+      "existing_scalar_values_preserved": 126964,
+      "full_initialize_passed": true,
+      "config_pages_constructed": 43,
+      "all_43_config_pages_constructed": true,
+      "personal_lua_executed": false,
+      "personal_file_modified": false,
+      "in_game_tested": false,
+      "lua_files": {
+        "ChatSmithing.lua": "516cc1e8221aee38052206529839a88f7ee2c9944b149f27e8486b60a0747442",
+        "Modules\\Data.lua": "4320772e9d322d3f6082f37f20373ccedc5a2d529a75ecde2191a83da292d7f5",
+        "Modules\\Writing.lua": "e337a80f9f1be1b116e3039380ec5e61b103c66edbecfe2d3408df7f5c47e01a",
+        "Languages\\DefaultLanguages\\enUS.lua": "b6d0475d57fdba572c4724c4866a6c321b52ba478406d6586983c3b5b8502e62",
+        "Languages\\DefaultLanguages\\ptBR.lua": "3d5fc024fada863c75c50cbe81bca34428bb0b300f77b5a57e3b0b5edeae011d",
+        "Modules\\Chat.lua": "029645dc05c1ed873032711d0d0ec27145fd472ddc4d57e33697a75368630154",
+        "Modules\\Workspace.lua": "87dd546f248a6499ec1b441302a234bd485a074b7c0e1241dedaf853a5f329a8",
+        "Modules\\Theme.lua": "dd49a90ae6610b158f82676016c54f69b86407fb03b1b1e4068c461374157ae5",
+        "Modules\\Controls.lua": "92dadfe84c982d80db6c5988417ba1ec5c3b3f111b6a96ef129dd732e1009fa4",
+        "Modules\\Compatibility.lua": "34a293e893fa5ddd4f6eead625ea84ae1548dcb6e776d68ccb3b9b1455da715b",
+        "Modules\\Client.lua": "c16a8591d72480b7b16761b4f85fac5dd651b62e55efef60bc32a0fa4c80ba74",
+        "Modules\\Journal.lua": "b0ebde47d6702e0a14da7af17d8b7434f1e3c70b45ce64f24fce2f31a1f0d983",
+        "Modules\\Options.lua": "a3cf7146011203a446ad97a536e8265e3df241e9e1bb245f9b6eef01a0994ca5",
+        "Modules\\Wishes.lua": "3c697bfad9b2a5dc2de1c4628901c4ded8303e4c0e8bee59a0a471fbc5b39f1f",
+        "Modules\\Emotes.lua": "902dca30b9ca3032a55487b2ae2e824da78e921e8d2a5eaabe1ea58d4a56eca4",
+        "Modules\\Combat.lua": "753d5928738bb7c5711c55ad873846befd8b2e4e92bd3156b182bd5dbe5bda81",
+        "Modules\\Media.lua": "f94ef361551da4ff5122005f47f375f0973ffb74d1306975e8bbb010cb8ff79c",
+        "Modules\\ConfigCatalog.lua": "89d435aee2eb1cc0310d5f991c710c18c8f5ed3fd44e8e3f8341346b91051981",
+        "Modules\\ConfigWidgets.lua": "9119318953f13ca64e10532555e76e0ac584898a644dd6b7ff30d5f1ff969fd7",
+        "Modules\\Config.lua": "168181e93758324831ed5aa2010d445fbe8d8b4faa26d771cf30616090df8456",
+        "Modules\\ConfigEditors.lua": "2e8bb860f6ae8f5446180b98ced56019dbeb6f1203f959735ea0952ee2c7ba66",
+        "Modules\\Presentation.lua": "5ae360e309c7053420f494b2228c6e6651761df9408b7cb0578164e3234f826a",
+        "Modules\\Workflow.lua": "e046589fa04aefa9ce107f63554e66f5d1415e39f981297196f884ea4d46259c",
+        "Modules\\Social.lua": "b7adf07183d0804244378fac38439cecb8ba8fd06e3867ca1ec222e59a2a18b7",
+        "Modules\\NativeSettings.lua": "073cf37151a9c57fe8ae370b5700205d91f3e0f56491c3aca913358448562bcb",
+        "Modules\\ConfigPlus.lua": "cb1a4a5a6cdc5c8e6baff77263404b6ad19fbcc2a9436243016e113c15b0540e",
+        "Modules\\Toolbox.lua": "b801520d98781f13a6c750e6cfe49337b5de6f2c17506c45063fd2a74209c1fc",
+        "Modules\\ConfigTools.lua": "b781b30a3ef8de40c0b6dc27ab2e000dc2db857edcaf8a87c94a21fbccf92729",
+        "Modules\\PratImport.lua": "bf911562e097c8f1751a1681fdd19f73843ce66ec03e84bf68d3517c4a7e9189",
+        "Modules\\Interop.lua": "db0ec3ee66e4c9183e385131dfbbb593d8481abb2d3f9e1190ed07ea68fee1c4",
+        "Modules\\PratOptions.lua": "f70971516f4c842a0ab0d8220b8799f7205d2db7952545048dcb2a615eadafe5",
+        "Modules\\Evolution.lua": "2aed59a469896821a5cd4edf93eeb703e402fde211acf6f9587894b1b3ea4b64",
+        "Modules\\Containers.lua": "021cf185cce23e0b8507e7ee46eca7cd67ba4a2fc599574a157150ad5ea11700",
+        "Modules\\ViewStyles.lua": "84959bcaa5a9e7cebd5485e0bf6c34f6545d7e1e51640351621fbdbae69d7a90",
+        "Modules\\InputPlus.lua": "161011b08686990e088265f3101eeb2322d480702bd5211aa5db6bcd0b4f89ba",
+        "Modules\\Lexicon.lua": "68bdd920d41e1ed34d947969b982ded305a77819bba890296651a4ddc46fd2d3",
+        "Languages\\Lexicons\\enUS.lua": "1d38b97852debd3dd8d5d70454e1568a884537d5fbbed156685fb7d1235b1905",
+        "Languages\\Lexicons\\ptBR.lua": "651af1ec1d554eb90bd1bc99797e4f84b8d60a62791b0d9bcd5fc5672cf0284c",
+        "Modules\\Identity.lua": "4aa168c830a8c7d1cfe356673955e963380acbe2cd5c0700f88efd195a471a9d",
+        "Modules\\FormattingPlus.lua": "947f21aeb2cea9badde85b6806a0447609e3e320f41331c82faa53bac4b0452f",
+        "Modules\\RuleOutputs.lua": "833ae98d153b92b515ac69486c95827bad9ae444d12f970bef7dc5aa55c550db",
+        "Modules\\NativeMemory.lua": "eb099d7d1f6e2e15e03dcea5b5d7f317bfd785279d91f85f81b8feb2004dc033",
+        "Modules\\CombatEngine.lua": "866f21465d529f5e99958befc3981351ab0d89f1f2603e96cfa8b5594dc6007c",
+        "Modules\\InteropPlus.lua": "122a2566f696dd3b898a7d64db1a6146c952fea74964f639315d96d859cc2bb7",
+        "Modules\\ImportEvolution.lua": "94a045f020978b7c905098fc6fee88e24c6458b014d166b04759c4c16a529d3c",
+        "Modules\\InlineWriting.lua": "f0ba0510e206f5253691524346e8955b4ea24a7afe1d86a4be02452d56344914",
+        "Modules\\Validation.lua": "3b259fc48f19e8cfe9659c7b3b48f27d1163f99d0d12dd71cf5326c7a280daa2"
+      }
+    },
+    "module-checks.json": {
+      "total": 12,
+      "passed": 12,
+      "checks": [
+        {
+          "disabled": [
+            "Containers"
+          ],
+          "passed": true
+        },
+        {
+          "disabled": [
+            "ViewStyles"
+          ],
+          "passed": true
+        },
+        {
+          "disabled": [
+            "InputPlus"
+          ],
+          "passed": true
+        },
+        {
+          "disabled": [
+            "Lexicon"
+          ],
+          "passed": true
+        },
+        {
+          "disabled": [
+            "InlineWriting"
+          ],
+          "passed": true
+        },
+        {
+          "disabled": [
+            "Identity"
+          ],
+          "passed": true
+        },
+        {
+          "disabled": [
+            "FormattingPlus"
+          ],
+          "passed": true
+        },
+        {
+          "disabled": [
+            "RuleOutputs"
+          ],
+          "passed": true
+        },
+        {
+          "disabled": [
+            "NativeMemory"
+          ],
+          "passed": true
+        },
+        {
+          "disabled": [
+            "CombatEngine"
+          ],
+          "passed": true
+        },
+        {
+          "disabled": [
+            "InteropPlus"
+          ],
+          "passed": true
+        },
+        {
+          "disabled": [
+            "Containers",
+            "ViewStyles",
+            "InputPlus",
+            "Lexicon",
+            "InlineWriting",
+            "Identity",
+            "FormattingPlus",
+            "RuleOutputs",
+            "NativeMemory",
+            "CombatEngine",
+            "InteropPlus"
+          ],
+          "passed": true
+        }
+      ],
+      "lua_files": {
+        "ChatSmithing.lua": "516cc1e8221aee38052206529839a88f7ee2c9944b149f27e8486b60a0747442",
+        "Modules\\Data.lua": "4320772e9d322d3f6082f37f20373ccedc5a2d529a75ecde2191a83da292d7f5",
+        "Modules\\Writing.lua": "e337a80f9f1be1b116e3039380ec5e61b103c66edbecfe2d3408df7f5c47e01a",
+        "Languages\\DefaultLanguages\\enUS.lua": "b6d0475d57fdba572c4724c4866a6c321b52ba478406d6586983c3b5b8502e62",
+        "Languages\\DefaultLanguages\\ptBR.lua": "3d5fc024fada863c75c50cbe81bca34428bb0b300f77b5a57e3b0b5edeae011d",
+        "Modules\\Chat.lua": "029645dc05c1ed873032711d0d0ec27145fd472ddc4d57e33697a75368630154",
+        "Modules\\Workspace.lua": "87dd546f248a6499ec1b441302a234bd485a074b7c0e1241dedaf853a5f329a8",
+        "Modules\\Theme.lua": "dd49a90ae6610b158f82676016c54f69b86407fb03b1b1e4068c461374157ae5",
+        "Modules\\Controls.lua": "92dadfe84c982d80db6c5988417ba1ec5c3b3f111b6a96ef129dd732e1009fa4",
+        "Modules\\Compatibility.lua": "34a293e893fa5ddd4f6eead625ea84ae1548dcb6e776d68ccb3b9b1455da715b",
+        "Modules\\Client.lua": "c16a8591d72480b7b16761b4f85fac5dd651b62e55efef60bc32a0fa4c80ba74",
+        "Modules\\Journal.lua": "b0ebde47d6702e0a14da7af17d8b7434f1e3c70b45ce64f24fce2f31a1f0d983",
+        "Modules\\Options.lua": "a3cf7146011203a446ad97a536e8265e3df241e9e1bb245f9b6eef01a0994ca5",
+        "Modules\\Wishes.lua": "3c697bfad9b2a5dc2de1c4628901c4ded8303e4c0e8bee59a0a471fbc5b39f1f",
+        "Modules\\Emotes.lua": "902dca30b9ca3032a55487b2ae2e824da78e921e8d2a5eaabe1ea58d4a56eca4",
+        "Modules\\Combat.lua": "753d5928738bb7c5711c55ad873846befd8b2e4e92bd3156b182bd5dbe5bda81",
+        "Modules\\Media.lua": "f94ef361551da4ff5122005f47f375f0973ffb74d1306975e8bbb010cb8ff79c",
+        "Modules\\ConfigCatalog.lua": "89d435aee2eb1cc0310d5f991c710c18c8f5ed3fd44e8e3f8341346b91051981",
+        "Modules\\ConfigWidgets.lua": "9119318953f13ca64e10532555e76e0ac584898a644dd6b7ff30d5f1ff969fd7",
+        "Modules\\Config.lua": "168181e93758324831ed5aa2010d445fbe8d8b4faa26d771cf30616090df8456",
+        "Modules\\ConfigEditors.lua": "2e8bb860f6ae8f5446180b98ced56019dbeb6f1203f959735ea0952ee2c7ba66",
+        "Modules\\Presentation.lua": "5ae360e309c7053420f494b2228c6e6651761df9408b7cb0578164e3234f826a",
+        "Modules\\Workflow.lua": "e046589fa04aefa9ce107f63554e66f5d1415e39f981297196f884ea4d46259c",
+        "Modules\\Social.lua": "b7adf07183d0804244378fac38439cecb8ba8fd06e3867ca1ec222e59a2a18b7",
+        "Modules\\NativeSettings.lua": "073cf37151a9c57fe8ae370b5700205d91f3e0f56491c3aca913358448562bcb",
+        "Modules\\ConfigPlus.lua": "cb1a4a5a6cdc5c8e6baff77263404b6ad19fbcc2a9436243016e113c15b0540e",
+        "Modules\\Toolbox.lua": "b801520d98781f13a6c750e6cfe49337b5de6f2c17506c45063fd2a74209c1fc",
+        "Modules\\ConfigTools.lua": "b781b30a3ef8de40c0b6dc27ab2e000dc2db857edcaf8a87c94a21fbccf92729",
+        "Modules\\PratImport.lua": "bf911562e097c8f1751a1681fdd19f73843ce66ec03e84bf68d3517c4a7e9189",
+        "Modules\\Interop.lua": "db0ec3ee66e4c9183e385131dfbbb593d8481abb2d3f9e1190ed07ea68fee1c4",
+        "Modules\\PratOptions.lua": "f70971516f4c842a0ab0d8220b8799f7205d2db7952545048dcb2a615eadafe5",
+        "Modules\\Evolution.lua": "2aed59a469896821a5cd4edf93eeb703e402fde211acf6f9587894b1b3ea4b64",
+        "Modules\\Containers.lua": "021cf185cce23e0b8507e7ee46eca7cd67ba4a2fc599574a157150ad5ea11700",
+        "Modules\\ViewStyles.lua": "84959bcaa5a9e7cebd5485e0bf6c34f6545d7e1e51640351621fbdbae69d7a90",
+        "Modules\\InputPlus.lua": "161011b08686990e088265f3101eeb2322d480702bd5211aa5db6bcd0b4f89ba",
+        "Modules\\Lexicon.lua": "68bdd920d41e1ed34d947969b982ded305a77819bba890296651a4ddc46fd2d3",
+        "Languages\\Lexicons\\enUS.lua": "1d38b97852debd3dd8d5d70454e1568a884537d5fbbed156685fb7d1235b1905",
+        "Languages\\Lexicons\\ptBR.lua": "651af1ec1d554eb90bd1bc99797e4f84b8d60a62791b0d9bcd5fc5672cf0284c",
+        "Modules\\Identity.lua": "4aa168c830a8c7d1cfe356673955e963380acbe2cd5c0700f88efd195a471a9d",
+        "Modules\\FormattingPlus.lua": "947f21aeb2cea9badde85b6806a0447609e3e320f41331c82faa53bac4b0452f",
+        "Modules\\RuleOutputs.lua": "833ae98d153b92b515ac69486c95827bad9ae444d12f970bef7dc5aa55c550db",
+        "Modules\\NativeMemory.lua": "eb099d7d1f6e2e15e03dcea5b5d7f317bfd785279d91f85f81b8feb2004dc033",
+        "Modules\\CombatEngine.lua": "866f21465d529f5e99958befc3981351ab0d89f1f2603e96cfa8b5594dc6007c",
+        "Modules\\InteropPlus.lua": "122a2566f696dd3b898a7d64db1a6146c952fea74964f639315d96d859cc2bb7",
+        "Modules\\ImportEvolution.lua": "94a045f020978b7c905098fc6fee88e24c6458b014d166b04759c4c16a529d3c",
+        "Modules\\InlineWriting.lua": "f0ba0510e206f5253691524346e8955b4ea24a7afe1d86a4be02452d56344914",
+        "Modules\\Validation.lua": "3b259fc48f19e8cfe9659c7b3b48f27d1163f99d0d12dd71cf5326c7a280daa2"
+      }
+    },
+    "native-benchmark.json": {
+      "runtime": "isolated Lua 5.1",
+      "native_repaints": 1000,
+      "total_ms": 613.0000000000001,
+      "mean_ms": 0.6130000000000001,
+      "pooled_visible_labels": 5,
+      "native_text_writes": 0,
+      "1000_queued_changes_scans": 1,
+      "worker_asleep_after": true,
+      "lua_files": {
+        "ChatSmithing.lua": "516cc1e8221aee38052206529839a88f7ee2c9944b149f27e8486b60a0747442",
+        "Modules/Data.lua": "4320772e9d322d3f6082f37f20373ccedc5a2d529a75ecde2191a83da292d7f5",
+        "Modules/Writing.lua": "e337a80f9f1be1b116e3039380ec5e61b103c66edbecfe2d3408df7f5c47e01a",
+        "Languages/DefaultLanguages/enUS.lua": "b6d0475d57fdba572c4724c4866a6c321b52ba478406d6586983c3b5b8502e62",
+        "Languages/DefaultLanguages/ptBR.lua": "3d5fc024fada863c75c50cbe81bca34428bb0b300f77b5a57e3b0b5edeae011d",
+        "Modules/Chat.lua": "029645dc05c1ed873032711d0d0ec27145fd472ddc4d57e33697a75368630154",
+        "Modules/Workspace.lua": "87dd546f248a6499ec1b441302a234bd485a074b7c0e1241dedaf853a5f329a8",
+        "Modules/Theme.lua": "dd49a90ae6610b158f82676016c54f69b86407fb03b1b1e4068c461374157ae5",
+        "Modules/Controls.lua": "92dadfe84c982d80db6c5988417ba1ec5c3b3f111b6a96ef129dd732e1009fa4",
+        "Modules/Compatibility.lua": "34a293e893fa5ddd4f6eead625ea84ae1548dcb6e776d68ccb3b9b1455da715b",
+        "Modules/Client.lua": "c16a8591d72480b7b16761b4f85fac5dd651b62e55efef60bc32a0fa4c80ba74",
+        "Modules/Journal.lua": "b0ebde47d6702e0a14da7af17d8b7434f1e3c70b45ce64f24fce2f31a1f0d983",
+        "Modules/Options.lua": "a3cf7146011203a446ad97a536e8265e3df241e9e1bb245f9b6eef01a0994ca5",
+        "Modules/Wishes.lua": "3c697bfad9b2a5dc2de1c4628901c4ded8303e4c0e8bee59a0a471fbc5b39f1f",
+        "Modules/Emotes.lua": "902dca30b9ca3032a55487b2ae2e824da78e921e8d2a5eaabe1ea58d4a56eca4",
+        "Modules/Combat.lua": "753d5928738bb7c5711c55ad873846befd8b2e4e92bd3156b182bd5dbe5bda81",
+        "Modules/Media.lua": "f94ef361551da4ff5122005f47f375f0973ffb74d1306975e8bbb010cb8ff79c",
+        "Modules/ConfigCatalog.lua": "89d435aee2eb1cc0310d5f991c710c18c8f5ed3fd44e8e3f8341346b91051981",
+        "Modules/ConfigWidgets.lua": "9119318953f13ca64e10532555e76e0ac584898a644dd6b7ff30d5f1ff969fd7",
+        "Modules/Config.lua": "168181e93758324831ed5aa2010d445fbe8d8b4faa26d771cf30616090df8456",
+        "Modules/ConfigEditors.lua": "2e8bb860f6ae8f5446180b98ced56019dbeb6f1203f959735ea0952ee2c7ba66",
+        "Modules/Presentation.lua": "5ae360e309c7053420f494b2228c6e6651761df9408b7cb0578164e3234f826a",
+        "Modules/Workflow.lua": "e046589fa04aefa9ce107f63554e66f5d1415e39f981297196f884ea4d46259c",
+        "Modules/Social.lua": "b7adf07183d0804244378fac38439cecb8ba8fd06e3867ca1ec222e59a2a18b7",
+        "Modules/NativeSettings.lua": "073cf37151a9c57fe8ae370b5700205d91f3e0f56491c3aca913358448562bcb",
+        "Modules/ConfigPlus.lua": "cb1a4a5a6cdc5c8e6baff77263404b6ad19fbcc2a9436243016e113c15b0540e",
+        "Modules/Toolbox.lua": "b801520d98781f13a6c750e6cfe49337b5de6f2c17506c45063fd2a74209c1fc",
+        "Modules/ConfigTools.lua": "b781b30a3ef8de40c0b6dc27ab2e000dc2db857edcaf8a87c94a21fbccf92729",
+        "Modules/PratImport.lua": "bf911562e097c8f1751a1681fdd19f73843ce66ec03e84bf68d3517c4a7e9189",
+        "Modules/Interop.lua": "db0ec3ee66e4c9183e385131dfbbb593d8481abb2d3f9e1190ed07ea68fee1c4",
+        "Modules/PratOptions.lua": "f70971516f4c842a0ab0d8220b8799f7205d2db7952545048dcb2a615eadafe5",
+        "Modules/Evolution.lua": "2aed59a469896821a5cd4edf93eeb703e402fde211acf6f9587894b1b3ea4b64",
+        "Modules/Containers.lua": "021cf185cce23e0b8507e7ee46eca7cd67ba4a2fc599574a157150ad5ea11700",
+        "Modules/ViewStyles.lua": "84959bcaa5a9e7cebd5485e0bf6c34f6545d7e1e51640351621fbdbae69d7a90",
+        "Modules/InputPlus.lua": "161011b08686990e088265f3101eeb2322d480702bd5211aa5db6bcd0b4f89ba",
+        "Modules/Lexicon.lua": "68bdd920d41e1ed34d947969b982ded305a77819bba890296651a4ddc46fd2d3",
+        "Languages/Lexicons/enUS.lua": "1d38b97852debd3dd8d5d70454e1568a884537d5fbbed156685fb7d1235b1905",
+        "Languages/Lexicons/ptBR.lua": "651af1ec1d554eb90bd1bc99797e4f84b8d60a62791b0d9bcd5fc5672cf0284c",
+        "Modules/Identity.lua": "4aa168c830a8c7d1cfe356673955e963380acbe2cd5c0700f88efd195a471a9d",
+        "Modules/FormattingPlus.lua": "947f21aeb2cea9badde85b6806a0447609e3e320f41331c82faa53bac4b0452f",
+        "Modules/RuleOutputs.lua": "833ae98d153b92b515ac69486c95827bad9ae444d12f970bef7dc5aa55c550db",
+        "Modules/NativeMemory.lua": "eb099d7d1f6e2e15e03dcea5b5d7f317bfd785279d91f85f81b8feb2004dc033",
+        "Modules/CombatEngine.lua": "866f21465d529f5e99958befc3981351ab0d89f1f2603e96cfa8b5594dc6007c",
+        "Modules/InteropPlus.lua": "122a2566f696dd3b898a7d64db1a6146c952fea74964f639315d96d859cc2bb7",
+        "Modules/ImportEvolution.lua": "94a045f020978b7c905098fc6fee88e24c6458b014d166b04759c4c16a529d3c",
+        "Modules/InlineWriting.lua": "f0ba0510e206f5253691524346e8955b4ea24a7afe1d86a4be02452d56344914",
+        "Modules/Validation.lua": "3b259fc48f19e8cfe9659c7b3b48f27d1163f99d0d12dd71cf5326c7a280daa2"
+      },
+      "limitations": "Model timings and metrics, not actual native font rendering, keyboard/caret behavior, FPS or taint certification."
+    }
+  },
+  "old_ownership_reproduction": {
+    "source": "[local build reference]",
+    "lua": "Lua 5.1",
+    "stricter_contracts": "unsupported OnArrowPressed rejects GetScript/SetScript/HookScript on EditBox",
+    "lua_files": {
+      "ChatSmithing.lua": "1080f433c3ff7c8ccb6481ebde57e9a49b6d8ba00f30fbb0db65220072a1e722",
+      "Modules\\Data.lua": "4320772e9d322d3f6082f37f20373ccedc5a2d529a75ecde2191a83da292d7f5",
+      "Modules\\Writing.lua": "e337a80f9f1be1b116e3039380ec5e61b103c66edbecfe2d3408df7f5c47e01a",
+      "Languages\\DefaultLanguages\\enUS.lua": "b6d0475d57fdba572c4724c4866a6c321b52ba478406d6586983c3b5b8502e62",
+      "Languages\\DefaultLanguages\\ptBR.lua": "3d5fc024fada863c75c50cbe81bca34428bb0b300f77b5a57e3b0b5edeae011d",
+      "Modules\\Chat.lua": "029645dc05c1ed873032711d0d0ec27145fd472ddc4d57e33697a75368630154",
+      "Modules\\Workspace.lua": "87dd546f248a6499ec1b441302a234bd485a074b7c0e1241dedaf853a5f329a8",
+      "Modules\\Theme.lua": "dd49a90ae6610b158f82676016c54f69b86407fb03b1b1e4068c461374157ae5",
+      "Modules\\Controls.lua": "92dadfe84c982d80db6c5988417ba1ec5c3b3f111b6a96ef129dd732e1009fa4",
+      "Modules\\Compatibility.lua": "34a293e893fa5ddd4f6eead625ea84ae1548dcb6e776d68ccb3b9b1455da715b",
+      "Modules\\Client.lua": "c16a8591d72480b7b16761b4f85fac5dd651b62e55efef60bc32a0fa4c80ba74",
+      "Modules\\Journal.lua": "b0ebde47d6702e0a14da7af17d8b7434f1e3c70b45ce64f24fce2f31a1f0d983",
+      "Modules\\Options.lua": "a3cf7146011203a446ad97a536e8265e3df241e9e1bb245f9b6eef01a0994ca5",
+      "Modules\\Wishes.lua": "3c697bfad9b2a5dc2de1c4628901c4ded8303e4c0e8bee59a0a471fbc5b39f1f",
+      "Modules\\Emotes.lua": "902dca30b9ca3032a55487b2ae2e824da78e921e8d2a5eaabe1ea58d4a56eca4",
+      "Modules\\Combat.lua": "753d5928738bb7c5711c55ad873846befd8b2e4e92bd3156b182bd5dbe5bda81",
+      "Modules\\Media.lua": "f94ef361551da4ff5122005f47f375f0973ffb74d1306975e8bbb010cb8ff79c",
+      "Modules\\ConfigCatalog.lua": "89d435aee2eb1cc0310d5f991c710c18c8f5ed3fd44e8e3f8341346b91051981",
+      "Modules\\ConfigWidgets.lua": "9119318953f13ca64e10532555e76e0ac584898a644dd6b7ff30d5f1ff969fd7",
+      "Modules\\Config.lua": "168181e93758324831ed5aa2010d445fbe8d8b4faa26d771cf30616090df8456",
+      "Modules\\ConfigEditors.lua": "2e8bb860f6ae8f5446180b98ced56019dbeb6f1203f959735ea0952ee2c7ba66",
+      "Modules\\Presentation.lua": "5ae360e309c7053420f494b2228c6e6651761df9408b7cb0578164e3234f826a",
+      "Modules\\Workflow.lua": "e046589fa04aefa9ce107f63554e66f5d1415e39f981297196f884ea4d46259c",
+      "Modules\\Social.lua": "b7adf07183d0804244378fac38439cecb8ba8fd06e3867ca1ec222e59a2a18b7",
+      "Modules\\NativeSettings.lua": "073cf37151a9c57fe8ae370b5700205d91f3e0f56491c3aca913358448562bcb",
+      "Modules\\ConfigPlus.lua": "cb1a4a5a6cdc5c8e6baff77263404b6ad19fbcc2a9436243016e113c15b0540e",
+      "Modules\\Toolbox.lua": "b801520d98781f13a6c750e6cfe49337b5de6f2c17506c45063fd2a74209c1fc",
+      "Modules\\ConfigTools.lua": "b781b30a3ef8de40c0b6dc27ab2e000dc2db857edcaf8a87c94a21fbccf92729",
+      "Modules\\PratImport.lua": "bf911562e097c8f1751a1681fdd19f73843ce66ec03e84bf68d3517c4a7e9189",
+      "Modules\\Interop.lua": "db0ec3ee66e4c9183e385131dfbbb593d8481abb2d3f9e1190ed07ea68fee1c4",
+      "Modules\\PratOptions.lua": "f70971516f4c842a0ab0d8220b8799f7205d2db7952545048dcb2a615eadafe5",
+      "Modules\\Evolution.lua": "2aed59a469896821a5cd4edf93eeb703e402fde211acf6f9587894b1b3ea4b64",
+      "Modules\\Containers.lua": "021cf185cce23e0b8507e7ee46eca7cd67ba4a2fc599574a157150ad5ea11700",
+      "Modules\\ViewStyles.lua": "84959bcaa5a9e7cebd5485e0bf6c34f6545d7e1e51640351621fbdbae69d7a90",
+      "Modules\\InputPlus.lua": "cd3aa8ed1b374121e8bef257aa4394158a12ddc9ec219c33e6510275d58f1ede",
+      "Modules\\Lexicon.lua": "68bdd920d41e1ed34d947969b982ded305a77819bba890296651a4ddc46fd2d3",
+      "Languages\\Lexicons\\enUS.lua": "1d38b97852debd3dd8d5d70454e1568a884537d5fbbed156685fb7d1235b1905",
+      "Languages\\Lexicons\\ptBR.lua": "651af1ec1d554eb90bd1bc99797e4f84b8d60a62791b0d9bcd5fc5672cf0284c",
+      "Modules\\Identity.lua": "4aa168c830a8c7d1cfe356673955e963380acbe2cd5c0700f88efd195a471a9d",
+      "Modules\\FormattingPlus.lua": "947f21aeb2cea9badde85b6806a0447609e3e320f41331c82faa53bac4b0452f",
+      "Modules\\RuleOutputs.lua": "833ae98d153b92b515ac69486c95827bad9ae444d12f970bef7dc5aa55c550db",
+      "Modules\\NativeMemory.lua": "eb099d7d1f6e2e15e03dcea5b5d7f317bfd785279d91f85f81b8feb2004dc033",
+      "Modules\\CombatEngine.lua": "866f21465d529f5e99958befc3981351ab0d89f1f2603e96cfa8b5594dc6007c",
+      "Modules\\InteropPlus.lua": "122a2566f696dd3b898a7d64db1a6146c952fea74964f639315d96d859cc2bb7",
+      "Modules\\ImportEvolution.lua": "94a045f020978b7c905098fc6fee88e24c6458b014d166b04759c4c16a529d3c",
+      "Modules\\InlineWriting.lua": "1b9d9537ad9880f49c6a431946289b01087d196c6392eca36936f6125083b472",
+      "Modules\\Validation.lua": "3b259fc48f19e8cfe9659c7b3b48f27d1163f99d0d12dd71cf5326c7a280daa2"
+    },
+    "total": 1,
+    "passed": 0,
+    "tests": [
+      {
+        "name": "native_color_words_use_fontstrings_without_underlines_or_draft_mutation",
+        "passed": false,
+        "error": "[string \"<python>\"]:1: assertion failed!\nstack traceback:\n\t[string \"<python>\"]:1: in main chunk\n\t[C]: in function 'assert'"
+      }
+    ]
+  },
+  "language_manifest": {
+    "repository": "https://github.com/LibreOffice/dictionaries",
+    "commit": "67032ee957631908098a72edf48dc81cac27e369",
+    "files": {
+      "en_en_US.aff": {
+        "sha256": "e746c882dd6f303c2c46e7452804b9201115a6942cfeb15f18f8edf774d2e24e",
+        "bytes": 3205
+      },
+      "en_en_US.dic": {
+        "sha256": "f0b1a234bd178bdd01875b2a392a9647f888b8fe879f79c52aae62c2759b3647",
+        "bytes": 551762
+      },
+      "en_README_en_US.txt": {
+        "sha256": "168b4c01cb841f766a72f310b065c04d09cff46376c37a81d799593ce751c371",
+        "bytes": 15732
+      },
+      "pt_BR_pt_BR.aff": {
+        "sha256": "21d8ad2a769a60e17e2b5ea4ef11d4d593a58b9e2a82d642ef82d6a4c5523865",
+        "bytes": 979792
+      },
+      "pt_BR_pt_BR.dic": {
+        "sha256": "a38bfb26b68ece2834e79fe83e48d5792652970ace12db89d1b9674bf9933183",
+        "bytes": 4477695
+      },
+      "pt_BR_README_en.txt": {
+        "sha256": "bb064f3db7ba5f5536da7d079773f692c5f928822e8aebc3d78259ff6cceb9e5",
+        "bytes": 1461
+      },
+      "pt_BR_README_pt_BR.txt": {
+        "sha256": "9974ce691fdc1fe731717d7a2dc668244405fdc2bf9bf3367eb9b29e85177c88",
+        "bytes": 16348
+      }
+    },
+    "resources": {
+      "enUS": {
+        "label": "English (United States), SCOWL 60",
+        "roots": 49568,
+        "license": "SCOWL collective and constituent permissive licenses; complete notice in en_README_en_US.txt",
+        "source": "https://github.com/LibreOffice/dictionaries/tree/67032ee957631908098a72edf48dc81cac27e369/en",
+        "coverage": "Complete pinned upstream dictionary and affix data; bounded supported-rule checker",
+        "packaged_sha256": "1d38b97852debd3dd8d5d70454e1568a884537d5fbbed156685fb7d1235b1905",
+        "runtime_encoding": "bounded sorted read-only blocks; no per-root runtime expansion",
+        "indexed_roots": 48262
+      },
+      "ptBR": {
+        "label": "Português (Brasil), VERO",
+        "roots": 312368,
+        "license": "LGPL-3.0 / MPL; original notices retained in pt_BR_README_en.txt and pt_BR_README_pt_BR.txt",
+        "source": "https://github.com/LibreOffice/dictionaries/tree/67032ee957631908098a72edf48dc81cac27e369/pt_BR",
+        "coverage": "Complete pinned upstream dictionary and affix data; bounded supported-rule checker",
+        "packaged_sha256": "651af1ec1d554eb90bd1bc99797e4f84b8d60a62791b0d9bcd5fc5672cf0284c",
+        "runtime_encoding": "bounded sorted read-only blocks; no per-root runtime expansion",
+        "indexed_roots": 311603
+      }
+    }
+  }
+}

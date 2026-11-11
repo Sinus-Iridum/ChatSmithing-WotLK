@@ -1,0 +1,4 @@
+ChatSmithing v1.02.056
+
+- Added color-source inspection commands and diagnostics for capturing, routing, and
+  displaying messages.

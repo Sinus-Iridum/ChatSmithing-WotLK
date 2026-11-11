@@ -1,0 +1,4 @@
+ChatSmithing v1.02.047
+
+- Captured important diagnostics and warnings sent directly to any Blizzard chat
+  frame.

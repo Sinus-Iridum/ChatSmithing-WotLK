@@ -1,0 +1,6 @@
+ChatSmithing v1.02.006
+
+- Added roadmap notes for:.
+- Added/fixed now:.
+- /p , /g , /r , /s , /y , /1 etc. now promote the input channel when you press space,
+  Prat-style.

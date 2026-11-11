@@ -1,0 +1,6 @@
+ChatSmithing v1.13.000
+
+- Add a real Combat Log tab from Tabs & panes > Tabs or Combat view, or /cs combat
+  tab.
+- Combat tabs capture original-client combat events into CS-owned, bounded history.
+- Optional combat-tab saving across reloads is off by default.

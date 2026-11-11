@@ -1,0 +1,11 @@
+ChatSmithing v1.02.075 - Hardening candidate
+
+Fixes Blizzard restoration, EMOTE normalization, tab reset state, message/search decorations, repeated-message color identity, bounded caches, rendering/class-cache work, native sent-history hooks, input binding deferral, Filters clipping, transcript wrapping, and Unicode/hyperlink word handling.
+
+Preserves current features and settings. Interface Reforge remains deferred.
+
+Validation: 48/48 Lua 5.1 mock regression checks, complete Lua 5.1 compilation, XML/TOC and ZIP checks. In-game acceptance is still required.
+
+Test after reload: startup/layout, extra Blizzard chat windows, /played and repeated colors, WIM/links, scrolling/Search/Filters/Stash, native and custom input, other focused editboxes, protected commands, combat transitions, sent history, and wrapped Transcript search.
+
+Original v1.02.074 remains the rollback baseline.

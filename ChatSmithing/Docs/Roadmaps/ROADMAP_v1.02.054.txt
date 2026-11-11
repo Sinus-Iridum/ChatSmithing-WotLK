@@ -1,0 +1,17 @@
+ChatSmithing v1.02.054 notes
+
+AddMessage color reconciliation.
+
+Problem:
+- Some messages arrive first through CHAT_MSG_SYSTEM and get rendered with generic system yellow.
+- The same text later arrives through ChatFrame:AddMessage(text, r, g, b) with the real Blizzard/Prat RGB, such as green server broadcasts.
+- Dedupe/filtering could prevent the later AddMessage copy from displaying, but the existing stored event line was not upgraded to the real RGB.
+
+Fix:
+- When AddMessage provides usable RGB, ChatSmithing now normalizes the text and searches recent stored message records for the same text.
+- Matching event/string records are upgraded with addMessageHex/rgb metadata.
+- Timestamped plain-body lines are recolored by body while keeping the timestamp separate.
+- Final renderer now passes the original message record into GetLineRenderRGB instead of the rendered string, so stored metadata is actually used.
+
+Protected landmark:
+- v1.02.040 native Blizzard editbox docking path was not touched.

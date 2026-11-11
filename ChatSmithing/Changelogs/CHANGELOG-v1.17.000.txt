@@ -1,0 +1,5 @@
+ChatSmithing v1.17.000
+
+- Added Profiles > Import from Blizzard chat.
+- /cs importblizz preview.
+- /cs importblizz create Native import.

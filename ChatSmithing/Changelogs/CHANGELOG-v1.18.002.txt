@@ -1,0 +1,5 @@
+ChatSmithing v1.18.002
+
+- Custom editor typing and draft clearing no longer detach unchanged message.
+- Settings-search results now leave hidden section cards and appear in the.
+- Native Blizzard input's checkbox and label are centered together in its row.

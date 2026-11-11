@@ -1,0 +1,5 @@
+ChatSmithing v1.16.002
+
+- Fixed repeated Say messages turning orange: the old color fallback classified zzzz
+  and common words as emotes, then reused that guess for subsequent identical
+  messages.

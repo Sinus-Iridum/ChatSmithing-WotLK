@@ -1,0 +1,11 @@
+ChatSmithing v1.02.040 notes
+
+Native Blizzard editbox docking hotfix:
+- Restores automatic docking when Blizzard opens its editbox naturally.
+- Uses scheduled ClearAllPoints/SetPoint only.
+- Does not SetParent the Blizzard editbox, preventing the C stack overflow from v1.02.038.
+- Does not force focus and does not keep reopening the editbox.
+
+Reason:
+- v1.02.039 was safe but left the editbox on Blizzard chat when Blizzard opened it naturally.
+- The unsafe part was SetParent, not the visual anchoring itself.

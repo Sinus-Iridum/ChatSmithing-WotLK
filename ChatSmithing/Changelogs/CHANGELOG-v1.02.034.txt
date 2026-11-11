@@ -1,0 +1,7 @@
+ChatSmithing v1.02.034
+
+- Added a persistent themed native input shell behind Blizzard's editbox so the input
+  area is not left visually empty when Blizzard hides the actual editbox.
+- Native-input left selector now says Chat instead of Mode.
+- Native input channel switching now sets both Blizzard editbox fields and secure
+  attributes where available.

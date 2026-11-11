@@ -1,0 +1,3 @@
+ChatSmithing v1.10.003
+
+- Guard unnamed frame/editbox names, and use ASCII token/trim boundaries that.

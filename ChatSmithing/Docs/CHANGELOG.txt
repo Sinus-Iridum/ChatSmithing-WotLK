@@ -1,0 +1,1881 @@
+# ChatSmithing 1.18.006
+
+Closing Find restores the Combat Log view for the selected combat preset. Find
+filters the main Combat Log only while its panel is open. Reopening Find applies
+the query again.
+
+Run `/reload` to load the update.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.18.005
+
+Fixed invisible Blizzard input when Hide Blizzard chat is enabled. The borrowed
+editor no longer inherits the hidden chat output's transparency.
+
+The hide routine also stops reopening the editor after Escape or Enter and
+respects Blizzard's active/inactive input fade. Switching between CS and Blizzard
+input releases the previous hiding state. Original native chat settings and
+typing/command handlers are preserved.
+
+Run /reload. No settings reset or profile migration is needed.
+
+Validation: 1303/1303 isolated Lua5.1 checks passed in one full final-source run, including21 new native-input/hide cases. Additional checks: four original30300 editor cases,39 original formatter comparisons,16 module opt-outs,all46 pages,51 Lua sources,53 unchanged TOC entries and two XML files. 219238 personal scalar values preserved inertly. Media/language/reference bytes unchanged. Standalone luac unavailable; Lua5.1 loadstring syntax passed. Real-client rendering/focus/protected-command taint remain pending.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.18.004
+
+- Added **Resize from top while locked**, off by default, under Layout & buttons
+  > Window & resizing > Movement and resizing.
+- Enable it to drag the top edge up for more readable chat, or down afterward,
+  while the window stays locked. Height changes; bottom position and width stay
+  fixed. Movement and other resize edges remain locked.
+- Works with existing live/on-release resizing and the current chat scale.
+  Revoking permission during a drag stops it at the next frame; lost mouse
+  release also restores normal layout without changing the lock.
+- Added searchable option/help and profile validation. Existing settings and
+  fonts are preserved. No new background timer or other-addon changes.
+
+Run /reload. Real-client mouse/geometry and protected-frame acceptance remain
+pending; automated checks use an isolated legacy-client model.
+
+Validation: 1282/1282 isolated Lua5.1 checks passed in one full final-source run, including 18 new lock-exception cases. Additional checks: 39 original30300 formatter comparisons, 16 module opt-outs, all46 settings pages, 51 Lua sources, 53 unchanged TOC entries and two XML files. 216939 personal scalar values preserved with inert parsing. The actual settings checkbox and top-only gesture also passed in the geometry model. Media/language/reference bytes unchanged. Standalone luac unavailable; Lua5.1 loadstring syntax checks passed. Actual client mouse, geometry and protected-frame behavior remain pending.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.18.003
+
+- Repaired Transcript scroll-child sizing, native scroll-range synchronization
+  and redraw after Refresh/tab changes. Long and short snapshots share the same
+  range/layout path; old cached surfaces are explicitly refreshed.
+- Wheel and scrollbar movement no longer get overridden by unfocused/repeated
+  cursor events. Large text's mouse area is clipped to the visible slice.
+- Refresh/clear/rapid tab changes keep the latest snapshot. Pending layout stops
+  after settling and is cancelled on close. Copy/search/color/ESC behavior stays.
+- Transcript tabs now follow CS main-chat order, including split-container
+  ordering. Hidden/other-pane tabs follow afterward. More tabs and All tabs use
+  the same ordering. Reordering updates navigation without disrupting copying.
+- Transcript's selected tab keeps its highlight after the pointer leaves it.
+
+Run /reload. Existing chat, archive and settings are preserved. Transcript remains
+a manual snapshot: Refresh loads newer messages, allowing stable text selection.
+Automated results are isolated Lua/client models; in-game rendering still needs
+confirmation. No other addon or personal SavedVariables file is modified.
+
+Validation: 1264/1264 isolated Lua5.1 checks passed in one full final-source run, including 24 new Transcript cases. Additional checks: 39 original30300 formatter comparisons, 16 module opt-outs, all46 settings pages, 51 Lua sources, 53 unchanged TOC entries and two XML files. 181923 personal scalar values preserved with inert parsing; all8 actual tab snapshots/history sizes and main ordering checked in the scroll-surface model. Media/language/reference bytes unchanged. Standalone luac unavailable; Lua5.1 loadstring syntax checks passed. Actual client rendering, scrolling and copy behavior remain pending.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.18.002
+
+- Custom editor typing and draft clearing no longer detach unchanged message
+  anchors. Actual editor growth/collapse gets one settled-layout repaint. This
+  addresses the input-specific path missed by 1.18.001's mode-switch-only fix.
+- Settings-search results now leave hidden section cards and appear in the
+  result list. Choosing a result opens its section and highlights the setting.
+- Native Blizzard input's checkbox and label are centered together in its row.
+  Highlights stay attached to their setting rather than following pooled rows.
+- Shift-click item-link insertion now reaches the focused CS editor from native
+  UI callers. Native drafts, auction search and macro-editor fallbacks retain
+  the prior function's behavior when the CS draft is not active.
+
+Existing settings and histories are preserved. No other add-on or SavedVariables
+file is edited. Run /reload. Actual game rendering and item-link/taint acceptance
+remain pending; isolated tests are not a substitute for those client checks.
+
+Validation: 1240/1240 isolated Lua5.1 cases passed in one full final-source run, including 26 new cases. Additional checks: 39 original30300 formatter comparisons, 16 module opt-outs, all46 settings pages, 51 Lua sources, 53 unchanged TOC entries and two XML files. 71262 existing personal scalar values preserved using inert parsing. The reported paths also pass with the actual saved Main-tab ID/settings. All media/language/reference bytes unchanged. Standalone luac unavailable; actual Lua5.1 loadstring syntax checks passed. Actual game repainting, item linking and taint behavior remain unverified.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.18.001
+
+Changing editbox mode now schedules a redraw after layout settles, so the current
+chat tab does not need to be clicked again. Other tabs' unread counts are retained.
+
+Line is the default icon family for new profiles. Explicit saved family choices
+remain intact. Active utility buttons now use a smooth round green indicator.
+Settings navigation and preview-mode selection keep a visible highlight after
+hover ends and after theme changes.
+
+Private tooltip lines clear their previous height before wrapping, allowing full
+help text to display. Hovered control status and dynamic settings help update
+without mouse re-entry. The refresh runs only while the tooltip is visible and
+stops on hide.
+
+Player names now have visible examples for main/alt names, raid target markers,
+raid subgroup, level and supported identity options. The live sample uses level
+80, raid group 3 and a star. Examples use the actual formatter and keep synthetic
+data out of real roster/class caches and saved settings.
+
+Show event names is now labelled Show message type labels, with examples such as
+<SAY>, <CHANNEL> and <WHISPER>. This is a diagnostic message prefix, unrelated to
+calendar events. The saved option and formatting behavior are retained.
+
+Chat bubbles now recognize native backdrop-based frames as well as legacy
+background textures. CS yields while Prat's Bubbles module is active; disable
+that Prat module to use CS styling. CS does not change Prat settings. Bubble
+ownership is explained on the Chat bubbles page.
+
+Bubble styling avoids redundant font/surface writes, handles {rt1} through {rt8},
+and applies tint to the actual border. Background transparency also hides the
+tail. Restoration changes only properties CS still owns; it preserves newer
+foreign styling and text on reused frames. Unselected surface options do not
+override native surface colors. Opacity scales the original surface alpha.
+
+Load with `/reload`. This update adds no assets or TOC entries. In-game visual
+appearance and the reported tab behavior still need user acceptance; development
+used isolated checks and source review, without game/PC control.
+
+Validation: 1214/1214 final-source isolated Lua5.1 checks passed across preserved full and targeted runs, including 23 new polish cases. Additional checks: 39 original-client formatter comparisons, 16 module opt-outs, 46 settings pages, 51 Lua sources, 53 unchanged TOC entries and two XML files. 71262 personal scalar values were preserved with inert parsing. All artwork and language/reference bytes are unchanged. Standalone luac is unavailable; actual Lua5.1 loadstring checks passed. In-game acceptance remains pending.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.18.000
+
+Appearance > Utility icons now uses a responsive card gallery. Each family has
+a description, realistic samples and an explicit selected state. A compact
+active preview can expand to all thirty utility actions. Clicking samples never
+runs a chat action. Selection applies immediately and supports Undo.
+
+Line and Solid retain every original symbol. Rounded, Pixel, Terminal, Stencil,
+Circuit, Hex, Facet and Badge have rebuilt artwork with stronger visual
+differences. Original symbols and labels remain selectable. Saved family IDs
+are preserved.
+
+The Settings button has an independent visual picker, including five new
+choices: Cog, Wrench, Mixer, Switches and Dial. Family default follows the
+selected family; Original preserves the previous Settings glyph. Existing
+glyphs and Cfg text are still available. The toolbar option and raw
+`/cs configbutton` command use the same preference.
+
+CS control and settings help now uses a private text tooltip. Questie's global
+GameTooltip object-name scanner cannot append quests to this frame. Native
+item/spell hyperlinks keep their existing tooltip integrations. Questie itself
+is unchanged.
+
+Custom-input layout now has one owner. Other layout routines stop resetting
+its height and anchors. Same-line typing no longer reapplies font and geometry.
+Draft assistance runs on the next frame, after the client settles its caret;
+Enter flushes pending work immediately. A stale caret beyond deleted text is
+clamped to the end. Borrowed Blizzard input retains its own handling.
+
+This build adds versioned texture files to avoid reusing cached old atlases.
+Restarting WoW once is recommended for the first artwork load. Existing settings
+are preserved. Visual appearance and typing feel still need in-game acceptance;
+no game/PC control was used during development.
+
+Validation: 1191/1191 isolated Lua5.1 checks passed, including 21 new UI/input cases. Additional checks: 39 original-client formatter comparisons, 16 module opt-outs, 46 settings pages, 51 Lua sources, 53 unchanged TOC entries and two XML files. 911 personal scalar values are preserved by inert parsing. Standalone luac is unavailable; actual Lua5.1 loadstring checks passed. Live visual and typing acceptance remains pending.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.17.002
+
+Fixed text sitting too high in ChatSmithing's own input box. Text and caret now
+use physical padding within the input border, including when the legacy client's
+multiline EditBox sizes itself to its contents.
+
+Spelling marks and word hit areas follow the corrected text position. The Aa
+button stays inside the input border while a long draft scrolls. Custom text
+insets are restored when the regular window layout refreshes.
+
+Load the update with `/reload`. Existing editor settings apply automatically.
+The borrowed Blizzard input is unchanged. This update adds no polling or timers.
+
+Automated checks use an isolated Lua 5.1 client model. The final glyph placement
+still needs a visual check in the game; it has not been tested in-game here.
+
+Validation: 1170/1170 isolated Lua 5.1 checks passed, including twelve editor-layout cases. Nine layout cases fail against preserved 1.17.001. Additional checks: 39 original-client formatter comparisons, 16 module-disable configurations, 46 settings pages, 51 Lua sources, 53 unchanged TOC entries and two XML files. 834 personal scalar settings are preserved by inert parsing. Standalone luac is unavailable; actual Lua 5.1 loadstring syntax checks passed. In-game visual acceptance remains pending.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.17.001
+
+Corrected Blizzard chat import to **append tabs to the current CS profile**. The control is now under **Tabs & panes > Tabs > Import from Blizzard chat**. Preview the transfer, then click **Import tabs from Blizzard chat**. No new profile or profile switch is needed.
+
+Existing tabs and their messages are retained. Same-name tabs are allowed; imported tabs receive separate internal IDs. **Repeating Import adds another set of tabs.** Previously created profiles remain available.
+
+Fixed detection that could report only Main while other native tabs were docked. A missing visibility value could truncate the captured metadata before its dock information. Detection now also uses the live native dock list and frame state instead of relying on saved visibility alone.
+
+The transfer includes tab names/order, message categories, named-channel subscriptions, colors and class-name choices. Optional font copying applies to imported tabs only. Shared CS appearance and window size are not part of the transfer. Existing native combat-filter limitations are shown in the preview.
+
+Fallback commands:
+
+```text
+/cs importblizz preview
+/cs importblizz add
+```
+
+Run `/reload` to load the update. Live-client acceptance remains pending; see the test plan for the short check.
+
+
+Validation: 1158/1158 complete isolated Lua 5.1 checks passed, including 31 native-transfer behavior cases. The two focused discovery cases fail against the preserved previous release. Additional checks: 39 original-client formatter comparisons, 16 module-disable configurations, 46 settings pages, 51 Lua sources, 53 unchanged TOC entries and 2 XML files. 285793 existing personal scalar values were preserved during inert settings parsing. Standalone luac was unavailable; actual Lua 5.1 loadstring syntax checks passed. In-game acceptance remains pending.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.17.000
+
+Added **Profiles > Import from Blizzard chat**. Preview the current character's open/docked native chat tabs, then create a separate CS profile containing their names, order, message-category choices, named-channel subscriptions, colors and class-name switches.
+
+Optional appearance copying includes the shared main font/background/opacity/lock preference and individual tab fonts when Detailed view styles is enabled. Main-window size copying is optional and off by default. Native floating windows become CS tabs.
+
+The new profile stays inactive until **Apply selected profile** is used. Existing profile names are never overwritten. Preview and creation do not change native chat windows or join channels. The existing CS profile export can subsequently export the created profile.
+
+Fallback commands:
+
+- `/cs importblizz preview`
+- `/cs importblizz create Native import`
+
+This is a settings migration. Old chat text, EEN's native backups, Prat's private module options and custom Blizzard combat filters are not imported by this action. The preview lists unsupported or approximate mappings. The native combat tab is recognized by its frame identity and uses CS combat presets if Detailed combat view is available.
+
+All earlier features and saved preferences are retained. Load the installed code with `/reload`; a full game restart is unnecessary.
+
+
+Validation: 1151/1151 complete isolated Lua 5.1 checks passed, including 24 new native-import behavior cases. Additional checks: 39 original-client formatter comparisons, 16 module-disable configurations, 46 settings pages, 51 Lua sources, 53 unchanged TOC entries and 2 XML files. 283350 existing personal scalar values were preserved during inert settings parsing. Standalone luac was unavailable; actual Lua 5.1 loadstring syntax checks passed. In-game acceptance remains pending.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.16.002
+
+Fixed repeated Say messages turning orange: the old color fallback classified `zzzz` and common words as emotes, then reused that guess for subsequent identical messages. Emote colors now follow event identity and matching native metadata.
+
+Also repaired rule-output feedback into chat capture, state loss after rejected profile switches, hidden-tab history saving/restoring, rewritten text after reload, current-format/plain/BBCode copying, and two list-editor inconsistencies. Diagnostics continue to appear directly in CS as well as native chat.
+
+See `v1.16.002_AUDIT_REPORT.md` for the reproduced cause and review limits, and `v1.16.002_TEST_PLAN.md` for a short optional in-game check.
+
+Use `/reload` to load the installed files. No new source entry or texture requires a full client restart. Existing preferences are retained; other add-ons and personal SavedVariables are not edited by the installer.
+
+
+Validation: 1127/1127 complete isolated Lua 5.1 checks passed, including 18 new regression/interaction cases. Fifteen new cases fail against the preserved prior source. Additional checks: 39 original-client formatter comparisons, 16 module-disable configurations, 46 settings pages, 51 Lua sources, 53 unchanged TOC entries and 2 XML files. 280778 existing personal scalar values were preserved during inert settings parsing. Standalone luac was unavailable; actual Lua 5.1 loadstring syntax checks passed. In-game acceptance remains pending.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.16.001
+
+CS diagnostics now appear once directly in the selected CS chat tab as well as
+Blizzard's native chat. They bypass ordinary chat routing, rules, notifications and
+archive callbacks. They remain readable after ordinary refresh/tab switching and
+keep the reader's scroll position. Combat-view diagnostics use a separate bounded
+session list; they never enter structured combat-event records and Clear removes
+them. Diagnostic lines are excluded from saved chat between sessions.
+
+Report contents escape formatting characters, so addHex/renderHex and stored
+color/reset codes are visible and copyable instead of acting as formatting.
+Repeated /cs colorlast commands skip their own diagnostic output and continue to
+inspect the underlying message. Reports include displayRGB and native-base state.
+/cs colorlast emote selects the latest retained player emote in the current tab,
+even if ordinary messages arrived afterward. No custom /run command is needed.
+
+Fixed a reproducible emote rendering case: a color reset after an inline-colored
+actor/action could make the rest of a player emote fall back to white. The renderer
+now uses the emote's semantic/custom or real native base color at that reset while
+preserving inline segments and explicitly captured native bases. Plain mode,
+achievement/link colors and normal non-emote messages keep their existing policy.
+
+Evidence distinction: the user's earlier screenshot showed a white emote body;
+their later /rofl diagnostic showed orange RGB and correct orange output. The
+colored-actor reset case reproduces the earlier appearance locally, but this is
+not a verified live trace of that specific earlier message. The improved emote
+selector/report is available if that appearance recurs after the update.
+
+No new Lua/TOC entries or textures. Use /reload. Earlier module defaults, login
+channels, dictionaries, icons, profiles and personal settings remain intact.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.16.000
+
+New installations start with Full spelling dictionaries, Inline spelling, Detailed
+combat view, NPC dialogue and Blizzard chat controls/snapshots unloaded. Core chat,
+formatting, player details, history, bookmarks and integrations remain available.
+Existing installations retain their explicit and previous implicit module choices.
+Dependencies are requested together when enabling a module. Changes need Reload UI.
+
+Disabled settings pages remain visible. Pages dedicated to an unavailable module
+have a grey label and hover help with the exact activation path. They stay clickable
+and show Enable, then Reload UI controls. Shared pages retain their working core
+settings and show grey unavailable-feature summaries with activation controls.
+Settings are retained while a module is off.
+
+Detailed CS history and Blizzard controls/snapshots now have independent switches.
+Existing saved settings retain their paths. An old disabled combined module migrates
+to both parts disabled; otherwise upgrades keep its previous availability.
+
+Input & writing > Login channels automatically checks a configurable list after
+login or Reload UI. It starts enabled with Global as the starter entry. Set another
+channel or several names separated by semicolons, or disable/empty the list.
+The default wait is eight seconds. Joined channels and case-insensitive duplicates
+are skipped. Missing channels get at most three attempts, twelve seconds apart,
+with requests for different channels spaced by one second. A temporary controller
+stops updating and unregisters its events when the check finishes. Manual leaving
+during the check skips that channel for the current login. No continuous rejoining.
+This does not change CS message-routing choices or announce messages to channels.
+
+Fallback: /cs joinchannels opens the page; now, on, off, list and set <names> are
+available subcommands. Explicit native snapshots and other addons remain independent.
+
+Existing Lua/TOC entries and icon assets are retained: use /reload after installation.
+Verification uses local Lua 5.1 models and original 30300 FrameXML references. Real
+server login behavior and in-game appearance still require client confirmation.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.15.001
+
+WoW 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+- Made button visibility explicit in Chat buttons: selected controls report Hidden, Visible or Overflow. Existing hidden preferences stay intact on load.
+- Choosing Place on or a placement-zone tile shows the selected control and brings it to the start of that zone. Drag/drop insertion and ordinary append ordering retain their behavior. Enabling a button that is out of view brings it forward.
+- Added clickable (...) menus for side-column overflow and compact layouts. Extra enabled controls remain usable when the chat is short. Their tooltips obey the button-tooltip switch.
+- Removed the global 1,000-bookmark ceiling and the old automatic eviction policy. Collections are unlimited by default. A new optional capacity, zero for unlimited, refuses new saves when full and never deletes older bookmarks. Lowering a capacity also keeps existing records.
+- Preserved valid saved collections above 1,000 during load/normalization. Legacy limit values remain stored for compatibility but no longer cause automatic deletion. Existing per-message and per-note byte limits remain.
+- Sentence capitalization now recognizes exactly one consecutive full stop as a boundary. Any run of two or more dots leaves the following word's case alone, regardless of run length. Color markup does not split a visible dot run. Question/exclamation marks and new paragraphs keep their existing behavior. Manual capitalization is preserved.
+
+The original bookmark-button report was explained by the existing Show this button switch being off; the feature was registered and functional. These changes make that state clearer and improve explicit placement and overflow behavior.
+
+Reload UI after installation. No new source entries or textures require a full game restart. Existing settings and bookmarks are retained; the installer never writes personal SavedVariables or changes other addons. Validation is local/isolated; live rendering and protected-client behavior remain client acceptance checks.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.15.000
+
+For WoW 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+- Fixed selection of hidden action buttons, including Bookmarks & notes. One page selection now controls visibility and placement; the redundant visibility picker was removed.
+- Renamed Five button zones to **Chat buttons** under Layout & buttons.
+- Whisper Guard and DND clicks now report their state and show a small green enabled marker. Right-click opens the relevant settings. Pausing a keyword-only guard restores that same mode when re-enabled.
+- Minimize now distinguishes a visible idle Blizzard editbox from active typing. Idle input no longer prevents minimizing. Active typing receives a visible queued explanation and minimizes after the native input closes.
+- Added formatted toolbar/restore help explaining the feature, state, click action and placement. Tooltips can be disabled under Chat buttons; settings, spelling and hyperlink help remain available.
+- Added a per-tab unread display limit, an optional threshold color and a custom limit color. Zero means unlimited. The real unread count and retained history remain unchanged.
+- Feature modules show rounded startup-memory estimates calculated from separate reference Lua sessions, plus reasons for their cost and active-use impact. Estimates include dependencies and are not additive or live client measurements.
+- Settings now build the selected page and its shared selector. Search still inspects all settings. This reduced temporary allocation during 100 toolbar rebuilds by about 89% in the isolated comparison.
+- The memory report now includes dictionary readiness/cache counts and archive entries across all saved characters. `/cs memory collect` requests one manual UI Lua cleanup with before/after readings. Ordinary reporting never forces cleanup.
+
+Existing settings and saved account data are retained. No other addon or personal SavedVariables file is modified by the installer. Reload the UI to load this update; no new TOC files or textures were added.
+
+Validation uses isolated Lua 5.1, original Interface 30300 formatter comparisons, module-disabled configurations, inert personal-settings parsing, and bounded mixed chat/combat traffic. Client acceptance and real-session RAM/FPS measurements remain pending. Stable retained memory in the model does not rule out every live-client or addon-interaction issue.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.14.000 — distinct icons, minimize and bookmarks
+
+World of Warcraft 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+- Every built-in toolbar action has its own utility glyph. Held whispers uses an envelope/pause symbol; DND a muted bell; Whisper Guard a checked shield; blocked senders a crossed-out person; timed messages an hourglass; stop a filled square; archive a storage box; combat crossed swords; native settings a window; invitations a person-plus. Window Lock keeps its padlock. The emote menus use a face versus a smiling speech bubble, including the legacy drawn set.
+- All ten utility families now contain 30 glyphs in a 256×128 RGBA atlas. New minimize, restore and bookmark glyphs are distinct too. Original cells retain their role order, with updated texture coordinates. Built-in action mappings and shipped atlas pixels are checked, including uniqueness at 16px. Custom icons deliberately chosen by a user remain their choice.
+- Added Minimize chat to the normal button zones, visible by default before Clear in the uncustomized top-right ordering. It hides the main CS workspace and secondary panes while retaining their full geometry and message capture.
+- A separate restore button has independent draggable placement, four corner presets, size, opacity and a content-free activity mark. Moving it does not move the full chat. Clean-screen mode hides it too; commands and a keybinding restore chat.
+- Optional automatic minimize for combat and duel requests is off by default. Automatic hiding restores after the condition ends. Manual minimizing stays minimized, and manual restoring overrides the current automatic condition. Typing restores chat; already open Blizzard input is allowed to close first. No native Enter, send, slash parsing or protected input handlers are replaced.
+- Minimize can close CS auxiliary windows and suppress new CS popups while minimized. Settings remain available during ordinary minimizing; clean-screen mode also closes settings. Native chat, WIM and other addons retain their own visibility. Timed-message schedules and recording keep running.
+- Added searchable message bookmarks and personal notes. Save from the recent-message picker, temporary in-chat [+] links, or optional always-visible bookmark links. Saved snapshots retain the message's formatting and hyperlinks and survive clearing chat, deleting tabs, changing profiles and reloading.
+- Bookmarks are separate account data outside profile exports. The manager searches this character or all characters, including note/sender/tab text. Notes have a clipped scroll editor and save on explicit Save or focus loss/closing. Copy, delete and finding the original retained message are available. Source-session validation prevents jumping to a different message after reload reuses a numeric message ID.
+- Bookmark storage defaults to 200 entries, configurable 10–1000, with 4000-byte messages and 2000-byte notes. Only explicit captures are saved; ordinary traffic is not automatically duplicated. Oldest entries are removed when adding beyond the configured limit.
+- Bookmarks are an optional feature module. Disabling and reloading releases its runtime functions; its settings page and saved data remain with reactivation help. Core minimizing stays available for visibility recovery.
+
+New source files and changed atlas dimensions require one full WoW exit/reopen. Start > About should show 1.14.000. Real-client rendering, duel timing and protected-input acceptance remain user-run checks; local verification does not certify live FPS or every addon combination.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.13.001 — settings heading resize fix
+
+Author: Sinus_Iridum. Target: World of Warcraft 3.3.5a / Interface 30300.
+
+Collapsible settings headings now keep their labels inside the button when the
+settings window is resized. The old pooled buttons retained the text width from
+their first creation and centred that region after the button changed size. A
+wide-to-narrow resize could place the text outside the visible card. The label
+now has a fixed left inset and its usable width follows the current button width
+on every page layout. Existing collapse choices, scrolling and compact ordinary
+buttons are preserved. No new timers, hooks, optional modules or TOC entries.
+
+Combat tab renaming already worked and required no combat-code change. The tab
+has an internal ID and kind="combat" flag. Its display name is independent:
+renaming a combat tab keeps combat behavior, and naming an ordinary tab
+"Combat Log" does not convert it. To rename one, open Tabs & panes > Tabs, select
+it at the top, and edit Name. Presets/history remain attached to the same tab.
+
+After installing, use /reload. A full game restart is unnecessary if v1.13.000
+was already loaded after its required full restart.
+
+Quick check: open Scrollback & saving; drag the settings window wide, narrow and
+wide again. Section labels should stay near the left edge. Collapse and reopen
+a section, then change pages and resize again. The same labels should remain
+visible and clickable. Real-client rendering acceptance remains pending; the
+automated regression checks use isolated Lua 5.1 and frame geometry models.
+
+
+--- Earlier releases ---
+
+# ChatSmithing 1.13.000 — combat tabs and activity controls
+
+Target: World of Warcraft 3.3.5a, Interface 30300. Author: Sinus_Iridum.
+
+- Add a real Combat Log tab from Tabs & panes > Tabs or Combat view, or `/cs combat tab`. Its toolbar selects Self, Everything, What happened to me?, Kills, or an existing custom combat profile.
+- Combat tabs capture original-client combat events into CS-owned, bounded history. Already captured events survive native combat-buffer resets and native chat-frame clears. Collection continues while ordinary chat is selected when at least one combat tab exists and capture is enabled.
+- Optional combat-tab saving across reloads is off by default. Saved data is independent of ordinary chat saving, bounded by unique events, and separated by character/profile. Tabs share record objects instead of duplicating every event. Native filters remain independent. Events the client never delivers cannot be recovered.
+- Optional per-tab message sounds and CS border blinking are off by default. Choose selected-tab and own-message behavior, sounds and cooldowns. A record routed to multiple sound-enabled tabs plays one tab sound. The existing category/rule sound system remains separate.
+- CS border blinking can follow selected senders, highlights, all unblocked matching rules, or an explicit individual rule. The existing tab-only flashing option now works without enabling detailed tab appearance.
+- Each tab can hide its numerical unread count while retaining routing and activity highlighting.
+- Clear can blank the chat display while retaining the same bounded history for Transcript, or erase both. Existing erase-both behavior remains the default. Clearing Blizzard chat displays is a separate opt-in switch; it does not call the combat-buffer reset API. Ctrl+Shift+Clear follows the same policy for all CS tabs.
+- Friend List keeps the same width that the header layout reserved, including after friend updates. Config > Friend List > Lock Window no longer needs reordering to restore spacing.
+- Normal action and selection controls stay compact as settings resize; collapsible section headers retain their full width.
+- New ordinary tabs start with Say, Whisper, Party and Guild only. Existing tabs and duplicates keep their routing.
+- Combat toolbar placement preserves split-container tab strips and repeated resizing. Incoming combat search respects the active query. Deleting a custom combat profile returns affected tabs to Everything. Optional archives do not mix fight records between profiles.
+- New optional TabAttention module can be disabled under Feature modules. Settings and pages remain available with reactivation guidance. Core Clear/count controls do not depend on that module.
+
+NPC timed rules continue to use expiry timestamps, with one shared area-event observer. They do not allocate a timer for each NPC. Limits remain 100 rules and 256 repeat keys.
+
+Fully exit and reopen WoW once for the new TOC module. Automated checks use isolated Lua 5.1 and original-client references; real-client acceptance remains pending. No personal SavedVariables, other addons or dictionaries were rewritten by the installer.
+
+
+--- Earlier releases ---
+
+# ChatSmithing v1.12.000
+
+NPC dialogue controls and an achievement-hover compatibility repair for original
+WoW 3.3.5a / Interface 30300 / Lua 5.1. Author: Sinus_Iridum.
+
+NPC dialogue filtering is off by default. Right-click an NPC name in CS to mute
+that speaker, mute one exact sentence, suppress that speaker's repeated lines,
+or snooze its message category. Choose this area or everywhere, then a preset or
+custom duration, until leaving, until reload/logout, or until manually resumed.
+Creating a rule enables the policy. Player messages are never NPC rules.
+
+Filters & alerts > NPC dialogue lists active/paused rules and remaining minutes,
+offers Resume and Resume all, accepts a target or recent message, and provides
+manual name/creature-entry matching. Timed/permanent rules are profile settings;
+timed expiry survives reload. Session rules intentionally end on reload/logout.
+Area means the current zone plus subzone. Until-leaving rules are removed on an
+area change; ordinary area-limited rules can apply again on return.
+
+General repeat suppression is separately optional. It allows the first distinct
+speaker/event/sentence, then hides repeats for a fixed period. Hidden repeats do
+not extend it. The 256-entry recent cache may forget an old line under a very
+large variety of dialogue; it deliberately never grows without a bound.
+
+Boss emotes and whispers are excluded unless Include boss messages is enabled
+and the individual rule explicitly selects a boss category. Ordinary rules do
+not include NPC whispers or party speech either; those can be selected directly.
+CS does not filter Blizzard/Prat/DBM consumers, speech bubbles or NPC voices.
+Hidden lines do not enter CS tabs, transcripts, archive, rule sounds or unread
+alerts. Already displayed history is unchanged and hidden text is not recoverable.
+
+The NPC dialogue feature is an independent optional module. Disabling it and
+reloading releases its runtime methods and caches; its page remains with help.
+
+Achievement hover previews now use one CS-owned tooltip displaying verified
+achievement title, points and description. They avoid GameTooltip:SetHyperlink,
+whose TipTacItemRef 10.02.27 hook assumes completion line 3 is non-nil. A native
+achievement click still goes through SetItemRef for full details. The preview
+does not claim the local character's completion is the linked player's status.
+Item and spell hover paths are unchanged. TipTac/Outfitter files are untouched.
+
+This release adds a TOC file entry: fully exit and reopen WoW once to ensure the
+original client discovers it. No personal SavedVariables file is rewritten by
+the installer. New defaults/rules are merged normally by the addon when loaded.
+
+Validation results are in the release manifest and test reports. Isolated Lua
+checks do not certify real-client mouse geometry, tooltip rendering, taint or
+FPS. Those remain acceptance tests for the user.
+
+
+--- Earlier releases ---
+
+# v1.11.002 final class-cache correction
+
+29 October 2026. Includes all v1.11.001 Transcript, bounded-memory and traffic-work repairs.
+
+Two additional first-message paths were verified and repaired. Prat can know a class from its session/realm cache while the client GUID lookup is cold. CS now reads its enabled PlayerNames module's class-only getter; it never calls GetData, which may initiate LibWho work. A valid client GUID class has priority. CS's own remembered player classes now seed the session cache and provide a fallback after cache eviction, so this also works without Prat. Explicit CS white/custom/class presentation remains in control.
+
+The isolated tests reproduce the Prat difference before the bridge and cover known GUID priority, unavailable/throwing/changed APIs, disabled modules, NPC GUID exclusion, no Who/filter replay or foreign writes, native same-dispatch population, standalone reload and CS-cache eviction. Existing explicitly enabled paced enrichment retains its separate policy. No Prat source or preferences are changed.
+
+The final cumulative suite is 918/918, including all previous 909 plus nine cache cases. The class-only getter/source contract is recorded separately. The original 72,000-message run and other reports under v1.11.001 remain valid evidence for that source; the final source is rechecked independently. No live-client FPS/color certification is claimed. A reload is sufficient for this existing installation; no new source/TOC entry was added.
+
+--- Cumulative v1.11.001 details ---
+
+# ChatSmithing v1.11.001
+
+29 October 2026. Original WoW 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+- Transcript previews the chat's timestamp, player, item/link-label and message colors. Select All or clicking the text enters clean copy mode; leaving text focus restores the colored preview. Colors can be disabled in the viewer or History settings. Tab selection, grouped All tabs, search, limits, Refresh, Clear view and Escape remain available.
+- Incoming chat is first displayed after the native handlers finish the same event dispatch. This handles the reproduced cold-class-lookup path without waiting for the speaker's second message. Resolved classes belong to individual retained/saved records, and display refreshes reuse that result.
+- The session class cache is capped at 2,048 names. The optional paced-player-query cache respects the existing player count/expiry settings. Repeated observations of an already-known enriched player avoid sorting the entire player store.
+- Unchanged tab buttons are no longer rebuilt for each active-only message. Incoming batches update unread tab controls once. Native matching reuses comparison keys only within the 128-record recent window and invalidates them when source text changes.
+- `/cs memory` opens a manual client-memory and bounded-buffer report. It does not poll memory, force garbage collection or send messages. The interoperability report explains Prat/native ownership. Overview now accurately describes native inline spelling and optional native draft assistance.
+- The feature audit now explicitly means equivalents for ChatSmithing's own frames. Existing optional native enhancements remain. The previous CopyChat formatting-equivalence claim was too broad; the colored Transcript omission is corrected here.
+
+909/909 isolated Lua 5.1 checks pass, plus module, original-client formatter, current-settings and source/integrity checks. A 72,000-message, 20-per-simulated-second run reaches a stable retained-memory plateau. These are local model results, not live WoW FPS, process-RAM, rendering or server certification. See FOCUSED_REVIEW and TEST_PLAN.
+
+Existing installation: `/reload`. No new Lua/XML source or TOC entry. New installations should close the game before adding the ChatSmithing folder. Module-switch changes also require Reload UI. No personal SavedVariables or other add-ons are modified by the installer.
+
+
+--- Earlier releases ---
+
+# ChatSmithing v1.11.001
+
+29 October 2026. Original WoW 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+- Transcript previews the chat's timestamp, player, item/link-label and message colors. Select All or clicking the text enters clean copy mode; leaving text focus restores the colored preview. Colors can be disabled in the viewer or History settings. Tab selection, grouped All tabs, search, limits, Refresh, Clear view and Escape remain available.
+- Incoming chat is first displayed after the native handlers finish the same event dispatch. This handles the reproduced cold-class-lookup path without waiting for the speaker's second message. Resolved classes belong to individual retained/saved records, and display refreshes reuse that result.
+- The session class cache is capped at 2,048 names. The optional paced-player-query cache respects the existing player count/expiry settings. Repeated observations of an already-known enriched player avoid sorting the entire player store.
+- Unchanged tab buttons are no longer rebuilt for each active-only message. Incoming batches update unread tab controls once. Native matching reuses comparison keys only within the 128-record recent window and invalidates them when source text changes.
+- `/cs memory` opens a manual client-memory and bounded-buffer report. It does not poll memory, force garbage collection or send messages. The interoperability report explains Prat/native ownership. Overview now accurately describes native inline spelling and optional native draft assistance.
+- The feature audit now explicitly means equivalents for ChatSmithing's own frames. Existing optional native enhancements remain. The previous CopyChat formatting-equivalence claim was too broad; the colored Transcript omission is corrected here.
+
+909/909 isolated Lua 5.1 checks pass, plus module, original-client formatter, current-settings and source/integrity checks. A 72,000-message, 20-per-simulated-second run reaches a stable retained-memory plateau. These are local model results, not live WoW FPS, process-RAM, rendering or server certification. See FOCUSED_REVIEW and TEST_PLAN.
+
+Existing installation: `/reload`. No new Lua/XML source or TOC entry. New installations should close the game before adding the ChatSmithing folder. Module-switch changes also require Reload UI. No personal SavedVariables or other add-ons are modified by the installer.
+
+
+--- Earlier releases ---
+
+# ChatSmithing v1.11.000 — tab-aware Transcript and usable feature modules
+
+Transcript opens on the active chat tab. A tab strip and More tabs selector let
+you copy another tab, including a hidden tab, without switching the live chat.
+All tabs is an explicit view with separate labeled groups. Each view uses the
+tab's retained messages and visibility rules rather than mixing recent captures
+from every route. Renaming, deletion and an empty tab layout are handled.
+
+Lines chooses a per-tab limit directly in the copy window; existing preferences
+are retained. Refresh fetches newer messages while the displayed copy stays
+stable during selection. Clear view clears only the copy text. Empty views have
+guidance, inactive search arrows are disabled, and wheel scrolling works over
+the text and scrollbar. Escape closes the window from either text field and
+with no text focus. Existing copy-timestamp preferences are respected. A copy
+view is bounded to 5000 messages and 500000 text bytes with a visible limit note.
+
+The eleven optional feature modules now make their loading decision after saved
+preferences are available. Disabled bodies do not register runtime functions,
+hooks, timers, caches or advanced settings. Unneeded loader/resource references
+are released, including both large Hunspell resources when Lexicon is disabled.
+The client still parses the existing TOC sources; this is not a claim of separate
+load-on-demand add-ons or zero parsing cost. Module changes take effect on Reload
+UI, and the UI distinguishes loaded, not-loaded, dependency and pending states.
+
+All 43 settings pages remain. Disabled optional features show grey explanatory
+cards and tooltips with the exact reactivation path. Enable actions retain saved
+settings, enable required dependencies and lead to the module section. Friendly
+feature names accompany the existing module IDs. Core chat, profiles, personal
+corrections and starter dictionaries remain available. Advanced input bindings
+already have availability guards and remain safe when their owner is disabled.
+
+Settings > Integration & settings > Blizzard & add-ons > Feature modules contains
+the switches and a Reload UI action. /cs modules list and /cs modules enable or
+disable <module name> provide a fallback; enabled dependencies are handled.
+
+The broader source/usability review also removed duplicate native editbox text
+and channel-attribute observers, so each observer runs once per change. Disabled
+settings now block their extra Play button and keyboard editing as well as their
+main controls; their tooltip still works. Settings resize grips begin resizing
+only with the left mouse button. The existing archive/window-stacking wrapper
+was verified and retained; an initially suspected stacking defect was not shipped
+as a speculative fix. See FOCUSED_REVIEW.md for scope, evidence and client limits.
+
+No new Lua/XML source or TOC entry. Use /reload to load this update. Author and
+Interface 30300 identity, original source archive/Git, dictionary sources/licenses,
+profiles, other add-ons and existing user values are preserved.
+
+Validation: final 880/880 isolated Lua 5.1 checks pass, preserving the previous 855 cases and adding 25. Earlier 876/876 and 877/877 runs preceded the final native-observer and copy-budget boundary refinements; their results are not substituted for final source evidence. All 47 Lua sources load. All 43 settings pages construct, all 12 individual/all-module disable scenarios pass, original formatter comparisons pass 39/39, and all 58 catalog chat events register. 126792 existing personal scalar values preserve. The previous build fails 24/36 focused review-related cases (that selection includes 11 existing preview checks); the baseline is retained. The final 47-file method-reference audit has no unresolved CS calls. Simulated Lua memory measurements confirm disabled dictionary resources and module loader references are released; these are not WoW FPS measurements. Source/ZIP/XML/TOC, original Git/archive and dictionary/license integrity pass. Standalone luac is unavailable; actual Lua 5.1 loading passed. Installed-file and real-client acceptance are separate final steps.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.10.008 — native spelling-menu click fix
+
+Right-clicking a red word in Blizzard's editbox now uses the text cursor resolved
+by Blizzard itself to select the misspelled word. Removed ChatSmithing's duplicate
+native rectangle/font measurement, which could reject a click already delivered
+to the editbox. The custom ChatSmithing editor retains its own pointer hit testing.
+
+The user verified this exact native lookup replacement in the running client on
+27 October 2026 and supplied a screenshot of the suggestions menu. The native
+mouse event arrived, one unknown word existed, but the previous lookup returned
+nil. The replacement made the menu appear immediately without reloading.
+
+The existing suggestion list, replacement, Ignore and Add to dictionary actions
+are retained. Native word colors, outgoing/history cleanup, automatic correction,
+capitalization, Prat mouse-hook recovery, protected command handling, profiles and
+all dictionary resources remain unchanged. No third-party source was copied.
+
+After installing, use /reload once to load the permanent fix and clear the
+temporary click-diagnostic hooks used during this investigation. No new Lua/XML
+source or TOC entry was added. No settings reset or new feature switch is needed.
+
+The installed-file reload is distinct from the user-confirmed live replacement.
+Only the native menu opening is claimed as confirmed in-game; broader tests are
+isolated Lua 5.1 checks and source/package verification.
+
+
+--- Earlier releases ---
+
+# ChatSmithing v1.10.007
+
+27 October 2026. The user confirms native red word coloring in v1.10.006, but
+right-clicking produces no suggestions, including after left-clicking the word.
+This focused update repairs the interaction without replacing native coloring.
+
+Prat's editbox attachment routine explicitly clears or replaces OnMouseDown and
+OnMouseUp. ChatSmithing previously attached mouse observers only once; a later
+replacement could leave text checking active while removing the suggestions
+handler. The service now observes mouse-script replacement and appends its mouse
+handler again, preserving the other add-on's handler. It also checks for missing
+observers on text change, show/focus and native activation. Generation guards
+prevent duplicate actions if older posthooks survive. No per-frame repair poll,
+new window, new setting or alternate fixer button is required.
+
+Native click targeting no longer assumes the insertion point moved on a right
+click. A fitting single-line draft uses the actual font's prefix widths to locate
+the clicked word, even with the caret after trailing whitespace. This is a hidden
+click measurement only; the editbox continues drawing its own colored words.
+Scrolled lines retain native caret lookup rather than estimating a scroll offset.
+Failed optional measurement falls back without stopping spelling. The header is
+excluded. The docked CS-owned native editor also recovers its mouse-enabled state.
+
+The screenshot typo Achivmen previously had no suggested spelling. Manual
+suggestions now allow up to three edits for words of at least six characters,
+within the existing candidate cap; short words retain the two-edit limit.
+Achivmen now offers Achievement. Corrections remain a deliberate menu choice;
+automatic capitalization, accent-only correction and personal replacements are
+unchanged. No automatic arbitrary dictionary replacement was added.
+
+Expected user flow: /reload, type Achivmen plus a space in Blizzard's editbox,
+right-click the red word, then choose Achievement. The chosen word replaces the
+typo in the unsent message. No check button or settings window is needed.
+
+Native display/output cleanup, links, native Enter and the secure parser are
+unchanged. The custom editor, WIM exclusion, Misspelled ownership policy, settings,
+dictionaries/resources/licenses and other add-ons remain. No new Lua/XML source
+file or TOC entry; /reload is sufficient. No computer control, reload or actual
+game message was performed during this update. Native color feedback has user
+confirmation; the repaired real-client suggestion click still needs their retest.
+
+Validation: 846/846 staged isolated Lua 5.1 checks pass: all 832 earlier checks retained unchanged plus 14 menu regressions. The prior build fails 11 of the 14 new cases, including overwritten mouse handlers, trailing-space pointer targeting and the exact screenshot correction. All 47 Lua sources load, 43 settings pages construct, six inert historical fixtures preserve/initialize and 126374 current personal scalar values preserve. Original formatter comparisons 39/39, catalog events 58/58 and module opt-outs 12/12 pass. Native color/output functions and all language resources/licenses are unchanged. ZIP/TOC/XML, source hashes and original archive/Git integrity pass. Standalone luac is unavailable; actual Lua 5.1 loading passed. Installed source will be hash-verified and the 14 focused cases rerun; the full suite is not claimed to run twice. Actual client interaction remains pending.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.10.006
+
+26 October 2026. Replaces the failed native colored-glyph overlay. In Blizzard's
+editbox, spelling colors now live in the real editbox text, using the client's
+own rich-text renderer. No underline positioning, duplicate glyphs, font-width
+measurements or settings window is involved in the native display.
+
+Completed unknown words color while typing. The word at the insertion point is
+checked after the normal 0.15-second pause. Right-click a colored word for the
+existing suggestions, Ignore or Add to dictionary. Correction level Off keeps
+word replacement manual and does not disable spelling colors. Existing enabled
+writing/inline options work automatically; no check-button step is required.
+
+The reserved spelling color tags are removed at the final native send APIs,
+native history insertion and ChatSmithing sent-history boundary. Item, spell and
+achievement links, textures and escaped pipes are retained. Native GetText,
+SetText, the secure command parser, ChatEdit_SendText and Enter/Escape/Tab scripts
+keep their original functions. The editbox's own GetText intentionally contains
+the display tags; final outgoing/history consumers get the cleaned words.
+
+Cursor byte positions are mapped when adding/removing tags. Native backspace and
+delete orphan resets are cleaned during editing. Display updates avoid mouse and
+keyboard selections, retain native completion state, and clear formatting for
+Tab completion and slash commands. Guarded reentrant SetText does not transform
+spelling into another word. Existing capitalization and opt-in accent/personal
+corrections now read clean native words and caret positions. A rejected formatted
+write restores the complete draft rather than truncating a message.
+
+The working custom ChatSmithing editor retains its existing underline renderer.
+Automatic ownership still yields to an active Misspelled hook. WIM editors are
+excluded; Misspelled and other add-ons are not edited or disabled. All dictionary
+source/resources, licenses, UI assets, profiles and personal settings are kept.
+No new runtime file or TOC entry was introduced. Use /reload to load this build.
+
+The implementation was written independently after inspecting the installed
+Misspelled 1.5.08 behavior and original Interface 30300 FrameXML. Its source was
+not copied into ChatSmithing. The prior overlay tests have been replaced by
+real-draft text-path checks; the failure seen in the screenshot is the acceptance
+problem this build addresses, regardless of prior mock pass counts.
+
+In-game acceptance remains pending. Isolated checks cannot certify actual C
+keyboard/selection behavior, protected command taint or FPS. The native draft,
+right-click and command test steps are in TEST_PLAN.md. No live game message was
+sent during development.
+
+Validation: 832/832 isolated Lua 5.1 checks pass. Retains 795 earlier checks (four native assertions updated), replaces the 15 obsolete overlay cases and adds 37 native text-path regressions. The prior overlay fails the real-editbox color baseline case. All 47 Lua sources load; 43 settings pages construct, six inert historical settings fixtures preserve/initialize and 126889 current personal scalar values preserve. Module checks 12/12, original formatter comparisons 39/39 and event registration 58/58 pass. Original native send/history and secure-parser routines run in the isolated harness. The model native typing probe averages 0.108 ms per edit over 500 edits, creates no native overlay object, rewrites no unchanged display and coalesces 1000 queued checks into 1. This is CPU-model evidence, not in-game rendering, FPS or taint certification. Original archives/Git, language licenses/resources, runtime hashes, TOC/XML and ZIP CRC/hash integrity pass. Standalone luac is unavailable; actual Lua 5.1 source loading passed. Real-client acceptance remains pending.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.10.005 — Blizzard spelling highlights
+
+26 October 2026. WotLK 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+Blizzard spelling feedback has a new renderer. Misspelled words use colored
+text instead of native underlines. The clipped display layer follows the native
+editbox's font, channel-prefix insets, size and cursor changes. It measures rich
+text with the client's font engine, retains links/textures when calculating
+positions and reuses its word labels/measurements. Custom input retains its
+working spelling renderer and shares the existing dictionary/suggestion tools.
+
+The spelling display never inserts formatting codes into the native draft.
+GetText, SetText, selection, Enter, parsing, send functions and native history
+retain their original text path. This gives the requested colored-word feedback
+while preserving native input ownership and protected-command behavior. A chosen
+suggestion still deliberately edits just that word using the established guarded
+replacement action. Native replacements remain unavailable during combat; the
+display itself is read-only. WIM remains a separate owner.
+
+The service discovers active and temporary Blizzard chat editboxes and observes
+native activation, cursor, font, inset, scale and text changes. Native draft
+assistance can now attach to the specific activated box instead of only the
+first static box. A native default-handler observer keeps queued checks working
+when another add-on changes the widget's text script. Native right-click choices
+use the insertion position resolved by the editbox, with a channel-header guard.
+Custom input retains pointer targeting. Stale glyphs disappear immediately on
+text changes and are rechecked after the existing short pause.
+
+Inline spelling marks remains the master switch. Its help explains the two
+editors. Spelling color replaces the old Underline color label and controls the
+native word color as well as custom marks. Blizzard inline owner and the local
+/cs spelling status|check fallback remain available. Automatic preserves active
+Misspelled ownership; ChatSmithing explicitly selects this renderer without
+disabling the other add-on.
+
+Font-measurement failures pause the affected painter once with a useful status
+and Retry inline spelling. Work remains bounded to 4096 draft bytes, the configured
+unknown-word limit and a reusable pool. Cursor movement avoids repeated font/text
+updates when those properties have not changed. Idle dictionary workers sleep.
+
+This updates existing runtime files and adds no TOC entries, so /reload is the
+appropriate activation step for the user's already-loaded v1.10.004 module.
+Fresh installations/new files on the original client still require a full restart.
+Dictionary resources, raw sources, manifests/licenses, unrelated runtime modules,
+personal settings and other add-ons are preserved. No migration is performed.
+
+Client acceptance remains necessary for exact glyph alignment, long-line scrolling,
+selection/keyboard behavior and FPS/taint in WoW. Native cursor coordinates are
+used when available; initial/idle placement has a measured-font fallback. Model
+geometry/CPU tests are not a running-game render or taint test.
+
+Validation: 810/810 staged isolated Lua 5.1 checks pass, retaining all 795 prior cases and adding 15 native-color regressions. The previous underline renderer fails the colored-word baseline case as expected. All 47 Lua files load; 43 settings pages construct; six inert historical fixtures preserve/initialize; 126964 current personal scalar values preserve. Original 30300 formatter comparisons pass 39/39, event registration 58/58 and module cases 12/12. The original native send/history routines receive the exact test text and link payload. The model repaint probe averages 0.613 ms over 1000 repaints, pools 5 visible glyph labels, writes no native text and coalesces 1000 queued edits to 1 scan. These are model CPU/geometry results, not native-game FPS/rendering/taint certification. Source hashes, TOC/XML, unchanged language data/licenses, original history and ZIP CRC/hashes pass. Real-client glyph placement, horizontal scrolling, keyboard selection and taint/FPS acceptance remain.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.10.004 — native spelling marks
+
+25 October 2026. WotLK 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+with Writing assistant enabled, English selected and Correction level Off,
+and confirmed /reload had already been performed. Off controls automatic
+replacement; it should still allow manual spelling marks and suggestions.
+
+The previous Automatic owner check disabled CS native marks whenever a global
+Misspelled table existed. That table can survive disabling the add-on or
+removing its input hook. Automatic now checks Misspelled's public enabled/hook
+state. A disabled or unhooked instance permits CS checking. An active owner or
+an integration with unknown state retains conservative ownership. CS never
+enables, disables or alters Misspelled. The screenshot's exact runtime partner
+state cannot be established from images or saved files alone; the overly broad
+gate was reproduced against the preserved old build.
+
+Inline spelling marks, Blizzard inline owner, Inline spelling status and Check
+inline spelling now appear immediately after the master Writing assistant
+switch. Status explains disabled switches, the current checker, dictionary
+indexing/failure, paused checking and the last available mark count. It follows
+the chosen native/custom editor. Use Misspelled dictionary remains a separate
+dictionary-source option. The selector can explicitly choose ChatSmithing.
+
+Right-click lookup now tests the mouse against visible word rectangles, including
+the native channel-prefix inset, frame scale and horizontal clipping. It no
+longer assumes that a right click moved the editbox caret to the clicked word.
+Clicking blank space or the channel header does not open the caret word's menu.
+Hidden marks clear their hit rectangles/count. Existing stale-draft, language,
+combat, WIM and read-only rendering guards remain.
+
+New local fallback commands: /cs spelling status and /cs spelling check. They
+explain ownership/readiness and refresh marks without sending or rewriting a
+draft. Normal Enter/send and capitalization/correction policies are unchanged.
+All dictionaries, language manifests, source notices/licenses, other runtime
+modules and existing personal settings are preserved. Only the inline module
+and core/TOC release metadata change outside documentation.
+
+Native font geometry, right-click behavior and the actual active third-party
+hook state still require the short WoW test in TEST_PLAN.md. Isolated geometry
+and hook-state tests do not certify actual client rendering or taint.
+
+Validation: 795/795 staged isolated Lua 5.1 checks pass, retaining all 786 prior cases and adding nine native-inline regressions. The old disabled-partner ownership case fails against the preserved baseline as expected. All 47 Lua files load, 43 settings pages construct, six historical inert fixtures preserve/initialize, and 127311 current personal scalar values preserve. Original 30300 formatter comparisons pass 39/39, event registration 58/58 and optional module cases 12/12. Source hashes, TOC/XML, original history, unchanged language data/licenses and ZIP CRC/hashes are checked. Actual WoW mark placement, pointer targeting, runtime partner state and taint/FPS acceptance remain pending.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.10.003
+
+25 October 2026. WotLK 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+Typing hello with the Portuguese dictionary could become bello, then Bello.
+The broad automatic first-suggestion replacement caused that change;
+capitalization by itself was not substituting the letter. Broad dictionary
+suggestions now require a deliberate choice. The former First suggestion
+setting is called Accents only; its stored enum remains compatible. It applies
+only a unique eligible accent variant with the same unaccented spelling.
+Personal typo=replacement pairs still apply when their correction mode is on.
+Thus hello becomes Hello with capitalization enabled, while coracao can become
+Coração with PT-BR and Accents only. Ambiguous dictionary guesses stay literal.
+
+Capitalization now runs immediately on typed changes, independently of the
+dictionary timer, in the custom editor and the opted-in native draft service.
+It preserves cursor offsets, hyperlinks, URLs, commands, accented letters,
+quotes and line boundaries. Native combat/WIM/ownership exclusions remain.
+Enter and native send handlers are unchanged. Accent/personal corrections in
+Blizzard drafts still occur after the configured pause; Enter does not wait.
+
+Inline spelling marks underline unknown words in an unsent draft. Right-click
+the word to choose a suggestion, Ignore for the session, or Add to dictionary.
+Marks are separate visual textures; they never inject formatting into a message
+and never send text. Replacements validate the original draft and language and
+change only the selected word. Closed, stale or combat-native drafts are left
+alone. Automatic native ownership defers to Misspelled when it is loaded; an
+explicit owner selector is available. WIM editors remain separate.
+
+Inline scans debounce for 0.15 seconds, process one editor per worker update,
+inspect at most 4096 draft bytes and collect at most 32 unknown words by default.
+Marks and width measurements are bounded/reused; the worker sleeps when idle.
+An unexpected worker error pauses that editor and is shown on the Writing
+assistant page with Retry inline spelling. Ignore is session-only; learned
+words use the existing per-language personal vocabulary, bounded to 5000 words.
+
+The reported Lexicon.lua tonumber failure was reproduced: a missing packed
+bucket such as kn:2 returned zero values, which forwarded no argument into
+tonumber. Missing lookups now return explicit nil and conversion uses a local
+value. Related review fixes make optional Prat import lookup values explicit,
+guard unnamed frame/editbox names, and use ASCII token/trim boundaries that
+preserve UTF-8 accents. Plain-text extraction has an explicit single result.
+
+All prepared dictionary resources, raw sources, manifests, notices and licenses
+remain byte-for-byte identical to v1.10.002. Its compact indexing and split-pane
+creation/selection/merge/Undo behavior are retained. No personal settings are
+executed or rewritten by the build/install tools; migration remains deliberate.
+
+See TEST_PLAN.md for the short client walkthrough and GENERAL_RECHECK.md for
+the review scope, evidence and limitations. Real-client font/scroll geometry,
+right-click caret targeting, keyboard event ordering, FPS/taint and server
+behavior still require WoW acceptance. Model timings do not certify game FPS.
+
+Validation: 786/786 isolated Lua 5.1 checks pass, retaining all 767 prior cases and adding 19 writing/inline/import regressions. All 47 TOC Lua files load; 43 settings pages construct; six historical inert fixtures preserve and initialize; 127779 current personal scalar values preserve without executing or writing personal Lua. Original 30300 formatter comparisons pass 39/39, event registration 58/58, optional module cases 12/12. The source audit inventories all 47 Lua files, with generated language data verified separately by loading and hashes. Model mean CPU time: capitalization of a 256-byte draft 0.550 ms; bounded inline refresh of a 4000-byte draft 4.640 ms. 1000 queued changes coalesce to 1 scan. These are model measurements, not native FPS/rendering/taint certification. Language resources/licenses, original history, TOC/XML and source hashes pass. Real-client acceptance remains pending.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.10.002
+
+Repairs the dictionary allocation path, makes native writing behavior explicit,
+and refines creating, selecting and merging split-workspace panes.
+
+- Bundled root/suggestion data now uses prepared sorted blocks with at most
+  8,192 bytes per block, instead of expanding hundreds of thousands of runtime
+  word hash entries. Affix conditions share tokens and compact rule records.
+  One active expanded language index is retained. Raw pinned dictionaries,
+  original entries, licenses and notices remain unchanged. A failed index job
+  stops once, releases expanded data and reports a recoverable status; personal
+  corrections still work. Retry selected dictionary rebuilds deliberately.
+- Accent-only variants are ranked first: coracao -> coração, acao -> ação.
+  Automatic suggestions wait for the chosen full dictionary to be ready.
+  Prepared data and runtime imports use explicit separators/byte comparisons,
+  avoiding locale-dependent interpretation of UTF-8 bytes as whitespace or
+  controls. The prepared PT-BR index contains 311,603 distinct normalized roots;
+  312,368 original source entries are retained. This remains supported bounded
+  morphology, not every Hunspell algorithm.
+- With Writing assistant enabled, Correct Blizzard drafts while typing applies
+  the chosen corrections/capitalization after a 0.35-second pause by default.
+  It is independent of the aliases/tokens native-assistance switches. First
+  suggestion chooses dictionary candidates; Personal list uses exact saved
+  typo=replacement pairs; Off leaves spelling alone. Capitalization is separate.
+  Native Enter sends the current draft immediately: pause and review it before
+  sending. The patch does not replace native Enter/send, edit WIM/combat drafts,
+  transform slash commands, or replace a word while its cursor is in the middle.
+  This behavior can be disabled or its pause adjusted on Writing assistant.
+- Inspect current draft chooses the actual native draft in native mode, and
+  gives clear feedback when writing is disabled or no draft exists. Dictionary
+  and capitalization descriptions now distinguish native/custom behavior.
+- A newly split pane becomes selected immediately; an outline shows selection.
+  Main-tab clicks and secondary headers/tabs select their respective panes.
+  The main inspector has one primary pane selector, a name field and access to
+  advanced secondary-pane controls. Creating a floating pane also selects it.
+- Merging offers an explicit neighboring destination, retains its tabs and
+  reading positions and selects the survivor. Main is always retained. Undo
+  restores the previous selection, sources, tree and main reading state. Edge
+  tab drops create a clean destination and keep split+move as one Undo action.
+  Invalid sources and excessive nesting fail without changing the profile.
+
+The allocation error is exercised through the reported failure path and bounded
+index tests; exact native allocator/FPS behavior still needs the actual client.
+Comparable isolated Lua memory measurements and full source-hashed regressions
+are retained with the release. SavedVariables and other add-ons are not written
+by installation tools. Exact v1.10.001 and earlier recovery archives are retained.
+
+Validation: 767/767 isolated Lua 5.1 checks pass, retaining all 752 prior cases and adding 15 pane/writing/index regressions. The focused checks cover native pause correction/capitalization and opt-out, slash/combat/WIM/cursor guards, first-record and UTF-8 coverage, compact allocation/failure recovery, selection/merge/Undo and nesting rejection. All 46 TOC Lua files load; 43 settings pages construct, six historical inert data fixtures preserve and initialize, and 128022 current personal CS scalar values preserve without executing or writing personal Lua. Original formatter comparisons pass 39/39, chat event registration 58/58, optional-module cases 11/11. In the comparable model the full PT-BR retained Lua memory changed from 66.3 MiB to 25.6 MiB (including loaded source/UI state); incremental index growth changed from 56.3 to 7.0 MiB. These are isolated Lua measurements, not WoW FPS/allocator or taint certification. Data provenance/licenses, original history, source fingerprints, TOC/XML, unchanged unrelated assets and ZIP CRC/hashes pass. Native rendering/hit testing, keyboard ordering, real memory limits/FPS and protected/server/raid behavior remain client acceptance tests.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.10.001
+
+Fixes the two reported v1.10.000 original-client failures.
+
+- Empty or non-string author GUIDs no longer reach GetPlayerInfoByGUID. A GUID
+  rejected by the client is handled without interrupting message capture.
+  Identity information reuses the successful core lookup, so a valid player
+  GUID is queried once rather than twice and class/race data stays available.
+- Growing-editor startup no longer reads or registers OnArrowPressed, which
+  original 3.3.5a EditBoxes reject. History keys use the supported existing
+  OnKeyDown handler. The previous Escape behavior, configured Alt/history modes,
+  unsent draft restoration and native input ownership are preserved. This also
+  lets the remaining startup initializers finish after the editor initializes.
+
+The previous synthetic UI accepted arbitrary script names and its GUID stub did
+not reproduce the client's usage error. The updated harness rejects unavailable
+arrow scripts and explicitly exercises empty, malformed, missing, failed and
+valid GUID lookups. Seven focused checks reproduce the failures on the exact
+preserved v1.10.000 and pass on this patch. Full stage/installed results are
+recorded with source fingerprints in the release evidence.
+
+No profile conversion or feature removal is required. SavedVariables and other
+add-ons are never written by the installer. Exact v1.10.000 recovery is retained.
+This patch does not turn earlier modeled tests into game/FPS/taint certification.
+After installation use /reload, check startup, ordinary/system/guild chat, player
+class colors, Shift+Escape and the configured sent-history arrow combinations.
+
+Validation: 752/752 isolated Lua 5.1 checks pass, comprising all 745 prior checks and seven new focused compatibility checks. The strict UI rejects EditBox OnArrowPressed for GetScript/SetScript/HookScript; GUID fixtures reproduce the client usage error. Exact v1.10.000 fails all seven focused contracts; patched source passes. All 46 TOC Lua files load; 43 settings pages construct. Six historical inert settings fixtures initialize and preserve values; current personal CS data preserves 126907 scalar values. Optional-module-off checks pass 11/11, formatter comparisons 39/39 and chat catalog registration 58/58. Source fingerprints, unchanged assets/language data, XML/TOC, ZIP CRC and original history are checked. Personal Lua is not executed or written. Standalone luac is unavailable; real Lua 5.1 loading passed. Native rendering/keyboard ordering, FPS, taint and server/raid acceptance remain game tests.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.10.000
+
+Original WoW 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+- Added nested split containers, draggable dividers, pane merging, floating/docking, pane-local tab strips and cross-pane move/copy/reordering. Container operations reuse existing message buffers. Empty tab/container layouts remain valid. Layout Undo retains pane presentation and combat sources.
+- Added per-view and per-tab message presentation, 4–100 font sizes, independent paragraph/fading/shadow/clock labels, detailed tab geometry/colors/shape labels/scale normalization, finite or indefinite alerts, configurable resize limits, wheel modifiers and delayed return to latest. Session-only All accepted events views share a bounded 1,000-record ring and continue to respect privacy/blocking.
+- Added growing custom input with Enter send / Shift+Enter newline, bounded visible lines and internal scrolling, independent appearance/attachment/history-arrow policy, protected alias ownership, rich insertable substitution tokens, optional mention completion/copies and 22 extra destination/channel/scroll bindings. Native assistance is opt-in draft editing; native Enter and protected commands remain owned by Blizzard.
+- Added complete pinned upstream EN-US (49,568 roots) and VERO PT-BR (312,368 roots) dictionary/affix data, notices and licenses. Requested indexes build in bounded slices; lookups and suggestion candidates are bounded. Personal words, imports, status/test/export and supported prefix/suffix/continuation/hyphen morphology are available. The checker does not claim every Hunspell grammar or suggestion algorithm.
+- Added main/alt placement/color policies, tooltips, previewed imports and guild-note discovery; bounded/expiring retained player information and optional paced LibWho enrichment; class/race labels, level/realm policies and availability-checked original-client RealID presentation.
+- Added own achievement completion dates and deliberate Grats links, separate item level/type details, timestamp presets/local-server clock selection, copy timestamp removal, inline-color BBCode and direct URL insertion. Original player/item/achievement payloads and body colors remain opaque/preserved.
+- Added per-rule sound/matched-text color/header scope/output destinations, configurable notification fonts/position/animation/lifetime, per-tab/view notification policy, output reentry protection, local inline spam training and leader/named-channel sound controls.
+- Added age-based and per-tab retention, expanded sent/native command history, explicit native window/CVar/channel snapshot preview/restore/recovery, native button/tab/copy controls and active/inactive copy opacity. Profile imports never restore native state or start sending jobs.
+- Added independent combat filters/presets per pane using one original-30300 collector and a bounded shared ring. Source/target/type/school/crit/miss/amount/name/spell predicates, colors/formatting, preset copy/delete and raw commands are available. Capture defaults off and sleeps when no visible valid combat view needs it.
+- Added concrete Ouro_Loot public-action/native handoff, TriviaBot/STFU/Broker_AFK display-policy adapters and explicit WIM display ownership, retaining DBM's existing contracts and global-send participation. Adapters do not replay foreign filters or write foreign state.
+- Added optional feature masters with reload/dependency information and expanded deterministic Prat migration. Shared text, URL, identity, history, tab, bubble, wheel and editor options map only from selected source groups into a new inactive profile.
+- About now contains technical author/version/build/interface/client/database information. Workspace and Credits sections were removed from About. Profiles follows Integration & settings. Overview no longer contains Validation. Existing emote modes/counts and tooltip/color/clear/zero-tab repairs are retained.
+
+Every current settings page remains searchable and reuses the existing grouped/card/collection interface. See TEST_PLAN.md for actual game acceptance and LIMITATIONS.md for precise ownership/client limits. The common-emote implementation intentionally keeps the 19-entry convenience preset ending at TRAIN; the older research document's longer suggested list is not a frequency ranking or the selected implementation.
+
+Validation totals are recorded by packaging from the current source-hashed reports. Modeled timing/operation counts are not in-game FPS, mouse-hit-testing, taint, server or raid certification. Personal SavedVariables are parsed only as inert data and are never executed or written by the verification/installation tools.
+
+Validation: 745/745 isolated Lua 5.1 regression checks pass on this stage, including all 645 former checks, deep nested-layout and large-dictionary profile round trips, new input/language/identity/combat/ownership behavior and the latest technical-UI instructions. All 46 TOC Lua files load; six historical inert settings fixtures initialize and preserve values. Current personal CS data preserves 126907 scalar values (including retained records); all 43 settings pages construct. Both actual Prat profiles pass read-only migration checks; personal Lua is never executed or written. Optional-module checks pass 11/11, original-client formatter comparisons 39/39, chat catalog registration 58/58. Source-hashed settings/search/preview, resize, routing/archive, probe and emote operation-count checks pass. Dictionaries preserve pinned source bytes and notices. TOC/XML/assets, exact baseline/history, ZIP CRC and hashes are verified. Standalone luac is unavailable; real Lua 5.1 source loading passes. Native rendering, hit testing, protected execution/taint, real FPS, server/raid and combined-add-on acceptance remain pending in TEST_PLAN.md. This is bounded supported-feature parity, not universal Prat/Hunspell/private-server certification.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.09.000
+
+Original WoW 3.3.5a / Interface 30300. Author: Sinus_Iridum. Based on the preserved exact v1.08.000 source; candidate pending game acceptance.
+
+- Tab/dropdown scrollbars appear only when content overflows, with a proportional thumb. The pictured complete tab menu has no hidden actions to reveal. Long lists retain wheel, thumb, search and selection behavior.
+- Emote order now has Alphabetical (default), Commonly used (estimated), and My usage. Common is a curated convenience estimate informed by player reports, not population statistics. Personal order learns only while selected from one observation of the standard DoEmote path: CS clicks, native slash commands, macros, menus and silent animation requests. A click is not counted twice. No received-chat scanning, per-use menu rebuild, polling or automatic sending is added.
+- Personal emote counts stay per character outside profiles, with a 64-character-record bound and 1,000,000,000 per-token cap. Reset clears only this character's counts. These are local requests rather than server confirmations; throttled requests may count, and calls bypassing the observed function are not guaranteed. The optional emote X is off by default; full-menu layout, Escape, reclick and configured world-click closing remain available.
+- Achievement events retain their event color and use player-name bracket/style preferences. The confirmed orange path was an emote substring match of eat inside Treats. Known achievement events bypass that guess; raw arguments and achievement links remain intact. Embedded achievement links in ordinary channel chat retain their separate tint. Explicit native body colors, player color preferences, NPC labels and tooltip safeguards are preserved.
+- Fonts & text adds monochrome and optional custom shadow color, opacity and offsets. Channels & links adds web-link color/brackets, channel spacing and the player-name colon. Default appearance is retained. These are specific Prat-related additions, not a full-parity claim; Prat's newer SLUG renderer is not equated to shadow.
+- Start now contains Overview followed by About. Overview explains Blizzard versus custom input and links to its highlighted switch. Blizzard input retains protected commands such as /target; custom sending transformations remain custom-input features. No protected-command proxy is added.
+- The last groups are ordered Automation, Profiles, Integration & settings. Tabs still leads Message categories and Joined channels.
+- The other chat's confirmed zero-tab edge case is fixed: startup no longer recreates a deleted System message buffer or unread count. Optional archive capture remains independent of visible tabs. The previously permanent emote X and stale current documentation are also addressed.
+
+The supplied-Prat audit inventories modern and legacy module options and records equivalent, partial, absent, native-owned, disabled and original-client-inapplicable behavior. Full Prat option parity remains incomplete. Larger open work includes split dividers/merging and pane-local tab containers, auto-growing multiline input, full dictionaries/morphology, and independent combat filters per pane. Existing migration, DBM/WIM adapters and source-color safeguards are retained.
+
+Validation record: 645 isolated Lua 5.1 checks; 32 TOC Lua files; 115892 current personal scalar settings checked as inert data. This is model/source validation, not measured in-game FPS, native hit testing, taint, server or encounter acceptance. Personal SavedVariables are not executed by the verification tools. The installer excludes WTF and other add-ons.
+
+See `v1.09.000_TEST_PLAN.md` and `v1.09.000_PRAT_PARITY_AUDIT.md`. The retained archive guide is `v1.08.000_ARCHIVE_VIEWER.md`; current feature, wish and settings guides use the current version. Historical versioned notes remain unchanged.
+
+Validation: 645/645 isolated Lua 5.1 checks pass, including prior regressions and the new emote ordering/usage, achievement identity/name formatting, popup ranges, navigation and font/link customization contracts. All 32 TOC Lua files load; six historical inert settings fixtures preserve values and initialize. All 115892 current personal ChatSmithing scalar values preserve and all 43 settings pages construct. Both actual Prat profiles pass inert-data importer checks; neither personal settings file was executed or written. Original-client formatter comparisons pass 39/39 and all 58 chat catalog events remain registered. Settings reuse/preview/search, live/release resize, scoped routing, bounded archive rendering and color probes retain their operation-count bounds. One thousand personal emote callbacks cause no sorting, settings application, layout, history work or frame allocation; cached ordering and warmed menus reuse their data/widgets. Static structure, TOC, XML, unchanged icon assets and ZIP CRC/hash checks pass. Standalone luac is unavailable; actual Lua 5.1 loading passes. Game rendering, native mouse hit testing, FPS, protected execution/taint, server acceptance, raid and combined-addon behavior remain unverified. Prat parity is documented feature by feature; this release does not claim every Prat module or every historical roadmap item is complete.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.08.000
+
+Tab freedom, usable scrolling, lighter category changes and a clearer chat archive viewer. Based on the exact installed v1.07.000; intended for original WoW 3.3.5a (Interface 30300).
+
+- Every tab can be deleted, including Guild, General and the last tab. Starter tabs are now initial templates rather than protected windows. Deletions survive reloads and profile export/import. An empty workspace stays empty. Delete all tabs and Reset tabs to defaults are available on Settings > Tabs & panes > Tabs, with confirmation. A pane whose source is deleted stays empty until another source is chosen.
+- Tab menus, settings rows, dropdown entries, item lists and their scrollbars accept wheel input over their interactive contents. Popup scrollbars sit above rows in a separate hit area. Escape, outside click and selection behavior are preserved.
+- Receive-category and joined-channel switches update capture rules directly. They no longer apply every setting, reformat global history, lay out windows or touch native input. Undo remains available. Per-tab color/class-name changes redraw only the visible views of that tab.
+- Navigation is now Tabs, Message categories, Joined channels, Message routing, Server notices, Chat panes, Combat view.
+- The gap after Clear was an unconditional 30-pixel reservation for the header overflow button, in addition to normal border padding. That space is reserved only when controls actually overflow. All five docking zones, drag ordering and the optional hidden-controls indicator remain available.
+- Chat archive is the Elephant-style feature. Its viewer now has a permanent searchable log browser, category/channel/catcher filters, a session selector, live message search, First/Previous/Next/Latest navigation, a follow toggle, global and per-log recording controls, confirmed per-log clearing, plain-text and BBCode copying, and resizing. Each redraw paints at most 200 retained entries; Copy includes all matching entries. The archive and whisper recording remain off by default. Existing logs and privacy/retention settings are retained.
+- TitanPanel/LibDataBroker now uses Interface\\Icons\\INV_Inscription_Tradeskill01.
+
+The earlier achievement-link color repair, Ctrl+Shift+Clear, bounded color probing, Prat importer and DBM integration are retained. This build adds no native editbox or protected-command hooks. No other add-on or personal SavedVariables file is changed by the installer.
+
+The operation-count comparison used 1,000 messages and three visible chat views: 20 receive clicks previously caused 20 global settings applications, 100 history clears and 100,000 message additions. This build causes zero of each for the same clicks. Opening a 5,000-entry archive paints 200 entries instead of 5,000. These are isolated Lua/model results, not measured in-game FPS.
+
+See TEST_PLAN.md and ARCHIVE_VIEWER.md for acceptance checks and navigation. Game rendering, mouse hit testing, FPS, protected execution, raid and server behavior still require acceptance in the client.
+
+Validation: 595/595 isolated Lua 5.1 checks pass, including the complete prior regressions and new tab deletion/zero-tab reload and profile, wheel/scrollbar, scoped routing, archive navigation/search/session/recording/privacy/geometry and launcher contracts. All 31 TOC Lua files load; six historical settings fixtures preserve values and initialize. All 663 current personal ChatSmithing scalar values preserve and all 42 settings pages construct. Both actual Prat profiles pass inert-data importer checks. Neither personal settings file was executed or written. Original-client formatter comparisons pass 39/39; all 58 chat catalog events remain registered. Settings/preview/search/resize and color-probe model bounds are preserved. Archive and routing operation-count evidence is retained. Static structure, TOC, XML, unchanged icon assets and ZIP CRC/hash checks pass. Standalone luac is unavailable; actual Lua 5.1 loading passes. Game rendering, native hit testing, FPS, protected execution, raid and server behavior remain unverified in the client.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.07.000
+
+- Added a previewable, selectable Prat 3 settings importer under Profiles. Creates a new CS profile; switching is separate. Reports unsupported settings. No automatic migration or edits to Prat/SavedVariables.
+- Added DBM chat-link actions, specific suppression-policy compatibility and contextual auto-reply precedence, using public DBM methods/options. Optional integration can be disabled.
+- Audited both supplied archives and recorded concrete remaining interoperability boundaries, including Ouro_Loot, TriviaBot and independent native/private filters. Included a per-addon CSV inventory.
+- Rechecked the other ChatSmithing chat against source. Fixed disabled icon-tab row sizing and centralized the internal build string. Recorded broader unfinished goals without claiming they are complete.
+
+Previous message-color, Ctrl+Shift+Clear, live resize, menu, input and probe-work fixes are preserved. No new polling loop or foreign filter/event-handler replay was added. Native input/protected command ownership remains unchanged. See PRAT_MIGRATION_v1.07.000.md, COMPATIBILITY_v1.07.000.md and ROADMAP_RECHECK_v1.07.000.md.
+
+Validation: 558/558 isolated Lua 5.1 checks, including full prior regressions, Prat data/preview/import/profile activation and DBM mock contracts; all 31 TOC Lua files load. Six historical settings fixtures preserve values and initialize. All 577 current personal CS scalar values preserve and all 42 pages construct; both actual Prat profiles pass inert-data migration checks. Neither personal file was executed or written. All 39 original-client formatter comparisons and 58 chat catalog events pass. Configuration/search/preview/resize model bounds and the color-probe optimization are preserved. Both source ZIPs pass CRC/path checks; 13,757 source files and a 464-row per-archive/add-on inventory are recorded. Static TOC/XML/assets/ZIP checks pass. Standalone luac unavailable; actual Lua 5.1 loading passes. Native rendering, mouse hit testing, raids, server/network delivery, FPS and taint remain unverified in game.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.06.001
+
+Maintenance update for the yellow Global-message regression, Ctrl+Shift+Clear failure, and avoidable work in rendered-color fallback.
+
+- Achievement, item, spell, quest and player link colors no longer become the whole message's base color. Links retain their own colors; the body color resumes after each link.
+- Ctrl+Shift+left-click on Clear reaches the clear-all action. The Ctrl-drag handler previously consumed that press. An actual drag still moves the button without clearing messages. Clear-all empties every current tab buffer and unread count, including hidden tabs; saved archives and sent-message history remain available.
+- Rendered-color fallback waits until a retry is due, caches normalized keys, shares one frame-text snapshot per pass, coalesces duplicate pending lines, and limits attempts to four per pass. Native message colors remain authoritative.
+- Atlas icon families skip drawing legacy rail shapes that would immediately be hidden.
+
+No saved settings are changed by the installer. Existing input ownership, protected commands, features and defaults are preserved. See DIAGNOSIS_v1.06.001.md for the measured hotspot and the limits of the supplied logger report. In-game acceptance remains pending.
+
+Validation: 518/518 isolated Lua 5.1 checks, including full mouse-event sequences and color-probe regressions; all 29 TOC Lua files load. Six historical inert settings fixtures preserve values and initialize. All 576 current personal scalar values are preserved and all 42 pages construct, without executing or writing that file. All 39 original-client formatter comparisons and 58 catalog chat events pass. Model navigation/preview/search/resize checks retain their bounds. Synthetic color-probe waiting work: 112,320 string-substitution calls becomes zero across 60 waiting passes. Due work uses one shared frame scan and a four-attempt budget. These are model counts, not native game FPS. Static TOC/XML/assets/ZIP checks pass. Standalone luac is unavailable; actual Lua 5.1 loading passes. In-game rendering, mouse hit testing, FPS and taint acceptance remain pending.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.06.000
+
+Addresses the reported frozen menu choices, timestamp samples, native channel label, rough utility icons and Timed Messages layout. Adds configurable toolbar visibility and ten optional actions, keyword-triggered sender blocks, rotating blocker replies and contextual auto reply / do not disturb.
+
+Menus now use an interactive fullscreen-dialog layer, explicit child/button levels and enabled pooled rows. Re-clicking the anchor, outside clicks and Escape still dismiss them. Custom-tab right-click menus now include Delete tab with confirmation; built-in tabs can be hidden.
+
+Standard timestamps and custom date formats share the same bracket/space/color controls. All inline sample pages keep their previews above the scrolling form by default; Settings appearance can turn this off. The icon artwork has stronger consistent strokes and less decoration; icon dimensions fit the button height.
+
+The external native-input channel label reads the client's chatType/tellTarget/channelTarget attributes first and observes changes passively. Enter, secure parsing and send handlers are not replaced. Input & channels has an optional Hide Input Channel with Blizzard input switch, off by default.
+
+Whisper access: the broad stranger guard and keyword sender blocking are independent. With only the keyword rule enabled, other strangers pass until their own message matches a literal configured word/phrase. Session blocks can be reviewed/unblocked; optional persistence saves names only. Existing allow/deny/social exceptions and GM/DEV protection remain. Blocked-message notification and sound are separate opt-ins, both off by default. Reply cooldown accepts 0; at most one reply per incoming occurrence even when several frames receive it. Fixed, cycle and random modes are available; configured lists allow 20 messages of 255 bytes each.
+
+Automation / Auto reply & DND provides a manual busy mode, optional quiet holding, and individual rules for boss combat, any combat, dungeon, raid, arena, battleground, away flag, native DND flag, group and outside instances. First enabled matching rule wins; manual DND takes priority. Replies support {player}, {zone}, {instance} and {boss}. Boss naming requires a suitable observed target/focus unit; it is not guaranteed encounter detection. Duplicate native AFK/DND responses are suppressed by default. All these new active features start off.
+
+Five button zones / Visible buttons can pick and remove controls while retaining their settings and positions. Ten additional actions start hidden: held whispers, keyword-blocked senders, timed messages, stop timed messages, DND, whisper guard, archive, combat view, native chat settings and invitation queue. Existing Ctrl+left-drag/reordering works across all five zones. Custom shortcuts can use the same new actions.
+
+Timed Messages now has a pinned Start / Stop / Stop all / status bar, paired related fields and a wider wrapping message editor. Edits stop that schedule. Oversized UTF-8 messages and line breaks are rejected instead of cutting text mid-character. Schedules still require explicit Start after reload/profile changes.
+
+The new /cs tools reference documents raw commands for these features, including /cs timed stop all and /cs stopmessages for macros. Ctrl+Shift+click on Clear clears every ChatSmithing tab's current buffer and unread markers; the archive and sent history remain. Ordinary Clear still clears just the active tab.
+
+See COMMANDS_v1.06.000.md, TEST_PLAN_v1.06.000.md and API_REVIEW_v1.06.000.md. This candidate needs in-game acceptance for mouse hit testing, rendering, FPS and protected input/taint.
+
+Validation: 504/504 isolated Lua 5.1 checks; 29 TOC Lua files load. Six historical inert settings fixtures preserve old values and initialize. Current personal settings: all 441 existing scalar values preserved and all 42 pages constructed, without executing or changing that file. 39 original-client formatter comparisons and all 58 chat catalog events pass. Model checks show zero new frames after navigation warm-up, zero history clears during 120 preview updates, one rebuild for 100 search changes, and zero message replay during 120 held-resize updates. Static TOC/XML/asset/ZIP/hash checks pass. Standalone luac is unavailable; actual Lua 5.1 source loading passes. Native rendering/mouse hit testing/FPS/protected execution/taint and combined-add-on/server behavior require in-game acceptance.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.05.000
+
+20 October 2026. Original World of Warcraft 3.3.5a / Interface 30300. Author: Sinus_Iridum.
+
+The settings preview now uses the chat formatter and selectable Guild, Channel, Whisper, NPC and System samples. It reflects font, outline, spacing, alignment, name/channel style and the chat palette. Formatting preview, combat view and other settings-launched viewers appear above settings; native panels restore their original layer on closing. Dropdowns use an arrow texture and an opaque popup surface.
+
+Settings use a readable single column by default, capped control widths, collapsible sections and a compact selected-item dropdown. Optional paired controls and the previous side-list item browser remain available under Settings appearance. Ten groups contain 41 focused pages. Existing controls remain mapped and searchable; search recognizes the reference names AF/AutoFlood, AutoInvite, STFU, Peace and CombatLogFix.
+
+Tabs & panes now includes native-style Message categories and Joined channels pages: per-tab receive switches, colors and class-name choices. Receive switches affect future messages; overrides leave original records intact. Native Blizzard chat settings and its full combat filter panel remain directly accessible. Short channel labels handle numbered, named, localized and custom channels; explicit label overrides still take precedence.
+
+Appearance offers ten complete new utility-icon families (160 original geometric symbols across ten TGA atlases) and ten new palettes, for 15 total. Existing symbols remain the default. Each tab can opt into a full/short/letter/icon/icon-and-text label, square dimensions, count/mark preferences and individual colors. Full names remain available in tab settings/tooltips; mixed square sizes reserve enough row height, including side tabs. Friend List wording is retained.
+
+Optional features, all off at the master switch by default:
+- Quiet opposing-faction main-language Say/Yell in sanctuaries, following STFU's purpose.
+- Independent Peace-inspired whisper access: exact allow/block lists; friend, guild and group allowances; contacts you whisper first; GM/DEV pass; bounded session-held messages; optional notification, sound and cooled-down replies. Automatic replies do not authorize senders. Blocked whispers do not become the last reply target or enter normal chat/archive.
+- Normalized duplicate suppression and an original local trainable junk classifier. Training requires wanted and junk examples. Event scope, threshold and review list are configurable; rule refinements add exact event names and negative text/sender/channel predicates.
+- Named timed-message schedules with a deliberate session Start/Stop, interval, destination, send limit, optional immediate start, joined-channel resolution and {player}/{zone}/{invite} tokens. They respect outbound filters, use 255-byte messages and avoid catch-up bursts. Reload/profile switch stops running intent; a loading screen pauses and then delays the next send.
+- AutoInvite-inspired keyword invitations: source/channel scope, matching modes, guild-only and blacklist controls, group/leadership checks, limits, optional raid conversion, cooldowns, session queue, manual queue management, online-friend/guild queuing and optional replies/automatic queue processing.
+- Native combat-feed recovery: manual native-buffer reset, optional damage-versus-event stall observation, combat-end deferral and optional instance transition reset. ChatSmithing retained chat/combat records are kept. This is separate from the already-fixed repurposed ChatFrame2 identification issue.
+
+Dictionary suggestions and vocabulary can inspect either focused editbox. Automatic correction, capitalization and substitutions apply to ChatSmithing's custom send path; Blizzard input keeps its native protected-command/Enter handling.
+
+These are original implementations based on the references' behavior. No Peace/reference Lua, bundled library, font or borrowed icon art is installed. Prat comparison and remaining functional differences are documented in REFERENCE_COMPARISON_v1.05.000.md. This is not a claim of universal feature parity or superiority.
+
+The installer excludes personal SavedVariables and other add-ons and creates an exact v1.04.000 recovery before applying this build. Actual WoW rendering, glyph metrics, input focus/secure state, combined add-ons and game FPS require acceptance in game.
+
+Validation for v1.05.000: 452/452 isolated Lua 5.1 checks; six inert settings fixtures preserve old values and fully initialize; 26 TOC Lua files load. 39/39 original client formatter comparisons and all 58 catalog chat events are covered. Static TOC/XML/path/ZIP CRC/hash checks pass. Standalone luac is unavailable; actual Lua 5.1 source loading passes. Model checks cover 41 pages/three widths, virtual lists, preview/search/frame reuse and resize operations. Model images and CPU counts are not game rendering or FPS tests. Actual game acceptance remains pending.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.04.000 — new configuration workspace
+
+Based on exact installed v1.03.003; original World of Warcraft 3.3.5a / Interface 30300 / Lua 5.1. Author Sinus_Iridum.
+
+The entire normal configuration GUI is replaced. Nine expandable navigation groups contain 34 explicitly planned pages. All 450 inventoried original descriptor variants—including dynamic selected-item editors—have an explicit destination. Compact grouped cards use labels directly above/beside controls, two columns when appropriate and one at narrow widths. Text/descriptions no longer occupy a distant left column separated from the control. Settings contrast, opacity and scale remain independent of chat. The selected profile, search, page purpose, selected item and scoped actions are visible.
+
+Real checkboxes, visible sliders with exact number entry, readable dropdowns, color swatches, explicit action buttons, dependency explanations and searchable Advanced sections replace the generic row. Long descriptions appear on hover. Search navigates to and highlights the real setting, including options whose collection is currently empty. Page scroll/selection is remembered. Ordinary settings edits support scoped Undo; reset acts on the current page's settings while retaining items/chat. Destructive actions have explicit confirmation.
+
+Tabs, routes, panes, rules, artwork, shortcuts, profiles, archives, catchers, dictionaries and Copy Stack use named item lists beside their editors, or above them in a narrow window. Large lists reuse a bounded pool of visible buttons. Aliases, substitutions, colors, alt mappings, sticky modes and personal words get typed named-entry editors with draft/apply/cancel rather than normal key=value entry. Data import/export and dictionary word-list import remain available.
+
+The Fonts & text page has a real searchable named font dropdown, per-typeface samples, and a chat-style preview with adjacent size/outline/spacing controls. Built-in fonts work without Prat or SharedMedia. Compatible registered fonts appear, including late registrations; existing custom paths stay preserved under Advanced. Invalid/missing fonts use a cached rendering fallback without overwriting the saved choice. Fonts/media files from the supplied reference add-ons are not redistributed.
+
+Confirmed rescan gaps implemented: selectable/auditionable rule/highlight sounds; optional incoming/outgoing category and named-channel sounds with cooldown (off by default); registered background selection for artwork; GUI access to existing follow-new-messages, detached-search and stash-limit behavior. Restored scrollback stays silent. The original media/sound APIs are used; there is no Retail sound-ID substitution.
+
+The five-zone toolbar editor shows Left, Right, Top Left, Top Center, Top Right, with selected-control placement and drag/reorder insertion. Direct Ctrl+left-drag on chat remains. Top Center title suppression, overflow access and position reset are retained; custom shortcuts are kept by reset. Optional layout highlighting is mouse-transparent and exits cleanly.
+
+The descriptive Friends button, tooltip and manager entry are renamed Friend List. Its top-zone width now survives roster updates; compact F: count mode remains available.
+
+Rescan evidence covers 100 prior runtime/package files, ten supplied ZIPs / 2509 files, 248 indexed owned reference sources and 147 recovered ChatSmithing user messages. See FEATURE_RESCAN.md for confirmed gaps and scope. This is not a claim of literal parity with every bundled library or unrelated system. WIM coexistence and WA/ElvUI configuration/layout roles remain deliberate.
+
+Existing capture, source/native colors, URLs/item tooltips, NPC/ChatFrame2 identity, WIM/native protected input, history/search/read position, live resize/default all-at-once emotes, optional notices/archive/combat view and data-only profiles are retained. Existing values are preserved in six inert settings snapshots. The installer excludes personal SavedVariables, other add-ons and the preserved original archive/Git baseline. Exact v1.03.003 recovery is saved first.
+
+Native rendering, actual glyph sizes, focus/secure execution, taint, combined add-ons and FPS require game acceptance. Layout-review images are drawn from modeled widget bounds, not in-game screenshots. Lua operation tests do not measure actual game FPS.
+
+Validation for v1.04.000: 370/370 isolated Lua 5.1 checks; six inert settings fixtures preserve existing values and fully initialize; 21 TOC-loaded Lua files; 39/39 original 30300 formatter comparisons and all 58 catalog events. TOC/XML/ZIP CRC/path/hash checks pass. Standalone luac is unavailable; Lua 5.1 loads all sources. Layout images are modeled bounds, not game screenshots. Actual game rendering/FPS/protected execution/combined-add-on acceptance remains pending.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.03.003
+
+Based on the exact installed v1.03.002. This release implements the latest resize, five-zone toolbar and emote-menu corrections. Original WotLK 3.3.5a / Interface 30300 / Lua 5.1; author Sinus_Iridum.
+
+- Live resize adaptation is restored and is the default, including existing profiles with no new preference. Chat width/height and wrapping follow the drag each UI frame. Layout requests in the same frame are coalesced; buffered history is not cleared/replayed on every drag update. Each visible view refreshes once at release, retaining its tab, search and read position.
+- Window & layout -> Resize adaptation offers On release. Text stays fixed during the drag inside a real clipping viewport, whose bounds follow the resized window. Shrinking does not let frozen text spill into the input. On release the original chat parents/anchors are restored. Top/corner/edge handles and lost mouse-up use the same completion path.
+- Ctrl+left-drag supports five independent zones: Left, Right, Top Left, Top Center, Top Right. Every zone has its own order; drops support both sides of a button, including after the last button. An insertion line shows the position. Hovering an existing button uses its own zone even when its group extends past a header third. Top Right reads left to right in saved order.
+- Top Center automatically hides the ChatSmithing title while occupied. Moving its last enabled control away restores normal title preference/collision behavior. Header & shortcuts -> Reset all button positions restores default zones/order and keeps custom shortcuts/actions. The same settings page offers zone selection and earlier/later movement.
+- The emote menu again shows Emotes, Voice emotes, and Languages and shortcuts together by default. All entries remain available simultaneously; the complete grid scales to fit smaller screens. Existing shortcuts-first ordering is honored. Chat appearance -> Emote menu layout offers Pages and categories for those who prefer it; changing the option updates an open menu immediately.
+- Existing three-zone settings and old header order/docks remain readable without rewriting their saved values. New placements use five explicit zones. Both layout preferences and all zone orders travel with validated profile exports.
+
+The earlier capture, native source colors, URLs/item tooltip handling, NPC identity, ChatFrame2 classifier, WIM/native protected input, themes, notices, archive and combat view are retained. SavedVariables and other add-ons are not installer targets. Prior archives and the original v074 Git snapshot remain preserved.
+
+Actual game rendering, glyph sizes, focus/secure execution, combined add-ons and resize FPS require in-game acceptance. Live native text reflow still has a drawing cost; this release removes repeated history replay and makes release-only text updating available. Automated operation counts are not an FPS measurement.
+
+Validation for v1.03.003: 326/326 isolated Lua 5.1 regression checks, five preserved inert settings fixtures plus their full-startup checks, 39/39 original 30300 formatter comparisons, all 58 catalog chat events, 16 loaded Lua files, TOC/XML/ZIP CRC/hash checks. Actual in-game acceptance remains pending.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.03.002
+
+Follow-up to the exact installed v1.03.001. Original author: Sinus_Iridum. Target: original World of Warcraft 3.3.5a, Interface 30300, Lua 5.1. Game acceptance is pending.
+
+- Resizing from the bottom-right, top or edges defers chat-history rebuilds until release. Geometry updates are bounded during dragging; repeated font, backdrop and buffer work is avoided. The selected tab, search and read position are retained. Lost mouse release also ends resizing. Removed repeated scale/archive updates when applying settings.
+- Dropdowns close on reclick, Escape or outside/world click. Sent history and the hidden-controls menu use the same dismissal behavior without an invisible screen-wide click blocker. Escape also cancels a control drag while an editbox has focus.
+- Hold **Ctrl+left mouse button and drag** toolbar buttons between **Left, Right and Top**. Settings, header shortcuts, scrolling and emote buttons can move individually. Drop onto another button to insert before it. Both side rails can be populated simultaneously; side tabs keep their own space. Order/docks survive profiles and temporarily disabled controls. Old Alt/Shift-Alt click movement is removed. A settings manager and reset actions are under Header & shortcuts.
+- The historical right-side plan was an optional compact utility/action rail in the gap beside the transcript and resize handle. The prior statement that there was no such plan was incorrect. This build provides that space through independently populated side docks.
+- Active toolbar text, borders, icons, hover colors, menu labels, settings drawer and sliders follow their palettes. Chat appearance and Settings interface have independent individual-color controls. Preset themes remain available. Message/source colors, player formatting and the input selector's channel colors retain their separate controls.
+- Header title stays in its first row and uses actual button collision detection, with adjustable padding and an optional manual width threshold. Multi-row header actions and overflow remain available. Hidden-controls indicator remains off by default; intentional hiding is excluded.
+- Restored the separate **S / clipboard history** header button immediately after **H / latest sent messages**. It opens Copy Stack and can be hidden or moved independently. Copy Stack retains its existing capture, paste, persistence and reuse controls.
+- Added the distinct, default-off **server-notice filter** under Tabs & routing. Select green system/direct-output notices, all system events, or specific plain-text phrases, with exceptions and recent-notice discovery. Enable hiding per tab. Guild/player-channel traffic is excluded from the notice classifier. Hidden records remain buffered; main view, panes, search and Copy chat honor this visibility setting. Green add-on prints may qualify, so explicit phrases/exceptions are available.
+- The emote menu discovers the client's localized catalog and has a complete original 30300 fallback of **247 unique tokens**, plus the native **22-entry voice list**. Native menu emotes are prioritized. Bounded pages keep all choices accessible on smaller screens. Languages & shortcuts can appear first. Known languages come from client APIs; choosing one changes actual custom-input and native editbox language, including queued messages. Commands prepare input for review.
+- Added an optional dedicated combat-log window under Chat panes / Blizzard & add-ons. It captures the native formatter's output, preserves colors/links, keeps bounded session history, offers native preset selection and opens the full native combat configuration. It does not move/reparent native chat frames or run a second combat parser. Capture is off by default; opening the window enables it. Native combat presets/configuration affect the shared client combat engine. The persistent archive has separate combat settings.
+
+Existing v1.03.001 features remain: optional Elephant-style archive, scale, player-name/bracket options, clickable URLs, NPC template expansion and plain NPC speaker labels, original-client event adapters, authoritative IsCombatLog classification, source-color preservation and tooltip-refresh deferral. WIM/native protected commands keep their existing ownership.
+
+See WISH_COVERAGE.md for recovered requests and boundaries, TEST_PLAN.md for game checks, and resize-benchmark.json for the modeled operation counts. Neither model tests nor the benchmark establish actual game FPS, rendering, taint or the complete installed add-on combination. Personal SavedVariables and other add-ons are not installer targets.
+
+Validation: 304/304 isolated Lua 5.1 regression checks, four preserved inert settings fixtures plus their full-startup checks, 39/39 original 30300 formatter comparisons, all 58 catalog chat events, 16 loaded Lua files, TOC/XML/ZIP CRC/hash checks. Actual in-game acceptance remains pending.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.03.001 - layout, NPC chat and archive candidate
+
+Based on the exact installed v1.03.000 Interface Reforge. Original author: Sinus_Iridum. Target: original WoW 3.3.5a / Interface 30300. This is a test candidate; game acceptance is pending.
+
+- Resizing no longer reapplies the font and message-buffer limit on every layout pass. Geometry changes coalesce a repaint that keeps the selected tab, search and read position. Custom font changes are applied before repopulating the buffer.
+- Settings use supported UI glyphs, visible slider tracks and explicitly sized thumbs. The header title is centered within its first row. The transcript's clipped viewport is inset inside its border.
+- Window & layout now has Chat scale (0.50-2.00), which scales the main frame and its contents while preserving logical width/height. Floating panes follow it. Settings-window scale remains independent. Docked native input follows the shell's scale and restores its prior scale/parent state when released. Change this setting outside combat when using native input.
+- Hidden-controls indicator is off by default. Enable it to see a small + when a small window or side-tab layout hides otherwise enabled rail/header actions; click it to use those actions. Intentionally disabled controls are excluded.
+- NPC emote templates such as "%s taps his foot impatiently" are expanded with the actor before event/native-output matching. Native NPC speech prefixes and language headers are retained. NPC speakers have plain text labels, so clicking an NPC does not open a player whisper. Retained event-owned NPC history is reformatted as well.
+- Original channel joins/leaves/notices/lists, AFK/DND/ignored/filtered/restricted messages, monster party chat and Battle.net categories now have guarded formatting/routing. RealID/Battle.net exists in the original 3.3.5a interface; the earlier blanket exclusion was incorrect. Native BN payloads go to Blizzard's handler, rather than WIM/player-whisper paths. Actual BN services depend on the server.
+- IsCombatLog's successful result is authoritative, including false for a repurposed ChatFrame2. Index 2 is only the fallback when the function is unavailable or fails. The same classifier is used by normal mirroring and the optional combat archive.
+- Background native URL/color reconciliation waits while a ChatSmithing item tooltip is open. Incoming lines can still append. A chat repaint no longer hides an unrelated inventory/add-on tooltip. Tab changes, leaving the link and explicit scrolling still release chat-owned hover previews.
+- The web-link copy window uses the blue settings palette/accent instead of hard-coded gold. Its URL text and copy behavior are retained.
+- Player names now have an independent bracket style, custom bracket characters/colors, custom/stable-random/common-unknown colors, optional names/own-name brackets in plain message text, difficulty-colored known levels, known raid markers and custom-input Tab completion. Formatting changes update retained event-owned names while keeping original player/item/link payloads and source records intact. Rewritten filters and arbitrary add-on print strings remain supplied text.
+- Hide tab exclamation marks is off by default: existing ! marks stay visible. Turning it on retains unread counts and tab colors, including shortened tab names.
+- Chat archive is off by default. Elephant-inspired per-character logs persist across sessions, independent of visible tabs and short scrollback. Includes dated session dividers, category/channel discovery, per-log enable, pause/resume, plain-text search, colored browsing, text/line-color BBCode copy, clear/delete, exclusions/catchers, per-log/global limits and late native-color updates. Whispers and rendered combat text are separately off by default. Existing client file logging is still available under History & logging.
+
+The right-side option moves the existing scroll/action rail. The recovered plan did not define a second dedicated rail; the right side also has header controls and the resize handle.
+
+Validation details and exact limitations are recorded in the release manifest, API_REVIEW.md, REFERENCE_RECHECK.md and TEST_PLAN_v1.03.001.md. References were not installed or executed. No reference libraries/assets are redistributed. Personal SavedVariables and other add-ons are not written by the installer.
+
+Validation for this package: 253/253 Lua 5.1 modeled regression checks, three inert real SavedVariables fixtures, 39/39 comparisons against original 30300 formatting, all 58 catalog chat events, 11 loaded Lua files, TOC/XML/ZIP CRC/hash checks. In-game acceptance remains pending.
+
+--- Earlier releases ---
+
+# ChatSmithing v1.03.000 — Interface Reforge candidate
+
+This consolidates the ChatSmithing-relevant work from the recovered plan and supplied reference add-ons. The 1.02.078 capture/color/input core remains the foundation; six extension modules add the settings interface, profiles, workspace views, writing tools and chat enhancements. This is a candidate awaiting in-game acceptance.
+
+- Searchable, resizable settings with scrollable inspectors, real dropdown lists, number fields/sliders, color pickers, independent theme/accent, and a height drawer. Filter editing remains usable while incoming chat updates statistics.
+- Named profiles: create defaults or a copy, per-character selection, export/import, deletion safeguards and recovery of the preceding settings. Imported data is bounded and validated; it never executes Lua.
+- Detailed tabs: individual names, short names, widths, colors and order; duplication; categories/events/authors/channels/text routing; a separate server-notice exclusion; top/bottom/side strips, wrapping and overflow access. Hidden tabs can still supply a pane.
+- Multiple chat views: floating windows or horizontal, vertical and grid splits; independent tab/search/scroll position; shared working hyperlinks; up to 16 secondary panes. Smaller tiles compact their controls.
+- Header shortcuts: multiple rows, left/right docking, ordering and overflow; copy, Copy Stack, writing, pane creation, tab lock, emotes, command prefills, settings, combat-log access and queue cancellation. Command shortcuts prefill input for review.
+- Artwork panels: named anchors, position, dimensions, layer, color, opacity and existing texture paths; up to 30 panels. No executable panel scripts.
+- Writing assistance: a debounced custom-input indicator and an editable draft assistant with selectable suggestions and learned words. Personal replacements, optional first-suggestion correction, sentence capitalization, UTF-8 English/PT-BR starters, word-list import and optional Misspelled dictionary lookup. Automatic corrections are off by default.
+- Custom-input tools: aliases with arguments and cycle protection, substitutions, smart-group `/gr`, tell-target `/tt`, per-mode sticky settings, outbound filters and UTF-8/link-aware long-message splitting through a bounded cancellable queue. Native Blizzard/WIM sends keep their handlers.
+- Filters: scrollable access to every rule; contains/exact/start/end/word/pattern matching; inbound/outbound/both direction; category/author/channel restrictions; mark, sound, tab alert, block, Filtered copy, stash, rewrite and popup actions. Late native capture retains applied rewrites without recounting hits.
+- Formatting: custom timestamp format/color, channel labels/numbers/colors, message-type colors, class/neutral brackets, realm and main/alt names, known levels/subgroups, font/outline/spacing/fade/alignment, paragraph spacing, highlights/popups and optional item/spell/achievement icons/details. Explicit color overrides affect presentation while the captured original remains stored.
+- History: separate sent history, transcript and Copy Stack; bounded opt-in saved chat and sent input; whispers excluded from saved chat unless enabled; client chat/combat log switches with restoration of previous state.
+- Compatibility: WIM typed/clicked whisper bridge and preserved focus, native sticky modes, optional legacy bubble styling with restoration, Titan/LDB launcher, invite modifiers/keyword links, guild-MOTD reminder, channel-color memory and opt-in rate-limited hidden add-on traffic diagnostics.
+- Extra WoW key bindings: settings, copy, search, next/previous tab and writing assistance. Window resize edges support growth in each direction. Panic restore closes secondary views and cancels queued sends.
+
+Original author metadata and Interface 30300 are retained. Original v1.02.074 and prior candidates remain available. Installation changes add-on source only; it does not edit personal SavedVariables, other add-ons or the game executable.
+
+Validation: all nine TOC-loaded Lua files load under Lua 5.1, and 196/196 modeled checks pass, including the previous 120 and both real settings fixtures. TOC/XML, archive integrity, duplicate-path and round-trip SHA checks accompany the package. Standalone `luac` is unavailable; Lua 5.1 runtime loading provides the syntax/load check. No in-game acceptance, live server observation, visual inspection or combat/taint test has been performed by the agent.
+
+The feature coverage document records adaptations and client boundaries. These are implementations of relevant behaviors, not byte-for-byte clones or a claim of every sub-option in every reference. Retail Battle.net/community/newcomer systems, the WeakAuras aura engine, ElvUI's full UI suite, WIM's independent messenger and a duplicate combat-log engine are outside the recovered ChatSmithing scope. The Blizzard combat viewer remains accessible. Mentions use local highlights, not Prat's experimental cross-client protocol. Starter dictionaries are incomplete; Copy Stack cannot monitor the operating system clipboard. Custom input transformations do not alter native protected-command execution.
+
+Restart WoW for the first test, confirm `/cs status` says **1.03.000**, and open `/cs config`. Follow TEST_PLAN.md; test captured colors, native `/target`, WIM and hide/restore before trying the new workspace features.
+
+
+--- Earlier releases ---
+
+ChatSmithing v1.02.078 - Native colors and input spacing
+
+Preserves native green/red and mixed-color system/server notices instead of flattening them to a generic yellow. Native color segments and their reset/base RGB are retained. Actual per-message RGB takes priority over generic FontString samples. Player/item hyperlinks remain opaque, and existing white/gray fallback guards remain in place.
+
+Native editbox spacing now measures the visible channel/whisper header instead of using a fixed channel inset. It follows header changes and scale, and restores previous insets when docking ends. Blizzard retains command handling; use native input for protected commands such as /target.
+
+Validation: 120/120 Lua 5.1 mock checks, complete source loading, XML/TOC checks and ZIP integrity/hash checks. In-game color, layout, secure-command and combined-addon acceptance is pending.
+
+After /reload confirm /cs status shows 1.02.078. Compare green realm announcements and red Event Message notices with native chat. Keep native input on and type after a long numbered-channel header; switch to Guild/Whisper and repeat. Check /target through native input, item/URL links, WIM and hide/restore.
+
+Original v1.02.074 remains untouched. Previous v1.02.077 has a recovery snapshot. Personal SavedVariables and other add-ons were not edited. Interface Reforge remains deferred.
+
+ChatSmithing v1.02.077 - Clickable URLs and general add-on output
+
+Adds an independent Clickable web links option (on by default) under Formatting and /cs urls on|off. HTTP/HTTPS and www links become colored/bracketed and open a selected-text copy window on click. Shift-click inserts the URL into the focused chat input. Works without Prat. Existing history follows the option, while item/player/add-on links retain their handlers.
+
+Captures direct add-on output in all regular native chat windows without an add-on-name or notice-text whitelist. Repairs replaced AddMessage hooks, discovers temporary chat windows and coalesces chained-hook observations while preserving repeated notices. Expands the bounded pending queue for startup bursts. The existing mirror and dedupe settings still apply; combat-log behavior remains separate.
+
+Validation: 97/97 Lua 5.1 mock checks, full source loading, XML/TOC checks and ZIP integrity/hash checks. Installed Lua/XML chat entry-point scan: 11,915 files read, 6,565 matches across 250 add-on folders, no read failures. This is a scoped text scan, not a full semantic audit of every add-on. In-game acceptance is pending.
+
+After /reload confirm /cs status reports 1.02.077. Test a Twitch link and copy window, /cs urls off/on, Spy/AutoPopRelease/other add-on notices, notices routed to another regular native window, a temporary window, a load-on-demand add-on, WIM, item links, emotes and hide/restore.
+
+Original v1.02.074 remains untouched. Previous v1.02.076 has a recovery snapshot. Personal SavedVariables were not edited. Interface Reforge remains deferred.
+
+ChatSmithing v1.02.076 - Message capture and restore hotfix
+
+Fixes missing Spy/add-on notices, preserves native/Prat URL hyperlink markup, restores native chat without forcing unused chat windows open, and retains the orange emote body after a linked player name (including Flag of Ownership).
+
+Preserves existing routing, filters, settings, WIM integration, hyperlink handlers and v1.02.075 hardening. Interface Reforge remains deferred.
+
+Validation: 72/72 Lua 5.1 mock regression checks, complete source loading, XML/TOC checks and ZIP integrity/hash checks. In-game acceptance is pending.
+
+After reload, confirm /cs status shows 1.02.076. Compare Spy notices and Twitch links with native chat; click a URL; check Flag of Ownership or /e body color. Close any empty native window already exposed by the old build once, then run /cs hideblizz and /cs restoreblizz twice and check that no extra windows appear. Check a WIM whisper and item link too.
+
+Original v1.02.074 remains the untouched baseline. Previous v1.02.075 is retained as a recovery snapshot. Personal SavedVariables were not edited.
+
+ChatSmithing v1.02.075 - Hardening candidate
+
+Fixes Blizzard restoration, EMOTE normalization, tab reset state, message/search decorations, repeated-message color identity, bounded caches, rendering/class-cache work, native sent-history hooks, input binding deferral, Filters clipping, transcript wrapping, and Unicode/hyperlink word handling.
+
+Preserves current features and settings. Interface Reforge remains deferred.
+
+Validation: 48/48 Lua 5.1 mock regression checks, complete Lua 5.1 compilation, XML/TOC and ZIP checks. In-game acceptance is still required.
+
+Test after reload: startup/layout, extra Blizzard chat windows, /played and repeated colors, WIM/links, scrolling/Search/Filters/Stash, native and custom input, other focused editboxes, protected commands, combat transitions, sent history, and wrapped Transcript search.
+
+Original v1.02.074 remains the rollback baseline.
+
+v1.02.074 - Filter Routing, Stash Foundation, and Popup Polish
+- Adds per-rule Filtered-tab copying and Stash saving actions in the Filters manager.
+- Matching rules can now copy lines into an auto-created Filtered tab and/or save them into a moveable ChatSmithing Stash viewer.
+- Adds /cs stash and /cs stash clear plus an Open Stash button in the Filters page.
+- Adds a Window-page Search panel placement option so Find can open inside the ChatSmithing frame or detached outside it.
+- Removes the full-screen mouse catcher from Latest Sent Messages so the popup no longer blocks camera/world movement while open.
+- Refines the Transcript viewer sizing so the text area uses more of the available height and reduces the wasted bottom gap.
+- Keeps the v1.02.073 filter scopes and UI wrap work while avoiding intentional changes to the color pipeline, WIM bridge, protected input ownership, hyperlink delegation, achievements, or Blizzard chat restoration.
+
+v1.02.071 - Filters Manager UI
+- Replaces the cramped Watch Filters block with a dedicated Filters page in the Control Center.
+- Adds Quick Watch, a selectable filter list, a selected-rule editor, per-rule enable/case/action toggles, and category scope buttons.
+- Keeps the v1.02.070 inbound watch engine and adds category scoping without touching colors, WIM, protected input, links, achievements, emotes, or scroll behavior.
+
+ChatSmithing v1.02.070 - Watch Filters Foundation
+- Added simple inbound Watch Filters / Watch Words foundation inspired by Prat-style CustomFilters.
+- Added /cs watch and /cs filter commands for add/remove/list/clear and sound/marker/tab-alert toggles.
+- Added a Formatting-page Watch Filters section for adding watches and toggling behavior.
+- Matching incoming lines get a small marker instead of full-line recoloring, preserving the repaired color pipeline.
+- Optional watch sound is off by default; tab emphasis and markers are enabled by default.
+- This is detect/mark/alert only. Blocking, rewriting, forwarding, outbound filters, and advanced pattern rules are intentionally left for later.
+
+1.02.066 - Scroll Read-Position Polish
+--------------------------------------
+- Hardened mouse-wheel and scroll-rail behavior through one shared scroll handler.
+- Preserves the user's read position when new messages arrive while scrolled up, including a delayed offset restore for WotLK ScrollingMessageFrame timing quirks.
+- Refreshes/repaints now preserve scroll offset when the user is reading older lines instead of snapping to bottom.
+- Shift-mousewheel up/down now jumps to top/bottom, while normal wheel and rail scrolling keep existing behavior.
+- Scroll-to-bottom reminder state is cleared more reliably when returning to bottom or when the rail is hidden.
+- Keeps the v1.02.065 link-hover tooltip cleanup: any scroll action hides active item/spell/quest hover previews.
+- Does not intentionally touch the color pipeline, WIM bridge, protected-command path, player link handling, achievement dedupe, emotes, tabs, or config layout.
+
+
+1.02.065 - Link Hover Tooltip Toggle and Scroll Cleanup
+------------------------------------------------------
+- Added /cs linktooltip on|off for item/spell/quest hover previews.
+- Added a Formatting page control row for link hover tooltips.
+- Link click behavior remains active even when hover previews are disabled.
+- Chat link tooltips are hidden when scrolling, refreshing messages, switching tabs, or using the scroll rail, preventing stuck item tooltips after scrolling away from a hovered link.
+
+v1.02.064 - Link and Player Interaction Polish
+------------------------------------------------
+- Builds on v1.02.063 after live user confirmation that normal item links now click correctly.
+- Consolidates hyperlink handling so standard Blizzard links still delegate to SetItemRef while ChatSmithing player/channel links keep their custom behavior.
+- Shift-click now prefers the editbox that actually has focus, reducing the chance that a link inserts into the wrong input box.
+- Shift-click player names now inserts the visible player name instead of forcing whisper mode.
+- Adds quiet hyperlink debug entries behind /cs colordebug for setitemref, tooltip, shift-insert, player-whisper, player-menu, and unhandled link paths.
+- Keeps v1.02.061-v1.02.063 color/hyperlink safeguards and does not intentionally touch native protected-command handling, WIM internals, achievement dedupe, emote anchoring, scroll behavior, tabs, or config layout.
+
+v1.02.063 - Blizzard Hyperlink Delegation
+--------------------------------------------
+- Restored normal Blizzard SetItemRef handling for non-ChatSmithing chat hyperlinks.
+- Item, spell, quest, achievement, enchant, trade, and similar links should no longer do nothing when clicked inside ChatSmithing.
+- Added normal GameTooltip hover support for non-player/non-channel Blizzard links.
+- Added cautious shift-click link insertion support when an editbox is active.
+- Preserved ChatSmithing channel links, player links, WIM whisper behavior, and right-click player menus.
+
+v1.02.062 - regression safety, hyperlink guard, and color-source diagnostics
+
+- Builds on v1.02.061 as the current working pillar after the unsafe-white /played fix.
+- Adds a hard hyperlink guard to semantic/body recolor paths so item, achievement, player, spell, quest, and other |H...|h...|h links are not rebuilt by stripped-text recoloring.
+- Keeps green/yellow/red source colors usable while continuing to reject unsafe white/gray/timestamp/default colors as body-color overrides.
+- Adds clearer color-source decision labels to /cs colordebug and /cs colorlast, including addmessage-rgb, inline-body, fontstring-render, semantic-system, unsafe-white-ignored, and unsafe-gray-ignored.
+- Adds safer rejection logging for ignored gray/white colors without letting debug output mirror into ChatSmithing.
+- Keeps the rendered FontString probe guarded and does not expand it aggressively.
+- Does not intentionally touch native Blizzard editbox docking, protected slash commands, WIM bridge, player-click behavior, achievement dedupe, emote anchoring, scroll behavior, or tab/config layout.
+
+v1.02.061 - unsafe white inline system color guard
+
+- Follow-up to v1.02.060 after live user screenshots: server/broadcast green improved, but /played "Total time played" lines could still appear white in ChatSmithing.
+- Treat plain white inline body wrappers as unsafe source colors for direct Blizzard/AddMessage mirror lines, similar to neutral gray/timestamp colors.
+- Allow conservative system semantics to repaint plain non-hyperlinked lines such as /played totals back to Blizzard-style yellow.
+- Kept rendered FontString probe safety: green/yellow/red non-neutral source colors remain usable; white/gray cannot override semantic system colors.
+
+v1.02.060 - color revert and probe safety
+- Built from v1.02.057 as the safe pillar instead of continuing from rejected v1.02.059.
+- Reintroduced the rendered FontString probe from v1.02.058 only with strict safety guards.
+- Neutral gray AddMessage/FontString RGB is no longer treated as a real body color source.
+- Explicit inline body color now wins before AddMessage RGB; timestamp-only gray is still ignored.
+- System/addon semantic yellow/red fallbacks are protected from gray cache/probe pollution.
+- Added standard WotLK system fallback handling for away/no-longer-away/inactivity messages.
+- Fixed Lua string literals intended to match Interface\AddOns paths.
+- Preserved quiet color diagnostics, native editbox/protected-command path, WIM bridge, clickable names, and achievement dedupe behavior.
+
+v1.02.009 - channel/color/notices/icon pass
+- Cleaned the custom-channel separator in the input channel menu.
+- Fixed Prat-like coloring so channel message bodies use chat-type color while names stay neutral.
+- ChatSmithing own notices now appear in ChatSmithing too.
+- Rebuilt config icon choices as compact drawn icons.
+- Cleaned resize handle styles and tab-row overflow behavior.
+
+1.02.007 - cleaner control icons, safer mirror, channel links, and menu fixes
+- Replaced ugly inventory-icon config styles with clean custom-drawn header icons.
+- Replaced scroll rail texture buttons with cleaner custom-drawn rail glyphs.
+- Added Blizzard-style resize handle option and made it the default for new profiles.
+- Reverted the channel selector menu to open upward by default; added /cs channelmenu up|down for menu direction.
+- Channel selector tooltip now appears below the input channel button and can still be disabled.
+- Added ESC support for the channel selector menu.
+- Improved Prat-like chat coloring by using Blizzard ChatTypeInfo colors where available.
+- Input channel selector text/border now colors itself by current channel type.
+- Reduced mini-combat-log spam by not mirroring Combat Log frames by default and not routing combat/error feed events into General.
+- Channel prefixes such as [Global], [Guild], [Party], [Say] are now clickable to switch the input channel.
+
+1.02.005 - UI control polish, Prat-like colors, and roadmap mapping
+- Removed the version from the main chat header; version is now shown in Control Center title as (v1.02.005).
+- Re-centered the main ChatSmithing title and moved the config control to the left side of the header.
+- Added channel selector menu: left-click the channel button to choose Say/Yell/Guild/Officer/Party/Raid/Raid Warning/Battleground; right-click still cycles quickly.
+- Added scroll rail on the left side of the main chat window, enabled by default: top, up, down, bottom, and quick emote placeholder.
+- Added config button styles: Opt, Cfg, Menu, ..., and /cs.
+- Added resize handle styles: corner, square, grip, minimal, hidden.
+- Changed the default chat color mode to Prat-like prefix coloring so global/channel messages keep readable white body text.
+- Added preliminary theme-aware unread/notification text colors.
+- Added roadmap notes for profiles, channel abbreviations, combat log parity, TitanPanel support, title modules, and deeper tab routing.
+
+
+1.02.004 - input priority, channel selector, timestamps, colors
+- Added input priority modes: ChatSmithing, Blizzard, Auto.
+- Added visible channel selector before the editbox with click-to-cycle behavior.
+- Added /cs channel, /cs priority, /cs timestamp, and /cs colors commands.
+- Timestamps now support seconds/minutes/off; seconds are the default for new profiles.
+- Added event-colored message formatting toggle.
+- Replaced the ? config button with Cfg.
+- Added visible version text to the main header and Control Center title.
+ChatSmithing v1.02.001 - Blizzard hide hardening and friends button
+
+- Hardened Hide Blizzard Chat so default chat tabs/buttons are repeatedly hidden while enabled.
+- Added a small Friends button to the ChatSmithing header showing online friends count.
+- Clicking the Friends button opens the Blizzard Friends panel.
+- Updated Tabs page wording to clarify that this is still the foundation; full per-tab filters, colors, routing, and detailed tab configuration are upcoming.
+
+ChatSmithing WotLK 3.3.5a v1.01.002 - Control Center drawer handle
+
+- Adds a bottom-center drawer handle to the Control Center.
+- Drag the drawer up/down to resize the Control Center vertically while keeping the top edge anchored.
+- Saves Control Center width/height in the profile, not only position.
+- Reserves safe bottom space so the drawer does not overlap page controls.
+- Keeps the addon single-file and WotLK 3.3.5a-safe while the foundation stabilizes.
+
+ChatSmithing WotLK 3.3.5a v1.01.001 - Control Center layout hotfix
+
+- Increased the Control Center's safe minimum height.
+- Compacted the Window page's Exact Geometry section so buttons do not overflow below the panel.
+- Shortened one description line to avoid clipping in the current WotLK bootstrap UI.
+- Kept the addon single-file and WotLK 3.3.5a-safe while the foundation stabilizes.
+
+ChatSmithing WotLK 3.3.5a
+
+v1.01.000 - Control Center foundation
+- Adds the first in-game Control Center via /cs config.
+- Adds Window, Appearance, Blizzard Fallback, and Help pages.
+- Adds clickable controls for header mode, alignment, lock/unlock, offscreen/clamp, show/hide, reset, and exact geometry.
+- Adds early theme presets: Blizzard Familiar, Dark Glass, High-Tech Blue, and Terminal Amber.
+- Keeps the addon as a single-file WotLK-safe bootstrap while the foundation stabilizes.
+
+v1.00.005 - Centered default alignment
+- Centered messages are default for fresh installs/new profiles.
+
+v1.00.004 - Message alignment/offscreen controls
+- Adds /cs align left|center|right.
+- Adds /cs offscreen on|off and /cs clamp on|off.
+
+1.02.000 - Tab manager foundation and Blizzard message mirror
+- Added /cs config > Tabs page.
+- Added tab rename, show/hide, up/down order controls.
+- Added tab row/min-width/max-width controls.
+- Added /cs tabs reset.
+- Added direct Blizzard AddMessage mirror with early-login buffer for messages that do not fire normal CHAT_MSG_* events.
+- Added /cs mirror on/off and Blizzard page mirror controls.
+
+
+v1.02.011 - clickable names and control scrollbars
+- Player names in formatted ChatSmithing lines are now clickable to seed /w Name.
+- Added early GUID-based class cache support for WotLK chat events where available.
+- Added internal scrollframes/scrollbars to Control Center pages to reduce clipping/overlap as pages grow.
+- Added a Tabs-page button for lock/unlock drag-reordering.
+- Improved custom-channel separator presentation.
+- Emote rail button now tries to open Blizzard's chat/emote menu before falling back to /em.
+- Added extra message refresh hardening after config changes.
+
+v1.02.012 - clickable names, scrollbars, separator and redraw hotfix
+- Improved player-name click reliability by enabling mouse on the message frame and using native player hyperlinks.
+- Reworked Control Center scrollbar thumb visibility.
+- Re-spaced Appearance settings to reduce overlap.
+- Improved channel selector custom-channel separator.
+- Added stronger duplicate suppression for mirrored/system lines.
+- Added delayed message refresh to reduce the blank-message redraw bug after config changes.
+
+v1.02.016 - theme, mirror color, history/transcript, and repair hotfix
+- Input channel popup and Control Center scrollbar thumb/handle now use active theme colors.
+- Custom numbered channels separator is now borderless/non-clickable-looking.
+- /cs blizzrepair now only repairs ChatFrame1 and avoids SetUserPlaced errors on Combat Log/ChatFrame2.
+- Mirrored DEFAULT_CHAT_FRAME:AddMessage lines preserve RGB color when possible.
+- Mirror dedupe window shortened so intentional repeated addon prints are not suppressed.
+- Added sent-message history: header H button, /cs sent, /cs sentcount 1-30, /cs senthistory on|off.
+- Added transcript foundation: /cs textgrab and /cs textgrab on|off.
+- Added five extra compact config glyph styles.
+
+v1.02.017 - Transcript viewer, numbered glyphs, emote priority
+- Rebuilt Transcript as a clipped scrollable viewer with Select All and Clear controls.
+- Changed config glyph selector from letters to numbers and replaced old D/E/J glyph styles with new bracket/cross/orbit shapes.
+- ChatSmithing custom emote menu now has priority; Blizzard default menu is Shift-click or /cs blizzemote.
+- Added roadmap note that player click/class-color problems likely require a renderer/template investigation.
+
+v1.02.018 - emote rail mode, sent/copy split, whisper promotion, input border
+- Restored two emote rail buttons by default: Blizzard fallback above, ChatSmithing menu below.
+- Added /cs emotebuttons both|single. Single mode hides the Blizzard fallback button and keeps Shift-click fallback on ChatSmithing's button.
+- Added a dedicated Transcript header button and removed Transcript from the Sent History popup.
+- Added /w Name + trailing space promotion to WHISPER:Name input mode.
+- Added editbox border matching the active input channel by default. /cs inputborder off returns to theme border.
+- Reworked several config glyph shapes while keeping numeric selector labels.
+
+v1.02.020 - formatting, terminology, Transcript cleanup
+- Renamed the input selector header to Standard chat channels.
+- Added player-name bracket formatting foundation while preserving the working player hyperlinks/class colors.
+- Added /clear for the active ChatSmithing tab.
+- Darkened the Input Channel popup background again.
+- Renamed Transcript internals away from the old textGrab variable names.
+- Changed config glyph #8 to use a real gear icon texture.
+- Added /cs namebrackets on|off.
+
+v1.02.021 - input quieting, WIM bridge, clear and glyph hotfix
+- Channel selector changes no longer print input-channel notices into chat.
+- Channel selector popup background darkened again.
+- /clear and /cls are intercepted by ChatSmithing input and clear the active tab.
+- Player-name left-click now selects whisper target without auto-typing /w or wiping an existing draft.
+- WIM bridge updated using WIM 3.3.7's GetWhisperWindowByUser/CreateWhisperWindow globals and focuses WIM's message box when available.
+- Blizzard fallback emote menu attempts to re-anchor the default dropdown near ChatSmithing's rail button.
+- Config glyph #8 redrawn; removed the ugly item-texture gear.
+- Transcript wording cleanup removed old Transcript/transcript wording from packaged docs.
+
+
+v1.02.023 - header title controls and glyph replacement
+- Added header title visibility controls.
+- Added auto-hide title when the chat frame is too narrow; enabled by default.
+- Replaced config glyph #8 with an abstract sigil glyph instead of another gear attempt.
+
+
+v1.02.024 - formatting foundation and control-center page split
+- Added a dedicated Format page to the Control Center.
+- Moved timestamp, color mode, player-name bracket, channel-label bracket, bracket-color, class-name fallback, and whisper-format controls into that page.
+- Kept the working player-name class color and left/right-click link path intact.
+- Added /cs format to open the new page.
+- Added /cs channellabels on|off.
+- Added /cs bracketcolor neutral|class.
+- Shortened help output into smaller lines to avoid unfinished-string mistakes from long edited command strings.
+
+
+v1.02.025 - formatting bracket styles and compact labels
+- Added bracket style options for formatted labels and player names: square, angle, parentheses, curly, and none.
+- Added compact label mode for standard chat labels, such as Guild to G and Raid Warning to RW.
+- Added /cs bracketstyle square|angle|paren|curly|none.
+- Added /cs labelmode full|short.
+- Kept the existing player hyperlink/class-color path intact.
+
+
+v1.02.026 - formatting label overrides and preview
+- Added channel/message label override foundation.
+- Added Format page Label overrides section with Compact, Minimal, and Reset presets.
+- Added /cs labelpreset compact|minimal|reset.
+- Added /cs labelset <label> <replacement>.
+- Added /cs labelclear <label>.
+- Added a live preview line on the Format page.
+- Preserved the working player-name class color and left/right-click interaction path.
+
+
+v1.02.027 - emote menu polish, scroll lock, title sensitivity, and hyperlink cleanup
+- Header title auto-hide is much more sensitive and guards against crowding near the right-side buttons.
+- Config glyph #8 changed from square/sigil to a non-square rune glyph.
+- Custom emote menu now follows the active theme and clamps/repositions itself inside the screen.
+- Custom emote menu includes a much larger emote and voice-emote command library plus detected player languages and extra macro shortcuts.
+- Removed unnecessary hover tooltips from player and channel hyperlinks.
+- Player-name left-click now also tries the working WIM whisper bridge.
+- Channel labels no longer use the custom cschan hyperlink route, preventing malformed hcschan text leaks after label overrides.
+- Control Center is registered as an ESC-close panel.
+- Incoming messages no longer force-scroll to the bottom when the user has manually scrolled upward. Use the bottom rail button to resume bottom-following.
+- TOC description rewritten into a CurseForge-style addon summary.
+
+
+v1.02.028 - emote rank, title sensitivity, scroll retention fix
+- Relaxed title auto-hide and added title sensitivity commands.
+- Changed config glyph #8 to a non-square flare glyph.
+- Fixed custom emote hover borders so hover state does not remain stuck.
+- Ranked the emote list with Blizzard-popup favorites first, then broader slash emotes.
+- Added faction/race language fallback and more shortcut buttons.
+- Added /cs emoteshortcuts top|bottom.
+- Restored clickable channel labels without hover tooltips.
+- Reworked active-tab refresh while scrolled up so new messages append without forcing the view to bottom.
+
+
+v1.02.029 - button-aware title hide, channel links, emote fit, and scroll notice polish
+- Header title auto-hide now primarily uses button-collision detection instead of an arbitrary width threshold.
+- Added optional /cs titlewidth <number>; default is collision-only.
+- Config glyph #8 changed to a simple star/asterisk glyph instead of another drawn pseudo-symbol.
+- Channel labels are clickable again without hover tooltips, using safer color-wrapped hyperlinks.
+- Scroll-down notice clears when the chat reaches the bottom through mouse wheel or rail buttons.
+- Active-tab new-message append preserves scroll offset when the user is reading older text.
+- Custom emote menu is wider with more columns so it is less likely to run off the bottom.
+- Custom emote menu placement now clamps using UIParent coordinates instead of relative offset guessing.
+- Added hover-state cleanup for emote buttons.
+- Blizzard popup fallback makes one last direct dropdown/docking attempt and keeps re-anchoring briefly after opening.
+- Added more slash-emote tokens to the custom emote list.
+
+
+v1.02.030 - channel click, protected slash, emote layout and rail notice cleanup
+- Repaired clickable channel-label hyperlinks again while keeping hover tooltips removed.
+- Replaced config glyph #8 with a scribe/quill-style drawn glyph; legacy star/gear/rune/flare names map to this style.
+- Added stronger bottom-state detection for clearing the bottom rail new-message highlight.
+- Protected targeting-style slash commands are now handed to the Blizzard chat editbox instead of being executed through addon fallback code, avoiding the blocked-action popup.
+- Emote menu widened and re-spaced internally to reduce bottom-section collisions.
+- Language buttons now display the language name without the Lang: prefix and use wider buttons.
+- Added more slash-emote tokens to the custom emote list.
+
+
+v1.02.031 - protected slash stopgap, emote compacting, and scroll reminder blink
+- Stopped trying to prefill/send protected target/focus/assist slash commands through Blizzard's editbox, because addon-written protected slash text can still taint and trigger blocked-action popups.
+- Protected commands are now refused with a warning instead of causing the blocked-action popup.
+- Rebuilt the custom emote menu layout to be shorter and wider with compact rows.
+- Reworked popup screen clamping to prefer a side/above placement when near the screen bottom.
+- Language/shortcut buttons are shorter and truncated when needed.
+- Bottom scroll reminder no longer permanently recolors the bottom rail button; it uses a separate blinking blue overlay only while pending.
+
+
+v1.02.032 - native editbox test mode and header-button ordering
+- Added an experimental native Blizzard editbox mode, off by default. Toggle with /cs nativeinput on|off or the Input page.
+- Native editbox mode attempts to visually embed Blizzard's real ChatFrame1EditBox into ChatSmithing so protected slash commands such as /target can be tested without addon-side execution.
+- Hide Blizzard Chat now avoids hiding the native editbox while native input mode is enabled.
+- Header buttons can now be reordered: Alt-click a right-side header button to move it left; Shift-Alt-click moves it right.
+- Added /cs headerbutton <friends|history|transcript|lock|clear> left|right and /cs headerorder reset.
+- The bottom-scroll new-message reminder now uses a tiny blinking dot instead of recoloring the whole bottom rail button, and the normal border is restored when no notice is pending.
+
+
+v1.02.033 - native editbox polish and header button dock zones
+- Native Blizzard editbox mode now automatically switches keyboard ownership to Blizzard when enabled.
+- Native input selector button now displays Mode to avoid duplicated Say/Guild labels beside Blizzard's own editbox header.
+- ChatSmithing's input channel selector now attempts to update Blizzard's native editbox chat type/header when native input mode is active.
+- Native editbox mode now has a lightweight keep-alive watcher so the embedded Blizzard editbox stays visible in ChatSmithing instead of leaving an empty input space.
+- Protected slash warning now tells users to enable both /cs nativeinput on and /cs priority blizzard.
+- Header buttons can now be docked after the config glyph on the left side with /cs headerbutton <button> dockleft, and moved back with dockright. Alt-click at the left edge also docks left; Shift-Alt/right movement can dock back right.
+- Channel selector menu buttons now restore their themed border on mouse leave instead of sticking in the hover color.
+
+
+v1.02.035 - rollback-safe native input and roadmap folder cleanup
+- Built from the safer v1.02.033 line instead of the risky v1.02.034 native-sync line.
+- Disabled the native editbox keep-alive watcher so the editbox should not constantly reopen after ESC.
+- Native input is now manual-only; it embeds/focuses the Blizzard editbox only when explicitly opened.
+- Added /cs nativeopen as an explicit native input test opener.
+- Protected slash warning now explains the safer native-input path without trying to automate protected commands.
+- Moved ROADMAP_v*.txt files into Docs/Roadmaps/ so the addon root is no longer flooded with roadmap notes.
+
+
+v1.02.036 - native input boundary and selector-sync test
+- Native input and ChatSmithing/custom input are now treated as separate modes instead of a hybrid.
+- Enabling native input locks keyboard ownership to Blizzard.
+- Changing keyboard ownership away from Blizzard disables native input and restores the custom editbox.
+- Native mode keeps a ChatSmithing-styled input shell visible while Blizzard's real editbox is idle.
+- Clicking the shell or using /cs nativeopen opens the embedded Blizzard editbox.
+- The input selector label is now Chat in native mode.
+- ChatSmithing's input selector now makes a stronger attempt to set Blizzard's native editbox mode by setting editbox fields, secure attributes when available, and trying Blizzard slash-promotion parsing while preserving the current draft.
+- Native editbox text insets reserve space for Blizzard's own Say/Guild/Yell prefix to reduce overlap.
+- Protected slash warning now explains that /cs nativeinput on automatically locks ownership to Blizzard.
+
+
+v1.02.037 - native input visual detector
+- Added native Blizzard editbox chat-mode detector for visual synchronization.
+- Input Channel selector now mirrors the detected Blizzard native mode/color while native input is active.
+- Detects native editbox chatType, tellTarget, channelTarget, and typed slash prefixes such as /y, /g, /p, /raid, /rw, /1, and /w Name.
+- Detection-only watcher does not show, focus, reopen, or send anything through Blizzard's editbox.
+- Protected-command warning updated to clarify that native mode is a Blizzard-editbox path, not full ChatSmithing control.
+
+
+v1.02.038 - native editbox docking boundary fix
+- Native input now hooks Blizzard editbox show/focus and docks the real Blizzard editbox into ChatSmithing when it opens.
+- Native input no longer allows switching keyboard ownership to ChatSmithing while native mode is active; turn native off first for custom input.
+- Native docking does not force focus or keep reopening the editbox.
+- Protected-command warning now explains the intended native mode path.
+
+
+v1.02.039 - native editbox recursion guard
+- Disabled automatic SetParent docking from Blizzard editbox OnShow/OnFocus hooks.
+- Added a reanchor guard to prevent recursive docking loops.
+- Native mode now only docks explicitly through the ChatSmithing input shell or /cs nativeopen.
+- Updated protected-command guidance to match the safer manual docking path.
+
+
+v1.02.040 - safe native editbox point-docking
+- Restored native editbox docking when Blizzard opens the editbox naturally.
+- Replaced SetParent docking with scheduled point-only anchoring to avoid the C stack overflow seen in v1.02.038.
+- Native mode still does not force focus or keep reopening the editbox.
+- Protected-command guidance updated to describe the safe point-docking path.
+
+
+v1.02.041 - Blizzard-like chat coloring pass
+- Text emotes now use Blizzard TEXT_EMOTE coloring and no generic channel label.
+- Custom /emote messages now render as emotes instead of normal white message bodies.
+- Direct addon/server AddMessage mirrors now preserve inline color codes or incoming RGB color args more directly.
+- Added safe registration and fallback colors for more Blizzard chat event types.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.042 - system/addon color inheritance hotfix
+- Fixed the failed color parity pass where system messages still rendered white.
+- Forced Blizzard-like semantic colors for system, error, text emote, loot, skill, XP, honor, reputation, boss, battleground, achievement, and related utility events before reading possibly-bad ChatTypeInfo values.
+- Added a short-lived AddMessage color cache so event-rendered lines can inherit the RGB color Blizzard/Prat/addons used even when the direct AddMessage mirror is deduped.
+- Registered UI_INFO_MESSAGE defensively as another system-colored info event.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.043 - final-render color enforcement hotfix
+- Added a render-color cache keyed by normalized final chat lines.
+- RefreshMessages now passes remembered RGB colors to ScrollingMessageFrame:AddMessage instead of always passing white.
+- Immediate active-tab drawing also uses the remembered render RGB.
+- Single-color events such as system, info, error, emote, text emote, loot, skill, XP, honor, reputation, battleground, and achievement-style events now carry render RGB through to the final output step.
+- CS_MIRROR lines can now inherit cached Blizzard/AddMessage RGB even when timestamped.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.044 - semantic mirror color hotfix
+- Fixed text emotes still rendering white when they arrived through ChatFrame:AddMessage mirror before the actual CHAT_MSG_TEXT_EMOTE event.
+- Added semantic color inference for direct mirrored lines with no useful RGB.
+- Common text emote phrases, including "You fall asleep. Zzzzzzz.", now force emote orange before dedupe can swallow the real event.
+- Common Blizzard info/system notices like Welcome and /played lines now force Blizzard-style yellow when RGB is missing.
+- Does not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.044 - semantic mirror/final-render color correction
+- Fixed the v1.02.043 issue where many messages became gray because the final renderer used the first inline color, usually the gray timestamp, as the whole-line RGB.
+- Inline color markup now controls colored text; final AddMessage RGB defaults to white when inline colors are present.
+- Semantic mirror inference now wins over raw AddMessage RGB for known text emotes and system-style messages.
+- Text emotes like You fall asleep. Zzzzzzz. should render orange rather than gray/white.
+- System-style lines such as Welcome, Total time played, and scrollback markers should render yellow.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.045 - timestamp-body semantic color fix
+- Fixed system-color inference using upper-case patterns against lowercased normalized text.
+- Captured timestamped lines with existing inline timestamp color are now recolored semantically by body, instead of being skipped just because they contain |cff markup.
+- Text emotes such as You fall asleep now color the body orange while keeping the timestamp gray.
+- System/info lines such as Welcome, Total time played, and You are not in a guild now color the body yellow while keeping the timestamp gray.
+- Native Blizzard editbox docking remains untouched.
+
+- Final display now performs a last semantic body-color pass before AddMessage, so old/raw timestamped lines already in the message buffer can still be corrected at render time.
+
+
+v1.02.046 - real AddMessage color priority fix
+- Fixed the v1.02.045 over-yellow regression.
+- Real Blizzard/Prat/AddMessage RGB now wins before semantic guesses.
+- Removed broad yellow guesses for broadcasts, scrollback markers, loot-style text, earned messages, and similar lines.
+- Final render no longer repaints arbitrary stored lines yellow; only plain text-emote fallback remains.
+- Kept conservative yellow fallback for a few known default system lines when no real RGB is available.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.047 - critical AddMessage diagnostic capture
+- Fixed addon/system diagnostics disappearing when they looked like timestamped normal chat, such as <Titan> Error Registering Plugin lines.
+- Critical direct AddMessage lines now bypass the normal-chat mirror filter.
+- Added important-only AddMessage hooks to all ChatFrame windows so addon warnings routed outside ChatFrame1 are still captured without mirroring the full combat log.
+- Added targeted color fallback for plugin registration/blocked-action/interface error diagnostics.
+- Re-applies mirror hooks on PLAYER_ENTERING_WORLD to catch chat frames/addons initialized after ChatSmithing.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.048 - achievement format-string capture hotfix
+- Fixed achievement messages showing raw %s placeholders in ChatSmithing.
+- Added event-arg reconstruction for CHAT_MSG_ACHIEVEMENT and CHAT_MSG_GUILD_ACHIEVEMENT.
+- Treats Blizzard-rendered achievement AddMessage lines as important direct mirrors so they are not filtered out when Blizzard chat is hidden.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.049 - achievement duplicate/raw format suppression
+- Suppressed raw achievement event strings that still contain %s after reconstruction attempts.
+- Added achievement-specific dedupe using the achievement title/link as the key.
+- Fully-rendered Blizzard/AddMessage achievement lines are kept; raw placeholder event lines are dropped.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.050 - raw achievement format suppression hotfix
+- Suppressed raw achievement format strings from all message routes, not only CHAT_MSG_ACHIEVEMENT events.
+- Direct AddMessage/mirror lines containing %s has earned the achievement are now discarded before dedupe/capture.
+- Raw achievement lines no longer claim the achievement dedupe key before the real rendered line arrives.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.051 - raw achievement literal fix and server broadcast color fix
+- Fixed raw achievement format suppression: the literal check now searches for "%s" correctly when plain=true is used.
+- Raw lines like "%s has earned the achievement [...]!" should now be suppressed in event, mirror, and AddMessage paths.
+- Single-color event formatting now tries narrow message-specific color inference before defaulting to generic CHAT_MSG_SYSTEM yellow.
+- Added narrow green fallback for Blackrock/realm-time weekly event notices, create-groups notices, and donation broadcast notices.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.052 - message metadata color pipeline foundation
+- Added message record storage so lines can carry source/event/RGB metadata instead of being only raw strings.
+- AddMessage RGB is now attached to the message record at capture time and survives formatting/dedupe/render.
+- Final rendering uses stored record RGB for plain lines, while inline |cff markup remains authoritative for colored segments.
+- Early mirror lines preserve metadata until they are flushed after initialization.
+- Legacy string lines remain supported for compatibility.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+- Removed phrase-based green broadcast guessing; server/broadcast green now depends on captured AddMessage RGB metadata rather than matching words like Donate/Realm time.
+
+
+v1.02.053 - achievement dedupe key correction
+- Fixed achievement dedupe using the first bracketed token, which was often the player name instead of the achievement title.
+- Achievement dedupe now keys from actor + the achievement bracket after "earned the achievement".
+- This should prevent event/AddMessage achievement duplicates without suppressing different achievements from the same player.
+- Raw %s achievement format strings remain suppressed.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.054 - AddMessage color reconciliation
+- Added post-capture color reconciliation: AddMessage RGB can now upgrade a matching stored event message instead of being lost to dedupe.
+- Fixed final rendering to pass metadata records into GetLineRenderRGB, so record RGB added in v1.02.052 is actually used.
+- Recolored timestamped plain-body lines from source RGB while preserving the timestamp.
+- This targets server/broadcast messages that were green in Blizzard/Prat but yellow in ChatSmithing.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.055 - inline body color reconciliation
+- Added extraction of inline body color from AddMessage text, ignoring timestamp color.
+- This catches messages where Blizzard/Prat/server color is carried by |cff markup in the body instead of AddMessage RGB args.
+- Reconciliation can now upgrade already-stored CHAT_MSG_SYSTEM records using that source body color.
+- Kept phrase-based green guessing disabled.
+- Fixed AppendActiveLinePreserveScroll to pass the message record into GetLineRenderRGB.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.056 - color pipeline diagnostics and hardening
+- Added /cs colordebug on|off|last|clear.
+- Added /cs colorlast for inspecting the active tab's latest message record source/color metadata.
+- Captures debug entries for AddMessage capture, message record creation, route, and AddMessage reconciliation.
+- Debug entries include event, source, hex, RGB, source note, and a short line preview.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.057 - quiet color diagnostics
+- Added DiagnosticPrint so color debug output goes to Blizzard/default chat only and does not mirror back into ChatSmithing.
+- /cs colordebug last and /cs colorlast now use the guarded diagnostic output path.
+- Color debug filters its own diagnostic lines to avoid recursive debug spam.
+- CaptureBlizzardLine ignores ChatSmithing debug output if it reaches AddMessage.
+- Did not touch the v1.02.040 native Blizzard editbox docking landmark path.
+
+
+v1.02.067 - chat search and highlight
+- Added a Find header button for active-tab search.
+- Added a compact search panel with query box, match count, Previous, Next, Clear, and Close controls.
+- Added /cs search and /cs find commands, including next, prev, and clear actions.
+- Matching lines are marked in the chat display, with a stronger marker for the active match.
+- Search uses stored ChatSmithing message buffers and stripped/plain text matching.
+- Search navigation attempts to scroll the selected match into view while preserving the v1.02.066 read-position hardening.
+- Did not intentionally touch the color pipeline, WIM bridge, native protected-command path, achievement dedupe, emote anchoring, or link delegation.
+
+v1.02.068 - popup clamp, emote ESC, transcript find polish
+- Search panel is taller and clamps back inside the screen when the Find header button is moved near an edge.
+- Search panel status text is contained inside the panel instead of leaking below it.
+- Custom emote menu can be closed with ESC or its new small X button.
+- Custom emote menu no longer uses a mouse-enabled full-screen catcher, so camera/world mouse movement is not blocked while it is open.
+- Transcript window can now be dragged by its frame/header area.
+- Transcript window now includes a built-in Find row with Prev, Next, Clear, and match count.
+- Transcript scrolling/text padding was adjusted so the last line has bottom breathing room instead of clipping against the window edge.
+
+v1.02.069 - popup options, native sent history, transcript bottom padding
+- Removed the visible X button from the custom emote menu; ESC still closes it.
+- Added optional world-click closing for the custom emote menu, off by default: /cs emotecloseworld on|off.
+- Added a Formatting page toggle for emote menu world-click closing.
+- Sent history now also records messages sent through Blizzard/native ChatEdit_SendText, so the History button is useful in native input mode too.
+- Sent history now shows a clear empty-state line instead of a blank popup when no entries exist.
+- Fixed sent-history trimming so it honors the configured count instead of always keeping up to 30.
+- Added more bottom breathing room to the transcript viewer and scroll range so the last visible line should no longer clip/leak into the lower edge.
+- Did not intentionally touch colors, normal hyperlinks, WIM, protected commands, player-click behavior, achievement dedupe, tab routing, or main chat scroll behavior.
+
+v1.02.070 - watch filters foundation
+- Added Watch Filters / Watch Words foundation.
+- Added simple inbound plain-text matching.
+- Matching lines get a small marker instead of full-line recoloring, protecting the repaired color pipeline.
+- Added optional watch sound, off by default.
+- Added inactive-tab emphasis for watch matches.
+- Added /cs watch and /cs filter command aliases.
+
+v1.02.071 - filters manager UI
+- Added a dedicated Filters page in the Control Center sidebar.
+- Moved filter management out of the cramped Formatting page.
+- Added Quick Watch, Filter Rules list, and Rule Editor panels.
+- Added per-rule editing for name, match text, enabled state, case sensitivity, mark line, play sound, alert tab, and category scope.
+- /cs watch, /cs filter, and /cs filters now open the dedicated Filters page.
+
+v1.02.072 - filter actions, stats, and test tools
+- Added per-rule hit counters and last-match preview in the Filters manager.
+- Added Test button to check the selected rule against the active tab before enabling disruptive actions.
+- Added Play button to test the filter alert sound.
+- Added Reset hits control for the selected rule.
+- Added Hide Line action for selected filters. This hides matching messages inside ChatSmithing only and is off by default.
+- Added /cs filter hits, /cs filter stats, /cs filter test, and /cs filter resethits helpers.
+- Filter matches are now logged per rule without recoloring the full line.
+- Did not intentionally touch colors, WIM, protected input, player links, item links, achievements, emotes, transcript, or scroll behavior.
+

@@ -1,0 +1,9 @@
+ChatSmithing v1.02.018 notes
+
+- Restored two emote rail buttons by default: Blizzard fallback above, ChatSmithing menu below. /cs emotebuttons single hides the fallback button and keeps shift-click fallback on the ChatSmithing button.
+- Sent History and Transcript are now separated in the UI. Sent History only reuses what you typed. Transcript has its own header button.
+- Added /w Name + trailing space promotion to WHISPER:Name input mode. This should make ChatSmithing behave closer to Blizzard/Prat channel promotion, though direct WIM popup integration may need a WIM-specific hook later.
+- Added editbox border following the active input chat mode by default. /cs inputborder off returns to theme border.
+- Reworked config glyph shapes for numeric options 4, 5, and 10.
+
+Remaining blocker: clickable/class-colored player names still likely require a renderer change or a Blizzard-like chat frame template.

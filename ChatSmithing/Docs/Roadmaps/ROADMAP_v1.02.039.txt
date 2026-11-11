@@ -1,0 +1,11 @@
+ChatSmithing v1.02.039 notes
+
+This build fixes the C stack overflow caused by trying to SetParent Blizzard's native editbox from Blizzard's own OnShow/OnHide chain.
+
+Changed:
+- No automatic native editbox SetParent from Blizzard OnShow/Focus hooks.
+- ReanchorNativeEditBox now has a recursion guard.
+- Native input docking is explicit only: click the ChatSmithing input shell or use /cs nativeopen.
+
+Reason:
+- WotLK ChatEdit_OnHide plus WIM hooks can call back into Show/Hide when the editbox parent changes. Reparenting from that chain can recurse until C stack overflow.

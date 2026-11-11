@@ -1,0 +1,4 @@
+ChatSmithing v1.02.042
+
+- Fixed system and add-on messages appearing white by restoring event colors and
+  remembering native color values.

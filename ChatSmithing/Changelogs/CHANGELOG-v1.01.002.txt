@@ -1,0 +1,6 @@
+ChatSmithing v1.01.002
+
+- Adds a bottom-center drawer handle to the Control Center.
+- Drag the drawer up/down to resize the Control Center vertically while keeping the
+  top edge anchored.
+- Saves Control Center width/height in the profile, not only position.

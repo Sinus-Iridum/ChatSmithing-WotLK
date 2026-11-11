@@ -1,0 +1,7 @@
+ChatSmithing roadmap notes from v1.02.011
+
+- Full Prat-level player class color cache needs deeper name/GUID tracking and optional Who/guild/party/raid cache refreshes.
+- Control Center needs a full future redesign with proper dynamic layout containers, not just scrollable pages.
+- Header/title module should support draggable/reorderable buttons, multiple rows/columns, quick actions, and emote shortcuts.
+- Top/header drag-resize should be added as an alternate grow-up/grow-down resize system.
+- Tabs need full designer mode: create, duplicate, delete, rename, route, color, alpha, width, filter, drag-lock, and split-pane destination rules.

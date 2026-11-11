@@ -1,0 +1,16 @@
+ChatSmithing v1.02.029 notes
+
+This build targets the latest live feedback from v1.02.028.
+
+Changed:
+- Header title auto-hide is now button-aware.
+- Config glyph #8 is a simple star/asterisk glyph to avoid bad square/rune/gear attempts.
+- Channel labels are clickable again without explanatory hover popups.
+- Scroll notice should clear when the user scrolls back to the bottom.
+- Emote menu is wider, more compact vertically, better clamped, and has hover cleanup.
+- Blizzard dropdown fallback got a final more aggressive dock attempt.
+
+Emote status:
+- Blizzard-popup favorites are front-loaded.
+- The broader slash-emote list was expanded again.
+- This is still not certified as every possible private-server/WotLK emote token.

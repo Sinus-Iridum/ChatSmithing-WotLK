@@ -1,0 +1,19 @@
+ChatSmithing v1.02.052 notes
+
+Message metadata color pipeline foundation.
+
+Changed:
+- Messages can now be stored as metadata records instead of raw strings.
+- AddMessage RGB/source color is attached to the stored message record before dedupe/format/render.
+- Final rendering reads the record RGB when no inline colors are present.
+- Legacy string messages are still supported so old buffers and code paths do not break.
+- Early mirrored AddMessage lines now preserve their RGB metadata until the addon finishes loading.
+
+Goal:
+- Stop guessing message color from final text.
+- Preserve color source metadata from capture to render.
+
+Protected landmark:
+- v1.02.040 native Blizzard editbox docking path was not touched.
+
+- Removed phrase-based green broadcast guessing; green must come from captured AddMessage RGB metadata.

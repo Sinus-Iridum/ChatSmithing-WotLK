@@ -1,0 +1,48 @@
+# ChatSmithing v1.11.000 — tab-aware Transcript and usable feature modules
+
+Transcript opens on the active chat tab. A tab strip and More tabs selector let
+you copy another tab, including a hidden tab, without switching the live chat.
+All tabs is an explicit view with separate labeled groups. Each view uses the
+tab's retained messages and visibility rules rather than mixing recent captures
+from every route. Renaming, deletion and an empty tab layout are handled.
+
+Lines chooses a per-tab limit directly in the copy window; existing preferences
+are retained. Refresh fetches newer messages while the displayed copy stays
+stable during selection. Clear view clears only the copy text. Empty views have
+guidance, inactive search arrows are disabled, and wheel scrolling works over
+the text and scrollbar. Escape closes the window from either text field and
+with no text focus. Existing copy-timestamp preferences are respected. A copy
+view is bounded to 5000 messages and 500000 text bytes with a visible limit note.
+
+The eleven optional feature modules now make their loading decision after saved
+preferences are available. Disabled bodies do not register runtime functions,
+hooks, timers, caches or advanced settings. Unneeded loader/resource references
+are released, including both large Hunspell resources when Lexicon is disabled.
+The client still parses the existing TOC sources; this is not a claim of separate
+load-on-demand add-ons or zero parsing cost. Module changes take effect on Reload
+UI, and the UI distinguishes loaded, not-loaded, dependency and pending states.
+
+All 43 settings pages remain. Disabled optional features show grey explanatory
+cards and tooltips with the exact reactivation path. Enable actions retain saved
+settings, enable required dependencies and lead to the module section. Friendly
+feature names accompany the existing module IDs. Core chat, profiles, personal
+corrections and starter dictionaries remain available. Advanced input bindings
+already have availability guards and remain safe when their owner is disabled.
+
+Settings > Integration & settings > Blizzard & add-ons > Feature modules contains
+the switches and a Reload UI action. /cs modules list and /cs modules enable or
+disable <module name> provide a fallback; enabled dependencies are handled.
+
+The broader source/usability review also removed duplicate native editbox text
+and channel-attribute observers, so each observer runs once per change. Disabled
+settings now block their extra Play button and keyboard editing as well as their
+main controls; their tooltip still works. Settings resize grips begin resizing
+only with the left mouse button. The existing archive/window-stacking wrapper
+was verified and retained; an initially suspected stacking defect was not shipped
+as a speculative fix. See FOCUSED_REVIEW.md for scope, evidence and client limits.
+
+No new Lua/XML source or TOC entry. Use /reload to load this update. Author and
+Interface 30300 identity, original source archive/Git, dictionary sources/licenses,
+profiles, other add-ons and existing user values are preserved.
+
+Validation: final 880/880 isolated Lua 5.1 checks pass, preserving the previous 855 cases and adding 25. Earlier 876/876 and 877/877 runs preceded the final native-observer and copy-budget boundary refinements; their results are not substituted for final source evidence. All 47 Lua sources load. All 43 settings pages construct, all 12 individual/all-module disable scenarios pass, original formatter comparisons pass 39/39, and all 58 catalog chat events register. 126792 existing personal scalar values preserve. The previous build fails 24/36 focused review-related cases (that selection includes 11 existing preview checks); the baseline is retained. The final 47-file method-reference audit has no unresolved CS calls. Simulated Lua memory measurements confirm disabled dictionary resources and module loader references are released; these are not WoW FPS measurements. Source/ZIP/XML/TOC, original Git/archive and dictionary/license integrity pass. Standalone luac is unavailable; actual Lua 5.1 loading passed. Installed-file and real-client acceptance are separate final steps.

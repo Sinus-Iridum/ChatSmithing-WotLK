@@ -1,0 +1,5 @@
+ChatSmithing v1.10.001
+
+- Fixes the two reported v1.10.000 original-client failures.
+- Add-ons are never written by the installer.
+- Empty or non-string author GUIDs no longer reach GetPlayerInfoByGUID.

@@ -1,0 +1,5 @@
+ChatSmithing v1.18.004
+
+- Added Resize from top while locked, off by default, under Layout & buttons.
+- Added searchable option/help and profile validation.
+- Fixed.

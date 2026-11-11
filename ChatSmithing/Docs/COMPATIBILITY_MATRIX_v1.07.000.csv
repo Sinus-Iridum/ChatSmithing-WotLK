@@ -1,0 +1,465 @@
+archive,addon,chat_output,chat_filter,hyperlink,native_input,chat_hooks,outbound_chat,chat_protocol,whispers,raid_notice,assessment
+addons,!Blizzard_DeathRecap,2,0,13,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,!BugGrabber,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,!KRT,3,0,2,0,0,6,4,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,!Swatter,4,0,7,3,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,ACP,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Accountant,19,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,AckisRecipeList,2,0,2,4,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,AckisRecipeList_QuickScan,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,ActionBarSaver,12,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,AddEmote,0,0,0,0,0,1,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,AddFriend,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,AddonLoader,1,0,0,2,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Afflicted,7,0,0,0,0,2,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Ailo,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,AllStats,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Altoholic,6,0,13,18,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Altoholic_Achievements,0,0,0,1,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,AnUltraLogger,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Atlas,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,AtlasLoot,32,0,4,3,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,AtlasLootAdvancedSearch,4,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,AtlasLootFu,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,AtlasLoot_BurningCrusade,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,AtlasLoot_Crafting,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,AtlasLoot_OriginalWoW,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,AtlasLoot_WorldEvents,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,AtlasLoot_WrathoftheLichKing,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,AtlasMajorCities,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,AtlasQuest,74,0,2,4,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Atlas_Arena,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Atlas_Battlegrounds,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Atlas_DungeonLocs,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Atlas_OutdoorRaids,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Atlas_Transportation,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Auc-Advanced,45,1,15,2,5,60,10,4,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,Auc-Filter-Basic,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Auc-ScanData,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Auc-Stat-Histogram,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Auc-Stat-Purchased,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Auc-Stat-Simple,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Auc-Stat-StdDev,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Auc-Stat-iLevel,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Auc-Util-FixAH,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Auctionator,5,0,3,2,0,0,14,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,AuctionatorMiniFeatures,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Auctionator_WatchList,5,0,1,2,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,AutoFlood,10,0,0,0,0,1,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,AutoInvite,11,0,0,0,0,11,0,2,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,AutoPopRelease,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,AutomaticWeaponRemoval,0,0,0,0,0,2,5,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,BLT,0,0,1,0,0,3,10,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Bagnon,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Bagnon_Config,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Bagnon_Forever,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Bagnon_VoidStorage,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Bartender4,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,BeanCounter,1,0,9,1,1,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,BiS,0,0,4,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,BigBrother,1,0,1,0,0,7,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,BindPad,1,0,1,2,1,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Bistooltip,0,0,4,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Blitz,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Blitz_Display,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Blitz_Options,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,BonusScanner,60,0,1,0,0,10,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Broker_AFK,1,2,0,0,1,6,0,0,0,Native AFK/DND suppression/automatic response behavior is separate from CS policy
+addons,Buffalo,0,0,1,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,BugSack,1,0,0,0,0,0,0,0,1,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,ButtonForge,43,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,BuyEmAll,0,0,0,2,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Carbonite,25,0,5,5,1,5,5,0,1,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,CarboniteItems,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,CarboniteNodes,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,CarboniteTransfer,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,ChatSmithing,23,0,31,24,5,5,3,13,7,Archive contains historical v1.03.000; never used to replace the current verified v1.06.001 baseline
+addons,ChatTabDockLock,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Cheese,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Chinchilla,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Chromatic,12,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,ClassLoot,0,0,1,0,0,1,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,ClassTimer,0,0,0,0,0,2,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Clique,7,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,CloseUp,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,CollectMe,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Collectinator,0,0,1,4,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,ColorPickerAdvanced,8,0,2,2,2,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,CompactRaidFrame,7,0,0,0,0,2,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,DBM-AQ20,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DBM-AQ40,0,0,1,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-Azeroth,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DBM-BWL,0,0,8,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-BlackTemple,0,0,5,0,0,0,0,0,4,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-ChamberOfAspects,0,0,12,0,0,4,0,0,5,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-Coliseum,0,0,5,0,0,2,0,0,4,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-Core,9,7,43,0,0,24,30,8,18,Known chat-link and suppression gaps addressed by CS adapter; raid/server acceptance pending
+addons,DBM-EyeOfEternity,0,0,0,0,0,0,0,0,2,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,DBM-GUI,0,0,3,2,0,1,0,0,9,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,DBM-Gruul,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DBM-Hyjal,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DBM-Icecrown,1,0,25,0,0,12,0,0,8,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-Karazhan,0,0,3,0,0,0,0,0,4,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-MC,0,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-Magtheridon,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DBM-Naxx,1,0,2,0,0,5,0,0,10,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-Onyxia,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DBM-Outland,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DBM-Party-BC,0,0,3,0,0,0,0,0,7,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-Party-Classic,0,0,4,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-Party-WotLK,0,0,6,0,0,3,0,0,6,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-PvP,0,0,0,0,0,0,7,0,15,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,DBM-Serpentshrine,0,0,0,0,0,0,0,0,4,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,DBM-SpellTimers,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DBM-StatusBarTimers,0,0,0,2,0,2,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,DBM-Sunwell,0,0,0,0,0,0,0,0,5,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,DBM-TheEye,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DBM-Ulduar,0,0,4,0,0,2,0,0,11,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-VPVEM,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DBM-VanillaNaxx,1,0,2,0,0,5,0,0,8,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-VanillaOnyxia,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DBM-VoA,0,0,3,0,0,0,0,0,2,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-WorldEvents,0,0,1,0,0,0,0,0,2,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-ZG,0,0,15,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DBM-ZulAman,0,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DalaranAH,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,DataStore,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Achievements,0,0,1,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DataStore_Auctions,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Characters,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Containers,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Crafts,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,DataStore_Currencies,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Inventory,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Mails,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Pets,0,0,1,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DataStore_Quests,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Reputations,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Skills,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Spells,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Stats,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DataStore_Talents,0,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Decursive,5,0,1,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Details,6,0,2,0,0,6,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Details_3DModelsPaths,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Details_ChartViewer,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Details_DataStorage,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Details_DeathGraphs,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Details_EncounterDetails,0,0,7,0,0,0,0,0,6,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Details_SunderCount,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Details_TimeLine,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Details_TinyThreat,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DoTimer,5,0,2,0,2,8,3,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,DoTimer_Options,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Doom_CooldownPulse,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,DrDamage,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,DressMe,5,0,0,0,0,0,2,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Een,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Elephant,2,0,3,0,0,0,0,12,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,ElitistGroup,12,2,1,0,0,3,3,0,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,EmblemOfGold,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Enchantrix,14,0,191,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Enchantrix-Barker,12,0,0,0,0,1,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,EnsidiaFails,32,0,0,0,0,46,8,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,EpicMusicPlayer,5,0,2,0,0,2,0,1,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,EpicMusicPlayer_Broker,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EpicMusicPlayer_Dancer,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,EpicMusicPlayer_GameMusic,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Equipence,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EveryQuest,0,0,0,1,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,EveryQuest_Battlegrounds,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EveryQuest_Classes,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EveryQuest_Dungeons,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EveryQuest_Eastern_Kingdoms,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EveryQuest_Kalimdor,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EveryQuest_Miscellaneous,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EveryQuest_Northrend,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EveryQuest_Outland,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EveryQuest_Professions,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EveryQuest_QuestGivers,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,EveryQuest_Raids,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,EveryQuest_World_Events,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Examiner,1,0,1,4,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,ExtVendor,4,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,FB_TrackingFrame,6,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Farmed,3,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,FishingBuddy,4,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,FonzAppraiser,4,0,5,3,0,6,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,FullScreenToogle,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,GTFO,12,0,0,0,0,0,6,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,GatherMate,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,GatherMate_Data,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Gatherer,20,0,2,0,0,0,16,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,GathererDB_Wowhead,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Gatherer_HUD,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,GearScore,0,7,9,0,1,6,11,1,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,GladiusEx,1,0,0,0,0,4,3,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Grid2,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Grid2AoeHeals,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Grid2Options,0,0,0,1,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,GroupBulletinBoard,39,0,11,3,0,1,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,HandyNotes,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,HandyNotes_CityGuide,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,HandyNotes_FlightMasters,0,0,46,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,HandyNotes_SpecialNPCsEtc,8,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,HandyNotes_Trainers,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,HandyNotes_Vendors,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,HaveWeMet,4,0,2,1,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,HeadCount,5,2,7,3,0,6,0,9,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,HealBot,6,0,1,0,0,7,9,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,HoloFriends,5,19,0,2,0,1,0,3,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,Icicle,11,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,IdTip,0,0,4,0,1,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,ImbaMountinator9001,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,InFlight,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,InFlight_Load,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Informant,9,0,1,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,InspectEquip,0,0,2,1,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,ItemScribe,2,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,JebusMail,9,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,KPack,84,17,7,1,3,23,5,10,3,Optional chat/input modules may compete for native input or apply native-only filters
+addons,KeyBindingsProfiler,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,LFGStatusIcon,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,LearningAid,2,4,0,5,0,0,0,0,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,Leatrix_Plus,16,18,10,5,1,2,0,7,0,Optional chat/input modules may compete for native input or apply native-only filters
+addons,LightHeaded,32,0,23,0,1,1,0,0,1,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,LightHeaded_Data_A,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,LightHeaded_Data_B,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,LightHeaded_Data_C,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,LightHeaded_Data_D,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,LightHeaded_Data_E,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,LightHeaded_Data_NPC,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,LightHeaded_Data_QIDNames,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,LootFilter,2,0,1,0,0,0,4,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,LootHistory,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,LootHistoryClassic,37,0,0,0,0,54,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,LootHog,15,0,1,0,0,2,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,LootLink,13,0,3,6,2,0,0,2,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,LootWonAlert,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,LoseControl,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,LowHPAlert,3,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Ludwig,0,0,2,3,1,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,MSBTOptions,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,MacroBank,0,0,0,0,0,1,9,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,MageNuggets,24,0,0,0,0,11,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,MarketWatcher,17,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,MerfinPlus,3,0,4,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,MikScrollingBattleText,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,MindVisionWarning,3,0,0,0,0,0,0,0,5,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,MinimapButtonFrame,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,MinimapButtonFrame_SkinPack,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Misspelled,1,0,6,5,2,14,0,0,0,Native input hooks do not automatically decorate CS custom input; optional dictionary querying already exists
+addons,MobInfo2,8,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,ModernMapMarkers,3,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,ModernSpellBook,30,0,0,1,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,MogIt,2,20,8,3,1,0,0,4,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,MogIt_Accessories,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,MogIt_Cloth,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,MogIt_Leather,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,MogIt_Mail,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,MogIt_OneHanded,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,MogIt_Other,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,MogIt_Plate,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,MogIt_Ranged,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,MogIt_TwoHanded,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Natur,21,0,0,0,0,8,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,NightGlow,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Notes,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,OPie,1,0,12,2,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Omen,0,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,OmniCC,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,OmniCC_Config,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Ouro_Loot,2,0,6,2,1,0,0,0,0,Confirmed remaining gap: OuroRaid links are native-frame-only; AddMessage prints still captured
+addons,Outfitter,17,0,18,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Overachiever,2,0,6,4,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Overachiever_Tabs,0,0,0,3,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Overachiever_Trade,0,0,0,2,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,PallyPower,0,0,0,0,0,3,4,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Panda,0,0,1,3,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,PassLoot,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Pawn,8,0,15,1,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Peace,22,2,0,0,0,2,0,4,0,Independent whisper filter sends replies and stores held text; do not replay it; competing guards need review
+addons,PetLeash,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,PhoenixStyle,8,0,2,0,0,17,21,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,PhoenixStyleMod_Coliseum,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,PhoenixStyleMod_Icecrown,0,7,0,0,0,45,1,7,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,PhoenixStyleMod_Ulduar,4,0,0,0,0,31,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,PlateBuffs,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Poisoner,4,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Possessions,16,0,4,2,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Prat-3.0,55,13,28,37,27,9,4,19,2,Scoped profile importer provided; native editbox/capture/formatting still need coexistence acceptance
+addons,Prat-3.0_HighCPUUsageModules,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Prat-3.0_Libraries,18,0,2,5,1,2,0,0,1,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,PrivacyVeil,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Profession_Capper,4,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Quartz,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,QuestHelper,9,0,61,0,0,1,2,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Questie-335,16,26,20,23,2,3,2,4,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,RSA,1,0,0,0,0,8,0,0,1,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,RaidAchievement,8,0,0,0,0,2,12,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,RaidAchievement_Icecrown,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,RaidAchievement_Naxxramas,0,0,0,0,0,0,0,0,2,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,RaidAchievement_Ulduar,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,RaidAchievement_WotlkHeroics,4,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,RaidBrowser,1,0,0,0,0,1,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,RaidBuffStatus,23,0,1,0,0,52,10,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,RaidCluster,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,RaidComp,0,0,0,0,0,1,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,RaidRoll,4,0,0,0,0,35,8,3,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,RaidRoll_EPGP,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,RaidRoll_LootTracker,1,0,0,0,0,3,7,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,RaidSlackCheck,59,2,2,0,0,21,6,2,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,RangeDisplay,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,RangeDisplay_Options,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,RatingBuster,0,0,4,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,ReagentRestocker,2,0,2,0,0,1,1,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,RecipeColor,0,0,1,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,RecipeRadar,2,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,Recount,0,0,0,0,0,22,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,RecountThreat,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Revelation,1,0,1,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,RollTracker,7,0,0,0,0,4,7,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Rollbot,0,1,0,0,0,0,0,0,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,STFU_Chat_Filter,2,1,0,0,0,0,0,0,0,Native suppression rules do not automatically apply to CS raw-event fallback
+addons,SausageAutomsg,0,0,0,1,1,1,0,0,0,Independent scheduled sender; not controlled by CS emergency Stop Timed Messages
+addons,SavedInstances,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,SaySapped,1,0,0,0,0,1,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,SexyReputation,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,SharedMedia,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,SharedMediaAdditionalFonts,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,SharedMediaRetail,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,SilverDragon,4,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,SilverDragon_Data,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Skada,5,2,18,2,1,4,0,4,2,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,SkadaImprovement,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,SkadaStorage,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Skillet,4,0,14,6,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,SlideBar,7,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,SmartRes2,0,0,0,0,0,3,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,SmartTrack,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,SoundAlerter,3,0,0,0,0,13,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,SpeedyAutoLoot,14,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,Spy,12,1,0,0,0,4,0,0,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,Stubby,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,SuperDuperMacro,0,0,0,1,0,0,10,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Talented,1,0,1,7,0,3,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,TidyPlates,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TidyPlates_Graphite,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TidyPlates_Grey,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TidyPlates_Neon,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TidyPlates_Quatre,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TidyPlates_ThreatPlates,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TipTac,1,0,1,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,TipTacItemRef,0,0,9,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,TipTacOptions,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TipTacTalents,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,Titan,47,0,0,2,1,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,TitanAmmo,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TitanBag,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TitanClock,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TitanCoords,0,0,0,1,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,TitanGoldTracker,4,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,TitanHealBot,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TitanLootType,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TitanPerformance,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TitanPoints,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,TitanRegen,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TitanRepair,6,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,TitanSpec,2,2,0,0,0,0,0,0,0,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,TitanVolume,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TitanXP,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TomTom,11,0,0,0,0,0,3,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,ToolTipTabs,0,0,36,1,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,TradeLens,2,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,TradeSkillMaster,7,0,3,1,1,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,TradeSkillMaster_Accounting,0,0,5,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,TradeSkillMaster_AuctionDB,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TradeSkillMaster_Auctioning,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TradeSkillMaster_Crafting,2,0,4,4,1,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,TradeSkillMaster_Destroying,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TradeSkillMaster_ItemTracker,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TradeSkillMaster_Mailing,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TradeSkillMaster_Shopping,0,0,0,2,1,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,TradeSkillMaster_Warehousing,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,TradeskillInfo,0,0,10,0,2,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,TradeskillInfoUI,0,0,3,7,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,Trashcan,6,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,TriviaBot,5,4,0,0,0,4,0,4,0,Confirmed semantic gap: private !tb/[TB] whisper hiding inside native handler is bypassed by CS raw capture
+addons,TurnIn,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,UnderAchiever,1,0,0,11,0,2,0,0,0,Global SendChatMessage transform remains in the send chain; native OnChar edits do not extend to CS custom input
+addons,UnifiedProfileManager,0,0,1,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,UnlimitedChatMessage,3,0,1,2,2,9,0,0,0,Native send/editbox interception and splitting; avoid overlapping split owners
+addons,VendorBait,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,VuhDo,18,0,0,0,0,3,4,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,VuhDoOptions,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,WIM,49,1,25,26,6,10,4,51,0,Dedicated whisper windows/delegation; combined WIM and CS guard acceptance required
+addons,WeakAuras,3,15,17,1,1,8,0,9,4,Native filter candidate: raw CS capture may differ; per-addon semantics not fully emulated
+addons,WeakAurasArchive,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,WeakAurasModelPaths,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,WeakAurasOptions,0,0,1,2,2,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,WhatsTraining_WotLK,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,WhoTaunted,0,0,0,0,0,10,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,XLoot,1,0,4,1,0,1,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,XPerl,17,0,0,0,0,0,6,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,XPerl_ArcaneBar,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,XPerl_CustomHighlight,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,XPerl_Options,5,0,0,1,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,XPerl_Party,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,XPerl_PartyPet,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,XPerl_Player,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,XPerl_PlayerBuffs,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,XPerl_PlayerPet,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,XPerl_RaidAdmin,12,0,0,1,0,1,4,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,XPerl_RaidFrames,1,0,0,0,0,0,8,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,XPerl_RaidHelper,1,0,0,0,0,0,3,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,XPerl_RaidMonitor,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,XPerl_RaidPets,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,XPerl_Target,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,XPerl_TargetTarget,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,XPerl_Tutorial,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,ZoneLevelInfo,7,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,ZygorGuidesViewer,18,0,2445,4,0,6,0,0,2,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,ZygorTalentAdvisor,2,0,0,1,0,0,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+addons,_NPCScan,1,0,0,0,0,0,0,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,_NPCScan.Overlay,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,__chayse_calculator,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,dgks,0,0,0,0,0,1,13,0,0,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+addons,idWoW,0,0,5,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+addons,known_items,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+addons,ncBiggerMacros,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-AQ20,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-AQ40,0,0,1,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-Azeroth,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-BWL,0,0,8,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-BlackTemple,0,0,5,0,0,0,0,0,4,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-ChamberOfAspects,0,0,12,0,0,4,0,0,5,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-Coliseum,0,0,5,0,0,2,0,0,4,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-Core,9,7,43,0,0,24,30,8,18,Known chat-link and suppression gaps addressed by CS adapter; raid/server acceptance pending
+dbm,DBM-EyeOfEternity,0,0,0,0,0,0,0,0,2,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+dbm,DBM-GUI,0,0,3,2,0,1,0,0,9,Input integration candidate: native-only hooks may not extend to custom CS input
+dbm,DBM-Gruul,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-Hyjal,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-Icecrown,1,0,25,0,0,12,0,0,8,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-Karazhan,0,0,3,0,0,0,0,0,4,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-MC,0,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-Magtheridon,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-Naxx,1,0,2,0,0,5,0,0,10,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-Onyxia,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-Outland,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-Party-BC,0,0,3,0,0,0,0,0,7,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-Party-Classic,0,0,4,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-Party-WotLK,0,0,6,0,0,3,0,0,6,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-PvP,0,0,0,0,0,0,7,0,15,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+dbm,DBM-Serpentshrine,0,0,0,0,0,0,0,0,4,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+dbm,DBM-SpellTimers,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-StatusBarTimers,0,0,0,2,0,2,0,0,0,Input integration candidate: native-only hooks may not extend to custom CS input
+dbm,DBM-Sunwell,0,0,0,0,0,0,0,0,5,Uses shared chat/output/protocol APIs; no specific CS conflict established by static review
+dbm,DBM-TheEye,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-Ulduar,0,0,4,0,0,2,0,0,11,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-VPVEM,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-VanillaNaxx,1,0,2,0,0,5,0,0,8,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-VanillaOnyxia,0,0,0,0,0,0,0,0,0,No direct chat candidate in scanned non-library source; not a runtime compatibility certification
+dbm,DBM-VoA,0,0,3,0,0,0,0,0,2,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-WorldEvents,0,0,1,0,0,0,0,0,2,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-ZG,0,0,15,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review
+dbm,DBM-ZulAman,0,0,2,0,0,0,0,0,0,Hook/link candidate: standard SetItemRef delegates; custom frame-only handlers need review

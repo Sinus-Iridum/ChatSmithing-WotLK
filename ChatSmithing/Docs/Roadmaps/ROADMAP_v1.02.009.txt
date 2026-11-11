@@ -1,0 +1,22 @@
+ChatSmithing v1.02.009 notes
+
+Implemented in this hotfix:
+- Channel menu separator is now a non-selectable visual header, not a normal-looking button.
+- Prat-like coloring mode now colors the message body by chat type while keeping player names neutral until reliable class coloring is implemented.
+- ChatSmithing's own status/error notices are routed into ChatSmithing, not only Blizzard chat.
+- Config header icon styles were rebuilt from scratch as compact drawn icons: sliders, nodes, diamond, bars, spark, dots.
+- Resize handle styles were cleaned up and made more distinct.
+- Max visible tab rows now hides overflow instead of letting tabs spill into the frame when rows are too low.
+
+Roadmap acknowledgements from user feedback:
+- Real create/delete custom tabs with per-tab routing and filters.
+- Full class-colored player names.
+- Fully redesigned Appearance page and broader Control Center layout pass.
+- Selector-style controls for header/message alignment instead of button clusters.
+- Special server/green-notice filter separate from normal filters.
+- Combat Log parity, including its special configuration UI.
+- Draggable tabs, lockable tab order, right-click tab parity, and optional middle-click behavior.
+- Header/title bar modular rows, buttons, macro/emote shortcuts, and top-edge resize/grow handle.
+- Copy-chat viewer.
+- TitanPanel plugin.
+- Profile create/copy/import/export/apply system inspired by EEN's use case.

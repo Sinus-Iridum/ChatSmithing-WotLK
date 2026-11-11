@@ -1,0 +1,5 @@
+ChatSmithing v1.01.000
+
+- Added the in-game Control Center with window, appearance, Blizzard fallback, and
+  help pages.
+- Added the first theme presets.

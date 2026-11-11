@@ -1,0 +1,30 @@
+ChatSmithing v1.02.063 - Blizzard Hyperlink Delegation
+========================================================
+
+Purpose
+-------
+Restore normal Blizzard hyperlink behavior inside the ChatSmithing ScrollingMessageFrame. v1.02.062 protected links from recoloring, but ChatSmithing still consumed OnHyperlinkClick and only handled ChatSmithing player/channel links. Normal item, spell, quest, achievement, enchant, trade, and other Blizzard links could therefore look clickable but do nothing.
+
+Changes
+-------
+- Added a generic fallback in CS:HandleChatHyperlink that delegates non-ChatSmithing links to SetItemRef.
+- Passed the ScrollingMessageFrame owner into the hyperlink handler so Blizzard has a proper source frame.
+- Added hover tooltip support for normal Blizzard links through GameTooltip:SetHyperlink.
+- Added cautious shift-click insertion support through ChatEdit_InsertLink or the active ChatSmithing/native editbox when possible.
+- Preserved ChatSmithing channel links, player links, WIM whisper selection behavior, and right-click player SetItemRef menu behavior.
+
+Validation
+----------
+- Static Lua loadfile check should pass.
+- ZIP integrity should pass.
+- No Retail-only API should be introduced.
+
+Test first
+----------
+- Click an item link in ChatSmithing.
+- Hover an item link in ChatSmithing.
+- Click a spell link if available.
+- Click an achievement link.
+- Shift-click an item link with an editbox open.
+- Right-click a player link.
+- Left-click a player link to confirm WIM/whisper selection behavior remains intact.

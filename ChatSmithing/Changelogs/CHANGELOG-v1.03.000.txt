@@ -1,0 +1,9 @@
+ChatSmithing v1.03.000
+
+- Searchable, resizable settings with scrollable inspectors, real dropdown lists,
+  number fields/sliders, color pickers, independent theme/accent, and a height drawer.
+- Named profiles: create defaults or a copy, per-character selection, export/import,
+  deletion safeguards and recovery of the preceding settings.
+- Multiple chat views: floating windows or horizontal, vertical and grid splits;
+  independent tab/search/scroll position; shared working hyperlinks; up to 16
+  secondary panes.

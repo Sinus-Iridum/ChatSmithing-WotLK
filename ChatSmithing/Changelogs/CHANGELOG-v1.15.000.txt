@@ -1,0 +1,7 @@
+ChatSmithing v1.15.000
+
+- Fixed selection of hidden action buttons, including Bookmarks & notes.
+- Added formatted toolbar/restore help explaining the feature, state, click action and
+  placement.
+- Added a per-tab unread display limit, an optional threshold color and a custom limit
+  color.

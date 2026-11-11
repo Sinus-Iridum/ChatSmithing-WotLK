@@ -1,0 +1,17 @@
+ChatSmithing v1.02.024 notes
+
+This build starts the safer Prat-style formatting foundation while preserving the working player-name class color and left/right-click interaction.
+
+Added:
+- Dedicated Control Center page: Format.
+- Channel label brackets on/off.
+- Player name brackets on/off.
+- Player bracket color: neutral/class.
+- Formatting slash commands: /cs format, /cs channellabels on|off, /cs bracketcolor neutral|class.
+
+Still mapped:
+- Full Prat-style chat formatting parity.
+- Channel abbreviation editor.
+- Timestamp custom patterns.
+- Per-channel text replacement and color editor.
+- Combat Log module.

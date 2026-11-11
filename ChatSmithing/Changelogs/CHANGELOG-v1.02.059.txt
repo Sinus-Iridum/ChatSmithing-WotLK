@@ -1,0 +1,8 @@
+ChatSmithing v1.02.059
+
+- Added neutral gray RGB detection so timestamp/scrollback gray does not recolor known
+  yellow Blizzard system messages.
+- Protected standard system lines such as guild/party/raid absence, AFK transitions,
+  and inactivity warnings.
+- Fontstring probe now prefers explicit semantic system yellow over neutral gray,
+  while still allowing real green/yellow/orange rendered colors to win.

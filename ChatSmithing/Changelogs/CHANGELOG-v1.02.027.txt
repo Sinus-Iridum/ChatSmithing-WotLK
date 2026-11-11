@@ -1,0 +1,4 @@
+ChatSmithing v1.02.027
+
+- Expanded the custom emote menu, kept it on screen, and improved title crowding,
+  scroll locking, and links.

@@ -1,0 +1,4 @@
+ChatSmithing v1.02.029
+
+- Hid the title when it collides with header buttons, restored channel links, and
+  refined emote fit and scroll notices.

@@ -1,0 +1,14 @@
+ChatSmithing v1.02.025 notes
+
+This build expands the formatting foundation without replacing the working player hyperlink path.
+
+Added:
+- Bracket styles: square, angle, parentheses, curly, none.
+- Compact standard label mode: Guild -> G, Raid Warning -> RW, etc.
+- Slash commands: /cs bracketstyle and /cs labelmode.
+
+Still planned:
+- Channel abbreviation editor.
+- Custom per-channel label replacements.
+- Timestamp custom patterns.
+- Full Prat-formatting parity.

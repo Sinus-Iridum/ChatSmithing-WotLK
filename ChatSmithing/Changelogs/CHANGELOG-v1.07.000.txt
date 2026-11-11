@@ -1,0 +1,7 @@
+ChatSmithing v1.07.000
+
+- Added a previewable, selectable Prat 3 settings importer under Profiles.
+- Added DBM chat-link actions, specific suppression-policy compatibility and
+  contextual auto-reply precedence, using public DBM methods/options.
+- Audited both supplied archives and recorded concrete remaining interoperability
+  boundaries, including Ouro_Loot, TriviaBot and independent native/private filters.

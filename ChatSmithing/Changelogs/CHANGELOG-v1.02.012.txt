@@ -1,0 +1,4 @@
+ChatSmithing v1.02.012
+
+- Improved player-link clicks and duplicate message suppression.
+- Fixed scrollbar visibility and appearance spacing.

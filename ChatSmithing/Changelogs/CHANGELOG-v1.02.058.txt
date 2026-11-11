@@ -1,0 +1,7 @@
+ChatSmithing v1.02.058
+
+- Added a delayed source chat-frame FontString color probe for non-player AddMessage
+  lines.
+- Added /cs renderprobe on|off.
+- This targets messages where AddMessage RGB says yellow, but Blizzard/Prat final
+  visible line is recolored afterward.

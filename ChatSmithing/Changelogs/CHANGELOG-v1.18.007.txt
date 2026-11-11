@@ -1,0 +1,4 @@
+ChatSmithing v1.18.007
+
+- Added the full release history and the missing per-version changelogs.
+- Updated the release version and maintainer links.

@@ -1,0 +1,13 @@
+ChatSmithing v1.02.041 notes
+
+This build focuses on Blizzard-like coloring parity.
+
+Changed:
+- Text emotes now use TEXT_EMOTE color and no generic [Emote] prefix.
+- /emote messages now color like emotes instead of regular white chat.
+- Direct AddMessage mirrors preserve incoming RGB/color-coded text instead of wrapping it as system yellow.
+- Added color keys and safe event registration for more Blizzard chat event types.
+
+Still mapped:
+- Full per-message-type color editor.
+- Deeper parity with Blizzard combat/log/system routing.

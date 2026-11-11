@@ -1,0 +1,6 @@
+ChatSmithing v1.02.008
+
+- Replaced the drawn/makeshift config and rail icons with cleaner Blizzard-style
+  texture icons.
+- Added a stronger active-tab highlight.
+- Added right-click tab menu:.

@@ -1,0 +1,4 @@
+ChatSmithing v1.02.057
+
+- Sent diagnostic output to Blizzard chat and stopped it from being recaptured in a
+  loop.

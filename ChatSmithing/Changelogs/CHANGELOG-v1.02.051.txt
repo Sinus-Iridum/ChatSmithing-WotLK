@@ -1,0 +1,4 @@
+ChatSmithing v1.02.051
+
+- Fixed literal achievement placeholder detection and improved server broadcast
+  colors.

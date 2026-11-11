@@ -1,0 +1,14 @@
+ChatSmithing v1.02.043 notes
+
+Final-render color enforcement hotfix.
+
+The previous color fixes changed event formatting, but the final ScrollingMessageFrame render still received every line as white.
+
+This build adds a render-color cache and passes RGB colors into AddMessage at the final RefreshMessages step.
+
+Target fixes:
+- text emotes such as "You fall asleep. Zzzzzzz." render orange
+- system/info messages render yellow
+- direct Blizzard/Prat/addon AddMessage RGB can be remembered and reused when deduped through the event path
+
+Native editbox docking path from v1.02.040 remains untouched.

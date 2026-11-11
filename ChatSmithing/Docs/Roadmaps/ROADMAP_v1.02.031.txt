@@ -1,0 +1,13 @@
+ChatSmithing v1.02.031 notes
+
+This build prioritizes avoiding taint and fixing visual breakage.
+
+Important protected-command status:
+- /target, /tar, /assist, /focus and similar protected commands cannot be safely executed from the addon-owned editbox.
+- Previous Blizzard editbox handoff/prefill still tainted in live tests, so it is disabled.
+- Long-term solution is likely a native-Blizzard-editbox input mode rather than trying to execute protected commands from ChatSmithing's custom editbox.
+
+Changed:
+- Protected target/focus/assist slash commands now stop safely with a warning instead of triggering the blocked-action popup.
+- Custom emote popup is compacted, shorter, and better clamped.
+- Bottom scroll reminder uses a blinking overlay instead of a permanent blue border.

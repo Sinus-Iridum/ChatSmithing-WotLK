@@ -1,0 +1,4 @@
+ChatSmithing v1.02.035
+
+- Made native input open on demand to fix the edit box reopening after Escape.
+- Added /cs nativeopen.

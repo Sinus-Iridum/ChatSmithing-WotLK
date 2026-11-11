@@ -1,0 +1,4 @@
+ChatSmithing v1.02.009
+
+- Fixed channel colors so the message body uses its chat color and names stay neutral.
+- Displayed add-on notices in ChatSmithing and improved icons and tab overflow.

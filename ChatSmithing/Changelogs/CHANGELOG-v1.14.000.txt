@@ -1,0 +1,6 @@
+ChatSmithing v1.14.000
+
+- Added Minimize chat to the normal button zones, visible by default before Clear in
+  the uncustomized top-right ordering.
+- Added searchable message bookmarks and personal notes.
+- Every built-in toolbar action has its own utility glyph.

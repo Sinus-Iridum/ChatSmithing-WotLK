@@ -1,0 +1,4 @@
+ChatSmithing v1.02.007
+
+- Updated header and scroll icons, added a Blizzard-style resize handle, and improved
+  message mirroring and channel links.

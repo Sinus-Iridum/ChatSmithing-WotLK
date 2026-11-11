@@ -1,0 +1,4 @@
+ChatSmithing v1.02.032
+
+- Added an optional experimental Blizzard edit box for native command handling and
+  improved header-button ordering.

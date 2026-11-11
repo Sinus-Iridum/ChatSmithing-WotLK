@@ -1,0 +1,16 @@
+ChatSmithing v1.02.055 notes
+
+Inline body color reconciliation.
+
+Problem:
+- Some Blizzard/Prat/server messages do not pass useful RGB args to AddMessage.
+- Instead, the real color is encoded as inline |cff... markup in the message body after the timestamp.
+- v1.02.054 only reconciled reliably when RGB args existed, so green server broadcasts could remain yellow from CHAT_MSG_SYSTEM.
+
+Fix:
+- Extract real inline body color from captured AddMessage text while ignoring timestamp color.
+- Use that body color for reconciliation against already-stored event records.
+- Keep phrase guessing disabled; this is source-color capture, not word matching.
+- Fixed AppendActiveLinePreserveScroll to pass the message record into GetLineRenderRGB.
+
+Native Blizzard editbox docking from v1.02.040 remains untouched.

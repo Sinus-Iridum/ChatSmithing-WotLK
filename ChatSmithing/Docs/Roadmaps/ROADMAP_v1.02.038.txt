@@ -1,0 +1,8 @@
+ChatSmithing v1.02.038 notes
+
+Goal: make native Blizzard input less confusing.
+
+- When native mode is enabled, Blizzard keeps keyboard ownership.
+- If Blizzard opens ChatFrame1EditBox, ChatSmithing now hooks that show/focus event and docks the native editbox into ChatSmithing's input shell.
+- Switching keyboard ownership to ChatSmithing is blocked while native mode is active; use /cs nativeinput off first.
+- This avoids the confusing state where protected commands work only when the editbox appears on Blizzard's old chat frame.

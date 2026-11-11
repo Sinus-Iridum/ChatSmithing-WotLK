@@ -1,0 +1,5 @@
+ChatSmithing v1.02.069
+
+- Added optional world-click dismissal for emotes and captured messages sent through
+  native input in Sent History.
+- Adjusted Transcript bottom spacing.

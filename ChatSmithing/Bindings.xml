@@ -1,0 +1,38 @@
+<Bindings>
+    <Binding name="CHATSMITHING_OPENCHAT" header="CHATSMITHING">
+        ChatSmithing_OpenChat()
+    </Binding>
+    <Binding name="CHATSMITHING_OPENSLASH">
+        ChatSmithing_OpenSlash()
+    </Binding>
+    <Binding name="CHATSMITHING_CONFIG">ChatSmithing:ToggleControlCenter()</Binding>
+    <Binding name="CHATSMITHING_COPY">ChatSmithing:CopyForgeTab(ChatSmithing.frameDB.activeTab)</Binding>
+    <Binding name="CHATSMITHING_SEARCH">ChatSmithing:ToggleSearchPanel()</Binding>
+    <Binding name="CHATSMITHING_NEXTTAB">ChatSmithing_NextTab(1)</Binding>
+    <Binding name="CHATSMITHING_PREVTAB">ChatSmithing_NextTab(-1)</Binding>
+    <Binding name="CHATSMITHING_WRITING">ChatSmithing:ShowWritingAssistant()</Binding>
+    <Binding name="CHATSMITHING_SAY">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("say") end</Binding>
+    <Binding name="CHATSMITHING_YELL">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("yell") end</Binding>
+    <Binding name="CHATSMITHING_GUILD">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("guild") end</Binding>
+    <Binding name="CHATSMITHING_OFFICER">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("officer") end</Binding>
+    <Binding name="CHATSMITHING_PARTY">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("party") end</Binding>
+    <Binding name="CHATSMITHING_RAID">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("raid") end</Binding>
+    <Binding name="CHATSMITHING_RAIDWARNING">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("raidwarning") end</Binding>
+    <Binding name="CHATSMITHING_BATTLEGROUND">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("battleground") end</Binding>
+    <Binding name="CHATSMITHING_WHISPER">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("whisper") end</Binding>
+    <Binding name="CHATSMITHING_SMART">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("smart") end</Binding>
+    <Binding name="CHATSMITHING_TELLTARGET">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("telltarget") end</Binding>
+    <Binding name="CHATSMITHING_SCROLLTOP">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("scrolltop") end</Binding>
+    <Binding name="CHATSMITHING_SCROLLBOTTOM">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("scrollbottom") end</Binding>
+    <Binding name="CHATSMITHING_CHANNEL1">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("channel",1) end</Binding>
+    <Binding name="CHATSMITHING_CHANNEL2">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("channel",2) end</Binding>
+    <Binding name="CHATSMITHING_CHANNEL3">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("channel",3) end</Binding>
+    <Binding name="CHATSMITHING_CHANNEL4">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("channel",4) end</Binding>
+    <Binding name="CHATSMITHING_CHANNEL5">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("channel",5) end</Binding>
+    <Binding name="CHATSMITHING_CHANNEL6">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("channel",6) end</Binding>
+    <Binding name="CHATSMITHING_CHANNEL7">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("channel",7) end</Binding>
+    <Binding name="CHATSMITHING_CHANNEL8">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("channel",8) end</Binding>
+    <Binding name="CHATSMITHING_CHANNEL9">if ChatSmithing.InputPlusBinding then ChatSmithing:InputPlusBinding("channel",9) end</Binding>
+    <Binding name="CHATSMITHING_MINIMIZE">ChatSmithing:ToggleChatMinimize()</Binding>
+    <Binding name="CHATSMITHING_BOOKMARKS">ChatSmithing:ForgeHeaderAction("bookmarks")</Binding>
+</Bindings>

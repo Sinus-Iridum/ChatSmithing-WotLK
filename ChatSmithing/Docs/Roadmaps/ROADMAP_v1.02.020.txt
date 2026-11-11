@@ -1,0 +1,12 @@
+ChatSmithing v1.02.020 notes
+
+- Renamed channel selector category to official-style wording: Standard chat channels.
+- Added Prat-style player name bracket formatting foundation without touching the now-working player hyperlinks/class colors.
+- Added /clear registration for ChatSmithing active tab.
+- Darkened the Input Channel popup again.
+- Renamed internal Transcript saved variables away from textGrab/copy terminology. Slash aliases remain for convenience, but the UI and saved vars are Transcript.
+- Config glyph #8 now uses a real gear icon texture instead of the drawn approximation.
+
+Keep safe:
+- Player hyperlinks and class colors are a landmark and must not be broken.
+- WIM compatibility still needs the WIM addon files for a proper bridge.

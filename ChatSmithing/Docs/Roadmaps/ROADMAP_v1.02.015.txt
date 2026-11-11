@@ -1,0 +1,8 @@
+ChatSmithing v1.02.015 notes
+
+- Aggressive long-run wrapping for spam strings such as repeated @ characters.
+- Non-invasive Blizzard chat hiding changed to alpha/mouse suppression only.
+- Added /cs blizzrepair for default chat layouts already damaged by earlier experimental hide builds.
+- Control Center spacing/width pass for Window, Appearance, and Help pages.
+- Player links reshaped to native WotLK-style player hyperlinks; full reliable player menu remains a parity target.
+- Combat Log parity remains on the roadmap. It is postponed because it needs a separate event/routing/filter model rather than being mixed into normal chat.

@@ -1,0 +1,4 @@
+ChatSmithing v1.02.070
+
+- Added text-based Watch Filters with markers, optional sounds, and alerts for
+  inactive tabs.

@@ -1,0 +1,14 @@
+ChatSmithing v1.02.035 notes
+
+Rollback-safety update based on the safer v1.02.033 line.
+
+Changed:
+- Rolled back the risky v1.02.034 native-input sync/keep-alive behavior.
+- Native Blizzard editbox mode is manual-only and should not constantly reopen or trap movement keys.
+- /cs nativeinput on still switches keyboard ownership to Blizzard, but does not run an OnUpdate keep-alive.
+- Added /cs nativeopen to explicitly open the native input test path.
+- Protected-command warning now explains the safer native-input test path.
+- Moved root ROADMAP_v*.txt files into Docs/Roadmaps/ to keep the addon root clean.
+
+Known limitation:
+- Protected commands such as /tar, /target, /assist, and /focus cannot safely be executed from a custom addon-owned editbox. Native input mode remains experimental.

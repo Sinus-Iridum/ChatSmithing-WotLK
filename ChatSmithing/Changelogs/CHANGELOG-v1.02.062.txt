@@ -1,0 +1,4 @@
+ChatSmithing v1.02.062
+
+- Protected clickable links during recoloring and improved diagnostics for the color
+  source.

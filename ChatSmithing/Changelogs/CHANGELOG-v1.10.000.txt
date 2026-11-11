@@ -1,0 +1,9 @@
+ChatSmithing v1.10.000
+
+- Added nested split containers, draggable dividers, pane merging, floating/docking,
+  pane-local tab strips and cross-pane move/copy/reordering.
+- Added complete pinned upstream EN-US (49,568 roots) and VERO PT-BR (312,368 roots)
+  dictionary/affix data, notices and licenses.
+- Added own achievement completion dates and deliberate Grats links, separate item
+  level/type details, timestamp presets/local-server clock selection, copy timestamp
+  removal, inline-color BBCode and direct URL insertion.

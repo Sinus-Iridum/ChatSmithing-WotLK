@@ -1,0 +1,6 @@
+ChatSmithing v1.08.000
+
+- Every tab can be deleted, including Guild, General and the last tab.
+- Tab menus, settings rows, dropdown entries, item lists and their scrollbars accept
+  wheel input over their interactive contents.
+- Receive-category and joined-channel switches update capture rules directly.

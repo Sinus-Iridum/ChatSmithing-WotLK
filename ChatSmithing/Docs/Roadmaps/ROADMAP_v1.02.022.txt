@@ -1,0 +1,9 @@
+ChatSmithing v1.02.022 notes
+
+- Input Channel popup darkened again and keeps official-style category wording: Standard chat channels / Custom numbered channels.
+- Input Control Center page rebuilt into setting rows.
+- Transcript renamed to Transcript. Slash aliases remain for convenience.
+- Whisper formatting toggle added: /cs whisperformat on|off. This is off by default and gives Prat-style [W From]/[W To] labels.
+- Player hyperlink/class-color landmark preserved; bracket color now stays neutral while names remain class-colored.
+- WIM bridge now targets WIM 3.3.7 namespace APIs and attempts the same ChatEdit_ExtractTellTarget hook path WIM uses on Blizzard editboxes.
+- Config glyph #8 uses a drawn cog again instead of the ugly item texture.

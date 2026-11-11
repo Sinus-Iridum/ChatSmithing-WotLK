@@ -1,0 +1,16 @@
+ChatSmithing Roadmap Notes - v1.02.006
+
+Roadmap means the planned future feature map: things acknowledged and intentionally scheduled for later builds.
+
+Mapped from current feedback:
+- Full Prat/Blizzard-style chat channel name customization and abbreviations.
+- Full per-message-type color customization, including class-color toggles.
+- Full tab configuration: filters, routing, width overrides, colors, unread behavior, drag reorder, lock tabs, duplicate/move tabs.
+- Blizzard chat config parity, including message categories and combat log configuration.
+- Combat log special UI and filters.
+- Main chat title/header as a modular multi-row/multi-column button dock.
+- Header or top-gap drag-resize to expand/shrink the chat upward, with fallback when header is hidden.
+- Main config GUI themes and color packs.
+- Profiles: create/copy/apply/import/export profiles across characters, inspired by EEN use case.
+- Titan Panel / LibDataBroker launcher support.
+- Ultimate customization goal: default familiar, advanced mode modular/lego-like.

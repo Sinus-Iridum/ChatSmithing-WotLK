@@ -1,0 +1,6 @@
+ChatSmithing v1.02.014
+
+- Added protection against long unbroken spam strings like @@@@@@@@@@... creating huge
+  gaps.
+- Expanded the custom ChatSmithing emote menu:.
+- Detected player language shortcut when the client exposes it.

@@ -1,0 +1,5 @@
+ChatSmithing v1.02.073
+
+- Added real filter scope enforcement:.
+- Added match modes:.
+- Improved filter list rows so they surface more rule info.

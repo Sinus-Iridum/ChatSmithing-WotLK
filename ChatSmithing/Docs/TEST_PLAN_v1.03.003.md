@@ -1,0 +1,16 @@
+# Test ChatSmithing v1.03.003
+
+1. Run `/reload`, then `/cs status`; confirm **1.03.003**. Your current profile should remain selected.
+2. **Hold the bottom-right resize handle without releasing.** Grow and shrink in both directions. Text should wrap and reveal more/fewer lines continuously, stay above the input, and remain inside the chat. Repeat using the top-center handle. Check FPS while dragging with a still camera. The selected tab must stay selected.
+3. Scroll up, enter a search, and resize again. Release: the same tab/search/read position should remain. If you use tiled chat panes, test with them open too; their text should remain present.
+4. Open `/cs config` -> **Window & layout -> Resize adaptation**. Choose **On release**. Hold a shrink drag: text stays fixed, clipped to the changing chat area; release updates wrapping/history. Return to **Live (default)** and compare FPS/behavior. Live should update while held, including after `/reload`.
+5. **Ctrl+left-drag toolbar buttons** across **Left, Right, Top Left, Top Center, Top Right**. Try H, S, Find, Settings, an emote/scroll button, and a custom shortcut if you have one. Use the insertion line to put each before another button, between two, and after the last. Try Top Right in both orders. Normal clicks must still run the intended action; Escape during a drag cancels it.
+6. Put a button in **Top Center**: the ChatSmithing title should disappear. Move its last button away: the title returns if your normal title setting and available space allow it. Small-window overflow should remain usable.
+7. `/cs config` -> **Header & shortcuts -> Reset all button positions** should restore the original positions/order and keep your custom shortcut definitions/actions. Arrange buttons again and `/reload` to check saved order. Zone selection plus Move control earlier/later are also available there.
+8. Open the **custom emote menu**. Emotes, Voice emotes, and Languages and shortcuts should all appear together without pages. Try a small resolution/UI scale; the whole menu should fit. Your shortcuts-first option should move that complete section to the top. Check an emote, a known language if offered, and a command shortcut (commands prepare text for you).
+9. **Chat appearance -> Emote menu layout -> Pages and categories** should immediately change an open menu; Prev/Next/categories should reach all entries. Switch back to **Everything together (default)** and confirm all sections return. Escape and your existing optional world-click closing should work.
+10. Quick regression check: ordinary/add-on messages retain source colors; an incoming URL does not close an item tooltip you are hovering; NPC names do not start player whispers; H and S remain separate; Blizzard input still handles `/target` with its channel prefix clear of typed text.
+
+If something fails, report the exact build, affected profile, resize mode/menu layout, where you dropped the button, frame scale and whether the mouse was still held. A screenshot during the held drag is useful. The automated checks cover modeled behavior; actual FPS and game visuals have not been measured.
+
+The installer preserves an exact v1.03.002 recovery archive and leaves personal SavedVariables untouched. Its location is recorded in INSTALL_RECEIPT_v1.03.003.json.

@@ -1,0 +1,20 @@
+ChatSmithing v1.02.061 - unsafe white inline system color guard
+
+Purpose
+-------
+Follow-up safety patch after v1.02.060 user screenshots showed server broadcasts improving, while /played Total time played lines were still white in ChatSmithing.
+
+Notes
+-----
+This build continues the v1.02.057-based rollback/safety branch. It does not continue from rejected v1.02.059.
+
+Main change
+-----------
+Plain white inline body wrappers from Blizzard/AddMessage are now treated as unsafe source colors for direct mirror system-style lines. Conservative system inference may repaint plain non-link lines, such as Total time played and Time played this level, to yellow.
+
+Preserved
+---------
+- Rendered FontString probe remains guarded against gray/white source pollution.
+- Green broadcast source colors remain accepted when they are real non-neutral colors.
+- Quiet /cs colordebug behavior remains untouched.
+- Native protected-command input, WIM bridge, clickable player names, and achievement dedupe were not intentionally changed.

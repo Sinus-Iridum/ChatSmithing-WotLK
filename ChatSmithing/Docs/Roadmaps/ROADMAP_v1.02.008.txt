@@ -1,0 +1,14 @@
+ChatSmithing v1.02.008 roadmap notes
+
+Mapped for later builds:
+- Advanced Appearance page rebuild: themes, header buttons, rails, handles, tab alpha, and layout groups separated into cleaner dynamic sections.
+- Special server-announcement filter system, separate from normal custom filters, for green server notices such as event/reward/join-global reminders.
+- Full Blizzard chat configuration parity: message categories, global channels, combat log filters, colors, formatting, and copyable configuration profiles.
+- Draggable tab reorder with lock/unlock behavior, right-click tab menus, and optional middle-click actions.
+- Emote rail button should open Blizzard's emote popup rather than sending /em directly.
+- Header bar modular rows/columns for extra buttons, quick emotes, copy mode, and user-created mini-actions.
+- Copy chat viewer like Prat, with selectable/copyable chat text.
+- Profile system inspired by EEN: create, copy, import/export, and apply chat/workspace profiles across characters.
+- TitanPanel / LibDataBroker launcher support.
+- Main-frame top/header drag-resize so users can grow the chat upward without only using the bottom-right resizer.
+- Basic missing-chat parity checklist: AFK/DND tags, player links, channel links, class colors, item links, URL handling, sticky channels, alt names, and combat log details.

@@ -1,0 +1,6 @@
+ChatSmithing v1.03.002
+
+- Restored the separate S / clipboard history header button immediately after H /
+  latest sent messages.
+- Added the distinct, default-off server-notice filter under Tabs & routing.
+- Added an optional dedicated combat-log window under Chat panes / Blizzard & add-ons.

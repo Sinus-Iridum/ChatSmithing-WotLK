@@ -1,0 +1,10 @@
+ChatSmithing v1.02.046 notes
+
+Color correction rollback/fix:
+- v1.02.045 guessed semantic yellow before respecting Blizzard/Prat AddMessage RGB.
+- This turned green broadcasts and neutral scrollback-style lines yellow.
+- v1.02.046 makes real AddMessage RGB win first.
+- Yellow inference is now conservative: only a few known default system lines without real RGB.
+- Final render no longer repaints arbitrary stored lines yellow.
+
+Native editbox docking from v1.02.040 remains untouched.

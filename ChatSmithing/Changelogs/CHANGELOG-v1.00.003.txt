@@ -1,0 +1,6 @@
+ChatSmithing v1.00.003
+
+- Rebuilt the foundation as one Lua file loaded directly by the TOC.
+- Adds visible startup diagnostics and /cs status.
+- Adds basic custom chat frame, tabs, input, moving, resizing, and Blizzard chat
+  restore commands.

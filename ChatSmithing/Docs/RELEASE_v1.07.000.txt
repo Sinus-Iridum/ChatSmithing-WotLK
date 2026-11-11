@@ -1,0 +1,10 @@
+# ChatSmithing v1.07.000
+
+- Added a previewable, selectable Prat 3 settings importer under Profiles. Creates a new CS profile; switching is separate. Reports unsupported settings. No automatic migration or edits to Prat/SavedVariables.
+- Added DBM chat-link actions, specific suppression-policy compatibility and contextual auto-reply precedence, using public DBM methods/options. Optional integration can be disabled.
+- Audited both supplied archives and recorded concrete remaining interoperability boundaries, including Ouro_Loot, TriviaBot and independent native/private filters. Included a per-addon CSV inventory.
+- Rechecked the other ChatSmithing chat against source. Fixed disabled icon-tab row sizing and centralized the internal build string. Recorded broader unfinished goals without claiming they are complete.
+
+Previous message-color, Ctrl+Shift+Clear, live resize, menu, input and probe-work fixes are preserved. No new polling loop or foreign filter/event-handler replay was added. Native input/protected command ownership remains unchanged. See PRAT_MIGRATION_v1.07.000.md, COMPATIBILITY_v1.07.000.md and ROADMAP_RECHECK_v1.07.000.md.
+
+Validation: 558/558 isolated Lua 5.1 checks, including full prior regressions, Prat data/preview/import/profile activation and DBM mock contracts; all 31 TOC Lua files load. Six historical settings fixtures preserve values and initialize. All 577 current personal CS scalar values preserve and all 42 pages construct; both actual Prat profiles pass inert-data migration checks. Neither personal file was executed or written. All 39 original-client formatter comparisons and 58 chat catalog events pass. Configuration/search/preview/resize model bounds and the color-probe optimization are preserved. Both source ZIPs pass CRC/path checks; 13,757 source files and a 464-row per-archive/add-on inventory are recorded. Static TOC/XML/assets/ZIP checks pass. Standalone luac unavailable; actual Lua 5.1 loading passes. Native rendering, mouse hit testing, raids, server/network delivery, FPS and taint remain unverified in game.

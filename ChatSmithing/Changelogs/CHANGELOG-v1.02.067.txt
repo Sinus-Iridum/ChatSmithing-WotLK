@@ -1,0 +1,4 @@
+ChatSmithing v1.02.067
+
+- Added Find for the active tab with highlighted matches and previous and next
+  controls.

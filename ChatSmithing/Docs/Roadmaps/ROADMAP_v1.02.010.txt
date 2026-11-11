@@ -1,0 +1,11 @@
+ChatSmithing v1.02.010 roadmap notes
+
+Mapped for later builds:
+- Top/header drag-resize, including a fallback handle when header is hidden.
+- Full tab designer: create/delete tabs, per-tab filters, per-tab colors, per-tab width overrides, lockable drag behavior.
+- Full Blizzard chat parity checklist, including AFK/DND tags, class-colored names, channel abbreviations, and server/system-message subfilters.
+- Combat Log parity as a special advanced module, not just normal chat filtering.
+- Fully custom theme editor: frame background, border, text, active/inactive tabs, unread notifications, control-center colors, and drawer colors separately.
+- Profile system inspired by EEN: create, copy, export/import, and apply across characters.
+- TitanPanel / LibDataBroker launcher support.
+- Modular title/header rows with user-added buttons/macros/emote shortcuts and copy-chat viewer.

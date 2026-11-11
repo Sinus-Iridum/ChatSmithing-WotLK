@@ -1,0 +1,24 @@
+ChatSmithing v1.02.068 - Popup and transcript polish
+
+Goal:
+Respond to the first v1.02.067 search/transcript UI test pass without touching color, hyperlinks, WIM, native protected commands, or achievement dedupe.
+
+Implemented:
+- Clamp the Search current tab panel to the screen when the Find header button has been moved near an edge.
+- Increase the search panel height and keep the match/status text inside the panel.
+- Add ESC close support to the custom emote menu through an override binding.
+- Add a small X close button to the custom emote menu.
+- Remove the mouse-enabled full-screen emote catcher so the user can still move the camera/world while the emote menu is open.
+- Make the transcript viewer movable by dragging the frame/header area.
+- Add a transcript Find row with search edit box, Prev, Next, Clear, and match count.
+- Add transcript search navigation that highlights the selected range and scrolls toward it.
+- Add extra bottom padding/scroll range to the transcript editbox so the last line is less likely to clip at the bottom.
+
+Do not touch:
+- color pipeline;
+- normal Blizzard hyperlink delegation;
+- player click behavior;
+- WIM bridge;
+- native editbox/protected command path;
+- achievement dedupe;
+- scroll/read-position system outside the affected popups.

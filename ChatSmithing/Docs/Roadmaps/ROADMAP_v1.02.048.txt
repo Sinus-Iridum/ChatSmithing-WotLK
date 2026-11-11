@@ -1,0 +1,8 @@
+ChatSmithing v1.02.048 notes
+
+Achievement hotfix:
+- Fixes CHAT_MSG_ACHIEVEMENT / CHAT_MSG_GUILD_ACHIEVEMENT messages that reached ChatSmithing as raw localized format strings with %s placeholders.
+- Tries to fill placeholders from the event args before routing the line.
+- Marks achievement AddMessage lines as important direct mirrors, so Blizzard-rendered achievement lines from other chat frames are not filtered out as normal chat.
+
+Native editbox docking from v1.02.040 remains untouched.

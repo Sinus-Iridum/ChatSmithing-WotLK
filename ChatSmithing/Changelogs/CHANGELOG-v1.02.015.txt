@@ -1,0 +1,6 @@
+ChatSmithing v1.02.015
+
+- Added /cs blizzrepair for Blizzard chat layouts already damaged by older
+  experimental hide/restore builds.
+- Changed in this pass:.
+- Made long unbroken spam strings much more aggressive about breaking.

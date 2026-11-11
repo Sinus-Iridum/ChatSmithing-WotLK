@@ -1,0 +1,46 @@
+# ChatSmithing v1.10.006
+
+26 October 2026. Replaces the failed native colored-glyph overlay. In Blizzard's
+editbox, spelling colors now live in the real editbox text, using the client's
+own rich-text renderer. No underline positioning, duplicate glyphs, font-width
+measurements or settings window is involved in the native display.
+
+Completed unknown words color while typing. The word at the insertion point is
+checked after the normal 0.15-second pause. Right-click a colored word for the
+existing suggestions, Ignore or Add to dictionary. Correction level Off keeps
+word replacement manual and does not disable spelling colors. Existing enabled
+writing/inline options work automatically; no check-button step is required.
+
+The reserved spelling color tags are removed at the final native send APIs,
+native history insertion and ChatSmithing sent-history boundary. Item, spell and
+achievement links, textures and escaped pipes are retained. Native GetText,
+SetText, the secure command parser, ChatEdit_SendText and Enter/Escape/Tab scripts
+keep their original functions. The editbox's own GetText intentionally contains
+the display tags; final outgoing/history consumers get the cleaned words.
+
+Cursor byte positions are mapped when adding/removing tags. Native backspace and
+delete orphan resets are cleaned during editing. Display updates avoid mouse and
+keyboard selections, retain native completion state, and clear formatting for
+Tab completion and slash commands. Guarded reentrant SetText does not transform
+spelling into another word. Existing capitalization and opt-in accent/personal
+corrections now read clean native words and caret positions. A rejected formatted
+write restores the complete draft rather than truncating a message.
+
+The working custom ChatSmithing editor retains its existing underline renderer.
+Automatic ownership still yields to an active Misspelled hook. WIM editors are
+excluded; Misspelled and other add-ons are not edited or disabled. All dictionary
+source/resources, licenses, UI assets, profiles and personal settings are kept.
+No new runtime file or TOC entry was introduced. Use /reload to load this build.
+
+The implementation was written independently after inspecting the installed
+Misspelled 1.5.08 behavior and original Interface 30300 FrameXML. Its source was
+not copied into ChatSmithing. The prior overlay tests have been replaced by
+real-draft text-path checks; the failure seen in the screenshot is the acceptance
+problem this build addresses, regardless of prior mock pass counts.
+
+In-game acceptance remains pending. Isolated checks cannot certify actual C
+keyboard/selection behavior, protected command taint or FPS. The native draft,
+right-click and command test steps are in TEST_PLAN.md. No live game message was
+sent during development.
+
+Validation: 832/832 isolated Lua 5.1 checks pass. Retains 795 earlier checks (four native assertions updated), replaces the 15 obsolete overlay cases and adds 37 native text-path regressions. The prior overlay fails the real-editbox color baseline case. All 47 Lua sources load; 43 settings pages construct, six inert historical settings fixtures preserve/initialize and 126889 current personal scalar values preserve. Module checks 12/12, original formatter comparisons 39/39 and event registration 58/58 pass. Original native send/history and secure-parser routines run in the isolated harness. The model native typing probe averages 0.108 ms per edit over 500 edits, creates no native overlay object, rewrites no unchanged display and coalesces 1000 queued checks into 1. This is CPU-model evidence, not in-game rendering, FPS or taint certification. Original archives/Git, language licenses/resources, runtime hashes, TOC/XML and ZIP CRC/hash integrity pass. Standalone luac is unavailable; actual Lua 5.1 source loading passed. Real-client acceptance remains pending.

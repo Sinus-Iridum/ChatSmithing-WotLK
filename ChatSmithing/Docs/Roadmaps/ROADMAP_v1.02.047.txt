@@ -1,0 +1,15 @@
+ChatSmithing v1.02.047 notes
+
+Critical AddMessage diagnostic capture.
+
+Problem:
+- Some addon/system diagnostics look like timestamped normal chat, for example <Titan> Error Registering Plugin...
+- ChatSmithing filtered those as normal player chat and they vanished when Blizzard chat was hidden.
+
+Changed:
+- Added an important-direct-message detector.
+- Critical diagnostics bypass the normal-chat mirror filter.
+- Added important-only AddMessage hooks to all ChatFrame windows to catch addon diagnostics without mirroring combat log spam.
+- Re-runs mirror hook setup on PLAYER_ENTERING_WORLD to catch frames created after initial load.
+
+Native Blizzard editbox docking from v1.02.040 remains untouched.

@@ -1,0 +1,4 @@
+ChatSmithing v1.02.017
+
+- Rebuilt Transcript as a scrollable copy viewer and gave the custom emote menu click
+  priority.

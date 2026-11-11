@@ -1,0 +1,7 @@
+ChatSmithing v1.11.002
+
+- Transcript previews the chat's timestamp, player, item/link-label and message
+  colors.
+- Incoming chat is first displayed after the native handlers finish the same event
+  dispatch.
+- The session class cache is capped at 2,048 names.

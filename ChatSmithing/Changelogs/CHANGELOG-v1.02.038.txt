@@ -1,0 +1,4 @@
+ChatSmithing v1.02.038
+
+- Docked Blizzard's edit box when it opens or gets focus and kept keyboard ownership
+  with Blizzard in native mode.

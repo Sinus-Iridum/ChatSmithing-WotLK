@@ -1,0 +1,8 @@
+ChatSmithing v1.05.000
+
+- Quiet opposing-faction main-language Say/Yell in sanctuaries, following STFU's
+  purpose.
+- Normalized duplicate suppression and an original local trainable junk classifier.
+- Named timed-message schedules with a deliberate session Start/Stop, interval,
+  destination, send limit, optional immediate start, joined-channel resolution and
+  {player}/{zone}/{invite} tokens.

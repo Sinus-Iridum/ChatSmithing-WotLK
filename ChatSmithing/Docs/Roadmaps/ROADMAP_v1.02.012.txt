@@ -1,0 +1,13 @@
+ChatSmithing v1.02.012 notes
+
+- Added click reliability work for player names by enabling the chat display for mouse interaction and using native player hyperlinks.
+- Improved Control Center scrollbars with a stronger visible thumb marker.
+- Re-spaced Control Center Appearance rows to reduce overlap while the full UI rebuild is pending.
+- Improved custom-channel separator wording and presentation.
+- Added stronger duplicate protection for messages that arrive both as chat events and as DEFAULT_CHAT_FRAME:AddMessage output.
+- Added delayed message refresh scheduling to reduce the blank-chat redraw bug after UI config changes.
+
+Mapped but not fully implemented yet:
+- True full custom emote/voice/macro popup: the default Blizzard menu can be opened, but its entries are not reliably fetchable as clean data on WotLK. A ChatSmithing-native menu should use our own curated emote/voice/macro registry instead of pretending we can dynamically harvest the Blizzard menu.
+- Full Prat-level class-color cache.
+- Full Control Center redesign after feature parity stabilizes.

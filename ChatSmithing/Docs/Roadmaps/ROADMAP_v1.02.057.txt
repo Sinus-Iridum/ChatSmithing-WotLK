@@ -1,0 +1,22 @@
+ChatSmithing v1.02.057 notes
+
+Quiet color diagnostics.
+
+Problem:
+- /cs colordebug last printed diagnostic lines through ChatSmithing normal notices.
+- Those notices were mirrored back into ChatSmithing, then captured by the color debug logger again.
+- Result: debug output polluted both chat frames and obscured the actual tested line.
+
+Fix:
+- Added DiagnosticPrint, a guarded default-chat-only diagnostic output path.
+- /cs colordebug last and /cs colorlast now use DiagnosticPrint instead of normal ChatSmithing notices.
+- Color debug now filters its own diagnostic lines if they somehow pass through AddMessage.
+- CaptureBlizzardLine also ignores ChatSmithing debug lines.
+
+Result from your screenshot:
+- The tested server line reached ChatSmithing as CS_MIRROR/source=addmessage.
+- The visible problem in v1.02.056 was mostly the debug tool polluting its own evidence.
+
+Protected landmarks:
+- Native Blizzard editbox docking untouched.
+- AddMessage/inline body color reconciliation kept.

@@ -1,0 +1,8 @@
+ChatSmithing v1.02.017 notes
+
+- Rebuilt Transcript viewer around a clipped ScrollFrame/EditBox pair so text cannot spill through the frame.
+- Added Select All and Clear buttons to Transcript.
+- Converted config glyph selector from letters to numbers and replaced the old D/E/J style shapes with new bracket/cross/orbit variants.
+- ChatSmithing's custom emote menu now has priority; Blizzard fallback is Shift-click or /cs blizzemote.
+
+Known unresolved: player-name class coloring and player-name click/right-click are still not reliable in the current ScrollingMessageFrame renderer. This likely needs a renderer/template investigation, not another glyph-level patch.

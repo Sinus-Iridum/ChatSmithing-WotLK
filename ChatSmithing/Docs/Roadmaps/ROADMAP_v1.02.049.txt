@@ -1,0 +1,8 @@
+ChatSmithing v1.02.049 notes
+
+Achievement hotfix follow-up:
+- Suppresses raw achievement format lines that still contain %s.
+- Keeps the fully rendered Blizzard/AddMessage achievement line instead.
+- Adds achievement dedupe keyed by achievement bracket/title so event and AddMessage paths do not double-print the same achievement.
+
+Native editbox docking remains untouched.

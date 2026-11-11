@@ -1,0 +1,4 @@
+ChatSmithing v1.02.030
+
+- Fixed channel-link clicks and stale new-message indicators.
+- Added a Blizzard input handoff for protected commands.

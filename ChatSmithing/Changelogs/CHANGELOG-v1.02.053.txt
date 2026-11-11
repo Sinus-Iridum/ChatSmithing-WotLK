@@ -1,0 +1,4 @@
+ChatSmithing v1.02.053
+
+- Fixed achievement duplicate detection so different achievements earned by one player
+  remain visible.

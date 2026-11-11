@@ -1,0 +1,6 @@
+ChatSmithing v1.01.001
+
+- Increased the Control Center's safe minimum height.
+- Compacted the Window page's Exact Geometry section so buttons do not overflow below
+  the panel.
+- Shortened one description line to avoid clipping in the current WotLK bootstrap UI.

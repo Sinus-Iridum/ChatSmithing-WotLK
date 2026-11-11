@@ -1,0 +1,25 @@
+# ChatSmithing v1.10.008 — native spelling-menu click fix
+
+Right-clicking a red word in Blizzard's editbox now uses the text cursor resolved
+by Blizzard itself to select the misspelled word. Removed ChatSmithing's duplicate
+native rectangle/font measurement, which could reject a click already delivered
+to the editbox. The custom ChatSmithing editor retains its own pointer hit testing.
+
+The user verified this exact native lookup replacement in the running client on
+27 October 2026 and supplied a screenshot of the suggestions menu. The native
+mouse event arrived, one unknown word existed, but the previous lookup returned
+nil. The replacement made the menu appear immediately without reloading.
+
+The existing suggestion list, replacement, Ignore and Add to dictionary actions
+are retained. Native word colors, outgoing/history cleanup, automatic correction,
+capitalization, Prat mouse-hook recovery, protected command handling, profiles and
+all dictionary resources remain unchanged. No third-party source was copied.
+
+After installing, use /reload once to load the permanent fix and clear the
+temporary click-diagnostic hooks used during this investigation. No new Lua/XML
+source or TOC entry was added. No settings reset or new feature switch is needed.
+
+The installed-file reload is distinct from the user-confirmed live replacement.
+Only the native menu opening is claimed as confirmed in-game; broader tests are
+isolated Lua 5.1 checks and source/package verification.
+

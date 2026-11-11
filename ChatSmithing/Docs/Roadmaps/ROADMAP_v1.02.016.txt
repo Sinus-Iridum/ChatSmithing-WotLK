@@ -1,0 +1,14 @@
+ChatSmithing v1.02.016 notes
+
+- Input channel popup and Control Center scrollbar thumb now re-theme with the active theme.
+- Custom numbered channels header in the input selector no longer has a button border/backdrop.
+- /cs blizzrepair now only touches ChatFrame1 and uses pcall for SetUserPlaced to avoid Combat Log/ChatFrame2 errors.
+- Mirrored DEFAULT_CHAT_FRAME:AddMessage lines preserve their RGB color when possible.
+- Mirror duplicate filtering window is shortened so manually repeated addon messages are not treated as duplicates.
+- Added sent-message history foundation: header H button, /cs sent, /cs sentcount 1-30, /cs senthistory on|off.
+- Added Transcript foundation: /cs transcript and /cs transcript on|off. It opens selectable text; users copy manually with Ctrl+C.
+- Added five extra compact config glyph styles, bringing it to ten compact drawn styles.
+
+Still open:
+- Player name clicking/class coloring remains unresolved and likely needs a different message renderer or a Blizzard-like ChatFrame template instead of plain ScrollingMessageFrame.
+- Full CopyQ-like clipboard cannot access the OS clipboard from WotLK Lua; it can only maintain selectable in-game text.

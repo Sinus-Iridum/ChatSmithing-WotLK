@@ -1,0 +1,20 @@
+ChatSmithing v1.02.071 - Filters Manager UI
+
+Purpose:
+Replace the prototype Watch Filters block with a proper manager page.
+
+Implemented:
+- Dedicated Control Center Filters page.
+- Quick Watch input.
+- Selectable filter list.
+- Rule editor for name and match text.
+- Per-rule enable/disable, case sensitivity, marker, sound, and tab-alert toggles.
+- Category scope buttons: All, Say, Yell, Guild, Party, Raid, Whisper, Channel, System, Loot, Emote.
+- Global engine/marker/sound/tab-alert controls moved into the Filters page.
+
+Not implemented yet:
+- Outbound filters.
+- Blocking/rewrite/forwarding.
+- Lua-pattern mode.
+- Sound selector.
+- Full UI revamp; this is a structural manager pass, not the final Interface Reforge.

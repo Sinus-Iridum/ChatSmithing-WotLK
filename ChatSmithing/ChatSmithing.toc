@@ -1,0 +1,64 @@
+## X-GitHub-Repository: https://github.com/Sinus-Iridum/ChatSmithing-WotLK
+## X-GitHub: https://github.com/Sinus-Iridum
+## X-Maintainer: Sinus_Iridum
+## Interface: 30300
+## Title: ChatSmithing
+## Notes: A custom chat workspace for WotLK 3.3.5a with searchable settings, profiles, detailed tabs and routes, floating/tiled panes, writing assistance, Copy Stack, configurable formatting, filters, panels, header shortcuts, native color capture and WIM-aware whispers.
+## Author: Sinus_Iridum
+## Version: 1.18.007
+## SavedVariables: ChatSmithingDB
+## X-ChatSmithingBuild: WotLK 3.3.5a v1.18.007
+## X-WotLK-Safe: true
+ChatSmithing.lua
+Modules\Data.lua
+Modules\Writing.lua
+Languages\DefaultLanguages\enUS.lua
+Languages\DefaultLanguages\ptBR.lua
+Languages\CustomLanguages\Load.xml
+Modules\Chat.lua
+Modules\Workspace.lua
+Modules\Theme.lua
+Modules\Controls.lua
+Modules\Compatibility.lua
+Modules\Client.lua
+Modules\Journal.lua
+Modules\Options.lua
+Modules\Wishes.lua
+Modules\Emotes.lua
+Modules\Combat.lua
+Modules\Media.lua
+Modules\ConfigCatalog.lua
+Modules\ConfigWidgets.lua
+Modules\Config.lua
+Modules\ConfigEditors.lua
+Modules\Presentation.lua
+Modules\Workflow.lua
+Modules\Social.lua
+Modules\NativeSettings.lua
+Modules\ConfigPlus.lua
+Modules\Toolbox.lua
+Modules\ConfigTools.lua
+Modules\PratImport.lua
+Modules\Interop.lua
+Modules\PratOptions.lua
+Modules\Evolution.lua
+Modules\Containers.lua
+Modules\ViewStyles.lua
+Modules\InputPlus.lua
+Modules\Lexicon.lua
+Languages\Lexicons\enUS.lua
+Languages\Lexicons\ptBR.lua
+Modules\Identity.lua
+Modules\FormattingPlus.lua
+Modules\RuleOutputs.lua
+Modules\NativeMemory.lua
+Modules\CombatEngine.lua
+Modules\InteropPlus.lua
+Modules\ImportEvolution.lua
+Modules\InlineWriting.lua
+Modules\NPCDialogue.lua
+Modules\TabAttention.lua
+Modules\Minimize.lua
+Modules\Bookmarks.lua
+Modules\Validation.lua
+Bindings.xml

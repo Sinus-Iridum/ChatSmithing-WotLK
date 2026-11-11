@@ -1,0 +1,28 @@
+ChatSmithing v1.02.060 - color revert and probe safety
+
+Goal
+----
+Recover from the rejected v1.02.059 neutral gray guard by using v1.02.057 as the safe pillar, then reintroducing only a guarded version of the v1.02.058 rendered FontString probe.
+
+Key decisions
+-------------
+- Do not use v1.02.059 as the pillar.
+- Treat neutral gray RGB as unsafe source color.
+- Let explicit body markup win before AddMessage RGB.
+- Keep the rendered probe only for safe, non-gray visible colors.
+- Do not hardcode private-server broadcast phrases.
+- Preserve quiet /cs colordebug behavior.
+
+First tests
+-----------
+- /cs colordebug on
+- /cs renderprobe on
+- /cs colordebug last 20
+- /cs colorlast
+- ButtonForge addon messages
+- Away/no-longer-away/inactivity messages
+- You are not in a guild
+- Donate/Create groups/Realm time server messages
+- Achievement and item links
+- WIM whisper bridge
+- /tar, /target, /assist, /focus in native input path

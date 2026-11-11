@@ -1,0 +1,4 @@
+ChatSmithing v1.02.050
+
+- Filtered raw achievement templates from every capture route before duplicate
+  detection.

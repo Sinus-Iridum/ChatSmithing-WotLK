@@ -1,0 +1,4 @@
+ChatSmithing v1.02.004
+
+- Added custom, Blizzard, and automatic input modes, a channel selector, and timestamp
+  and color controls.
