@@ -113,6 +113,7 @@ end
 function CS:RefreshForgePane(pane, incoming)
     if not incoming and self._csHyperlinkTooltipOwner==pane.chat and self._csHyperlinkTooltipLink then self:ScheduleMessageRefresh(); return end
     local cfg = pane.cfg; local list = self.messages[cfg.tab] or {}
+    pane.chat._csTabId = cfg.tab
     local query = F.Lower(F.Trim(cfg.search or ""))
     local function matches(record) return (not CS.IsForgeRecordVisible or CS:IsForgeRecordVisible(cfg.tab,record)) and (query == "" or F.Lower(F.Plain(type(record) == "table" and record.text or record)):find(query, 1, true)) end
     local offset = pane.chat.GetCurrentScroll and pane.chat:GetCurrentScroll() or 0
@@ -122,12 +123,12 @@ function CS:RefreshForgePane(pane, incoming)
     pane.title:SetText(cfg.name .. " / " .. tostring(self.tabNames[cfg.tab] or cfg.tab or "No tab"))
     if incoming and matches(incoming) then
         local r, g, b = self:GetLineRenderRGB(incoming)
-        pane.chat:AddMessage(self:GetRenderableLine(incoming,cfg.tab), r or 1, g or 1, b or 1)
+        self:PaintChatMessage(pane.chat, incoming, self:GetRenderableLine(incoming,cfg.tab), r, g, b)
         if offset > 0 and pane.chat.SetScrollOffset then pane.chat:SetScrollOffset(offset + 1); pane.pending = (pane.pending or 0) + 1 end
     elseif not incoming then
         pane.chat:Clear()
         for _, record in ipairs(list) do
-            if matches(record) then local r, g, b = self:GetLineRenderRGB(record); pane.chat:AddMessage(self:GetRenderableLine(record,cfg.tab), r or 1, g or 1, b or 1) end
+            if matches(record) then local r, g, b = self:GetLineRenderRGB(record); self:PaintChatMessage(pane.chat, record, self:GetRenderableLine(record,cfg.tab), r, g, b) end
         end
         if offset > 0 and pane.chat.SetScrollOffset then pane.chat:SetScrollOffset(offset) else pane.chat:ScrollToBottom() end
     end
@@ -466,6 +467,7 @@ function CS:ShowTabMenu(tabId,anchor)
     local choices={
         {label="Select tab",value="select"},{label="Tab settings & routing",value="settings"},{label="Duplicate tab",value="duplicate"},
         {label="Open in another pane",value="pane"},{label="Copy transcript",value="copy"},
+        {label="Block a recent message...",value="block-message"},
         {label="Move earlier",value="earlier"},{label="Move later",value="later"},{label="Hide tab",value="hide"},
         {label="Clear tab",value="clear"},
     }
@@ -476,6 +478,7 @@ function CS:ShowTabMenu(tabId,anchor)
         elseif action=="duplicate" then CS:DuplicateForgeTab(tabId,"")
         elseif action=="pane" then CS:CreateForgePane(tabId)
         elseif action=="copy" then CS:CopyForgeTab(tabId)
+        elseif action=="block-message" then CS:ShowRecentBlockMessages(tabId,anchor or self.mainWindow.tabDock)
         elseif action=="earlier" then CS:MoveTab(tabId,-1)
         elseif action=="later" then CS:MoveTab(tabId,1)
         elseif action=="hide" then CS:ToggleTabShown(tabId)

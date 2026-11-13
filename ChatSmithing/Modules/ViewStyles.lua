@@ -111,7 +111,7 @@ function CS:RenderEvolutionAllEvents(chat,id,query,incoming)
  if not incoming and self._csHyperlinkTooltipOwner==chat and self._csHyperlinkTooltipLink then self:ScheduleMessageRefresh();return end
  local old=self.evolutionRenderView;self.evolutionRenderView=id;local offset=chat.GetCurrentScroll and chat:GetCurrentScroll() or 0
  local tab=id=="main" and self.frameDB.activeTab or self.forgePanes and self.forgePanes[id] and self.forgePanes[id].cfg.tab
- local function paint(rec) if self:IsChatRecordAfterClear(tab,rec) and (F.Trim(query)=="" or F.Lower(F.Plain(rec.text)):find(F.Lower(query),1,true)) then local r,g,b=self:GetLineRenderRGB(rec);chat:AddMessage(self:GetRenderableLine(rec),r or 1,g or 1,b or 1);return true end end
+ local function paint(rec) if self:IsChatRecordAfterClear(tab,rec) and (F.Trim(query)=="" or F.Lower(F.Plain(rec.text)):find(F.Lower(query),1,true)) then local r,g,b=self:GetLineRenderRGB(rec);self:PaintChatMessage(chat,rec,self:GetRenderableLine(rec),r,g,b);return true end end
  if incoming then if paint(incoming) and offset>0 and chat.SetScrollOffset then chat:SetScrollOffset(offset+1) end
  else
   chat:Clear();for _,rec in ipairs(self:EvolutionAllEventList()) do paint(rec) end

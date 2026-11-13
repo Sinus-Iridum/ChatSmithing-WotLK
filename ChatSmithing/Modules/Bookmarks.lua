@@ -138,7 +138,7 @@ function CS:RefreshBookmarks()
  if not selected then selected=matches[1];self.bookmarkSelection=selected and selected.id end
  f.list:SetItems(items,self.bookmarkSelection,function(item) self:SaveBookmarkDraft();self.bookmarkSelection=item.value;self:RefreshBookmarks() end)
  f.loading=true;f.selected=selected and selected.id;f.preview:Clear()
- if selected then f.preview:AddMessage(selected.text);f.meta:SetText(selected.tab.." / "..selected.character.." / "..date("%Y-%m-%d %H:%M",selected.savedAt));f.note:SetText(selected.note)
+ if selected then self:PaintChatMessage(f.preview,selected,selected.text);f.meta:SetText(selected.tab.." / "..selected.character.." / "..date("%Y-%m-%d %H:%M",selected.savedAt));f.note:SetText(selected.note)
  else f.meta:SetText("Select a bookmark, or add a message from the current chat tab.");f.note:SetText("") end
  f.loading=nil;local capacity=config(self).capacity;f.status:SetText(tostring(#matches).." matching / "..#self:GetBookmarks().entries.." saved; "..(capacity==0 and "unlimited" or ("optional limit "..capacity)));f.characters.text:SetText(f.allCharacters and "All characters" or "This character")
  self:ApplyBackdrop(f,self:GetTheme().bg,self:GetTheme().border)

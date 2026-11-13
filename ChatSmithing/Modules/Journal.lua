@@ -283,7 +283,7 @@ function CS:RefreshForgeJournal()
     for i=math.max(1,last-199),last do
         local entry=entries[i]
         local rgb=entry.nativeBaseRGB or entry.rgb or {r=1,g=1,b=1}
-        f.chat:AddMessage(self:FormatURLLinks(entry.text),rgb.r or 1,rgb.g or 1,rgb.b or 1)
+        self:PaintChatMessage(f.chat,entry,self:FormatURLLinks(entry.text),rgb.r,rgb.g,rgb.b)
     end
     if not f.follow and offset>0 and f.chat.SetScrollOffset then f.chat:SetScrollOffset(offset) else f.chat:ScrollToBottom() end
     f.status:SetText(tostring(journal and journal.count or 0).." stored"..(not self.forge.journal.enabled and " / Recording off" or self.journalPaused and " / Paused" or " / Recording"))

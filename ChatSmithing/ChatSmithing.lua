@@ -5,7 +5,7 @@ ChatSmithing = ChatSmithing or {}
 local CS = ChatSmithing
 
 CS.name = "ChatSmithing"
-CS.version = "1.18.008"
+CS.version = "1.18.009"
 CS.build = "WotLK 3.3.5a v" .. CS.version
 CS.initialized = false
 CS.loaded = false
@@ -723,17 +723,6 @@ local function CS_LinkKind(link)
     return "standard"
 end
 
-local function CS_LinkPlainDisplay(text, fallback)
-    text = tostring(text or fallback or "")
-    if text == "" then return "" end
-    local clean = CS_StripChatCodes(text)
-    clean = string.gsub(clean, "^%[", "")
-    clean = string.gsub(clean, "%]$", "")
-    clean = CS_Trim(clean)
-    if clean ~= "" then return clean end
-    return tostring(fallback or "")
-end
-
 local function CS_RGBDebugString(rgb, r, g, b)
     if type(rgb) == "table" and rgb.r and rgb.g and rgb.b then
         return string.format("%.2f/%.2f/%.2f", tonumber(rgb.r) or 0, tonumber(rgb.g) or 0, tonumber(rgb.b) or 0)
@@ -1079,14 +1068,19 @@ local function CS_LabelKey(display)
     return aliases[display] or display
 end
 
-local function CS_LabelText(display)
+local function CS_LabelText(display, channelName, channelNumber)
     display = tostring(display or "")
     local overrides = CS.frameDB and CS.frameDB.channelLabelOverrides
     if type(overrides) == "table" then
         local v = overrides[CS_LabelKey(display)]
+        if v == nil and channelName then
+            v = overrides[CS_LabelKey(channelName)] or overrides[CS_LabelKey(channelName:gsub("%s%-%s.*$", ""))]
+        end
         if v ~= nil then return tostring(v) end
     end
-    if not (CS.frameDB and CS.frameDB.channelNameMode == "short") then return display end
+    local mode = CS.frameDB and CS.frameDB.channelNameMode
+    if mode == "number" and channelNumber then return channelNumber end
+    if mode ~= "short" then return display end
     if CS.GetShortChannelLabel then return CS:GetShortChannelLabel(display) end
     local map = {
         ["Say"] = "S", ["Yell"] = "Y", ["Emote"] = "E", ["Guild"] = "G", ["Officer"] = "O",
@@ -1098,16 +1092,17 @@ local function CS_LabelText(display)
     return map[display] or display
 end
 
-local function CS_TagText(display)
-    display = CS_LabelText(display)
+local function CS_TagText(display, channelName, channelNumber)
+    display = CS_LabelText(display, channelName, channelNumber)
     if display == "" then return "" end
     if CS.frameDB and CS.frameDB.channelNameBrackets == false then return display end
     local left, right = CS_BracketPair()
     return left .. display .. right
 end
 
-local function CS_LinkDisplay(linkType, target, display, color)
-    display = CS_TagText(display)
+local function CS_LinkDisplay(linkType, target, display, color, channelName, channelNumber)
+    display = CS_TagText(display, channelName, channelNumber)
+    if display == "" then return "" end
     if tostring(linkType or "") == "cschan" then
         local shown = display
         if CS_UseEventColors() then shown = tostring(color or "|cffffffff") .. display .. "|r" end
@@ -1155,6 +1150,10 @@ function CS:RememberAuthorGUID(author, guid)
     return localizedClass, englishClass, localizedRace, englishRace, sex, name, realm
 end
 
+local function CS_PlayerLinkOpen(name)
+    return "|Hplayer:" .. name .. ":0:CHATSMITHING:" .. name .. "|h"
+end
+
 local function CS_PlayerLink(name, displayName, color, context)
     local clean = CS_CleanPlayerName(name)
     if clean == "" then return tostring(displayName or "") end
@@ -1166,9 +1165,8 @@ local function CS_PlayerLink(name, displayName, color, context)
     local left, right = CS_BracketPair()
     if CS.ForgePlayerBrackets then local l,r=CS:ForgePlayerBrackets(); if l then left,right=l,r end end
     if not bracketed then left, right = "", "" end
-    if not CS_UseEventColors() then
-        return left .. shown .. right
-    end
+    local link = CS_PlayerLinkOpen(clean)
+    if not CS_UseEventColors() then return link .. left .. CS_StripChatCodes(shown) .. right .. "|h" end
     local c = tostring(color or "|cffffffff")
     local visual
     if bracketed and (left ~= "" or right ~= "") then
@@ -1181,7 +1179,7 @@ local function CS_PlayerLink(name, displayName, color, context)
         visual = c .. shown .. "|r"
     end
     -- Keep the working WotLK-native player hyperlink shape.
-    return "|Hplayer:" .. clean .. ":0:CHATSMITHING:" .. clean .. "|h" .. visual .. "|h"
+    return link .. visual .. "|h"
 end
 
 function CS:FormatPlayerNameExample(context)
@@ -1327,6 +1325,10 @@ local function CS_FormatEvent(event, message, author, channelString, flags, guid
     if flags == "DND" then flagText = " |cff999999<DND>|r" end
     local linkedWho = CS_PlayerLink(who, who, nameColor) .. flagText
     local plainWho = who .. flagText
+    if plain and who ~= "" then
+        local clean = CS_CleanPlayerName(who)
+        if clean ~= "" then plainWho = CS_PlayerLinkOpen(clean) .. who .. "|h" .. flagText end
+    end
     if CS_IsAchievementEvent(event) then
         -- Keep the known event's yellow body even if a title contains an emote
         -- word. Explicit/native colors still enter through the normal metadata.
@@ -1396,11 +1398,19 @@ local function CS_FormatEvent(event, message, author, channelString, flags, guid
     local playerColon = CS.ForgePlayerColon and CS:ForgePlayerColon() or ":"
     if event == "CHAT_MSG_CHANNEL" then
         local rawChannel = tostring(channelString or "Channel")
-        local channelId = string.match(rawChannel, "^(%d+)%.")
-        local channel = string.gsub(rawChannel, "^%d+%.%s*", "")
-        if CS.forge and CS.forge.formats.showChannelNumber and channelId then channel = channelId .. ". " .. channel end
+        local channelId, name = string.match(rawChannel, "^(%d+)%.%s*(.+)$")
+        name = name or rawChannel
+        local id = tonumber(meta and meta.clientArgs and meta.clientArgs[8])
+        if not channelId and id and id > 0 then channelId = tostring(id) end
+        local channel = name
+        if CS.forge and CS.forge.formats.showChannelNumber and channelId then channel = channelId .. ". " .. name end
         local target = channelId and ("CHANNEL:" .. tostring(channelId)) or "CHANNEL"
-        local tag = CS_LinkDisplay("cschan", target, channel, color)
+        local tag = CS_LinkDisplay("cschan", target, channel, color, name, channelId)
+        if who == "" then
+            local header = tag == "" and "" or tag .. " "
+            local paint = metaHex or string.match(msg, "^|cff%x%x%x%x%x%x") or bodyColor
+            return prefix .. header .. (plain and msg or paint .. msg .. "|r")
+        end
         if plain then return prefix .. tag .. channelGap .. plainWho .. playerColon .. " " .. msg end
         if full then return prefix .. tag .. channelGap .. linkedWho .. playerColon .. " " .. bodyColor .. msg .. "|r" end
         return prefix .. tag .. channelGap .. linkedWho .. playerColon .. "|r " .. bodyColor .. msg .. "|r"
@@ -1724,6 +1734,51 @@ function CS:GetRenderableLine(line)
         end
     end
     return text
+end
+
+function CS:PrepareChatPlayerLinks(text, record)
+    if not text:find("|Hplayer:", 1, true) then return text end
+    local sender = type(record) == "table" and record.messageId and CS_CleanPlayerName(record.author)
+    return (text:gsub("()(|Hplayer:[^|]+|h)(.-)|h", function(start, open, label)
+        local preceding = start - 1
+        while preceding > 0 and text:sub(preceding, preceding) == "|" do preceding = preceding - 1 end
+        if (start - 1 - preceding) % 2 == 1 then return open .. label .. "|h" end
+        if sender and open:match("^|Hplayer:([^:|]+)") == sender then
+            open = open:sub(1, -3) .. ":csmsg:" .. record.messageId .. "|h"
+            sender = nil
+        end
+        if not label:find("|", 1, true) then return open .. label .. "|h" end
+        local out, pos = {}, 1
+        local function addText(last)
+            local run = label:sub(pos, last)
+            if run:match("%S") then run = open .. run .. "|h" end
+            out[#out + 1] = run
+        end
+        while pos <= #label do
+            local a = label:find("|", pos, true)
+            if not a then break end
+            local token = label:sub(a, a + 1)
+            local last
+            if token == "|T" then
+                local close = label:find("|t", a + 2, true)
+                if close then last = close + 1 end
+            elseif token == "|r" then last = a + 1
+            elseif label:sub(a, a + 9):match("^|c%x%x%x%x%x%x%x%x$") then last = a + 9 end
+            if not last then return open .. label .. "|h" end
+            addText(a - 1)
+            -- Give the icon and each colored text run separate click regions.
+            local markup = label:sub(a, last)
+            out[#out + 1] = token == "|T" and open .. markup .. "|h" or markup
+            pos = last + 1
+        end
+        addText(#label)
+        return table.concat(out)
+    end))
+end
+
+function CS:PaintChatMessage(chat, record, line, r, g, b)
+    if type(record) ~= "table" or not record.diagnostic then line = self:PrepareChatPlayerLinks(line, record) end
+    chat:AddMessage(line, r or 1, g or 1, b or 1)
 end
 
 function CS:GetLineRenderRGB(line)
@@ -2112,6 +2167,7 @@ function CS:RouteMessage(event, message, author, channelString, flags, guid, met
     -- Retained lines keep their own resolved class after the session cache evicts a name.
     record.authorClass = self.classCache and self.classCache[string.lower(string.gsub(CS_CleanPlayerName(author), "%-.+", ""))]
     record.clientArgs = meta.clientArgs; record.language = meta.language; record.originalRawText = meta.originalRawText
+    if event == "CHAT_MSG_CHANNEL" and (author or "") == "" then self.lastChannelAnnouncementAt = record.createdAt end
     -- Keep a bounded occurrence for native mirror matching, but muted NPC lines
     -- never reach chat history, archives, rule sounds or unread notifications.
     if self.EvaluateNPCDialogue and self:EvaluateNPCDialogue(record) then
@@ -2200,6 +2256,39 @@ local function CS_RecordMirrorKeys(record)
         record._mirrorTextSource=record.text; record._mirrorTextKey=CS_MirrorCompareKey(record.text)
     end
     return record._mirrorRawKey,record._mirrorTextKey
+end
+
+local function CS_MirroredChannelBody(text)
+    local _, body = CS_SplitLeadingTimestampVisual(text)
+    -- Native chat and Prat may print the same channel notice with different labels.
+    body = body:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+    local number, message = body:match("^%s*|Hchannel:channel:(%d+)|h.-|h%s*:?[ \t]*(.*)$")
+    if number then return number, CS_MirrorCompareKey(message) end
+end
+
+function CS:FindMirroredChannelAnnouncement(text)
+    local last = self.lastChannelAnnouncementAt
+    if not last then return end
+    local now = GetTime and GetTime() or 0
+    local window = tonumber(self.frameDB and self.frameDB.mirrorDedupeWindow) or 0.75
+    if now - last > window then return end
+    if not text:find("|Hchannel:channel:", 1, true) then return end
+    local number, body = CS_MirroredChannelBody(text)
+    if not number or body == "" then return end
+    local prior
+    for _, record in ipairs(self.recentColorRecords or {}) do
+        if record.event == "CHAT_MSG_CHANNEL" and (record.author or "") == ""
+            and now - (record.createdAt or 0) <= window then
+            local channel = tostring(record.channelString or ""):match("^(%d+)%.")
+            if not channel and record.clientArgs and tonumber(record.clientArgs[8]) then channel = tostring(record.clientArgs[8]) end
+            local raw = CS_RecordMirrorKeys(record)
+            if channel == number and raw == body then
+                if not record._capturedVisual then return record end
+                prior = record
+            end
+        end
+    end
+    return prior
 end
 
 local function CS_ReplacePlainLiteral(text, needle, replacement)
@@ -2375,6 +2464,25 @@ function CS:CaptureBlizzardLine(text, r, g, b, importantOnly, sourceFrame)
         hex = CS_ExtractBodyHex(text)
         if not CS_IsSafeSourceHex(hex) then hex = nil end
         if hex then rgb = CS_RGBFromHexRecord(hex) end
+    end
+    local announcement = self:FindMirroredChannelAnnouncement(text)
+    if announcement then
+        local first = not announcement._capturedVisual
+        announcement._capturedVisual = true
+        if first and hex and not announcement.filterBlocked and not announcement.rewritten and CS_UseEventColors() then
+            self:ApplySourceColorToRecord(announcement, hex, rgb, "addmessage-reconcile")
+            local prefix = CS_SplitLeadingTimestampVisual(announcement.text)
+            announcement.text = CS_FormatEvent(announcement.event, announcement.rawText, announcement.author,
+                announcement.channelString, announcement.flags, announcement.guid,
+                {renderHex = hex, clientArgs = announcement.clientArgs, timestampPrefix = prefix})
+            announcement.nativeRGBHex = CS_IsUsableAddMessageRGB(r, g, b) and CS_HexFromRGB(r, g, b) or nil
+            if announcement._filteredCopy then
+                local copy = announcement._filteredCopy
+                copy.text, copy.addMessageHex, copy.renderHex, copy.rgb = announcement.text, hex, hex, rgb
+            end
+            self:ScheduleMessageRefresh()
+        end
+        return announcement
     end
     local matched = self:FindCapturedEventRecord(text)
     if matched then
@@ -4046,7 +4154,7 @@ function CS:AppendActiveLinePreserveScroll(item)
     renderLine = self:ApplyFilterLineMarker(renderLine, item)
     renderLine = self:ApplySearchLineMarker(renderLine, table.getn(list))
     local r, g, b = self:GetLineRenderRGB(item)
-    chat:AddMessage(CS_SoftenLongRuns(renderLine), r or 1, g or 1, b or 1)
+    self:PaintChatMessage(chat, item, CS_SoftenLongRuns(renderLine), r, g, b)
     if oldOffset and oldOffset > 0 then
         local targetOffset = oldOffset + 1
         self:SetChatScrollOffset(targetOffset)
@@ -4105,7 +4213,7 @@ function CS:RefreshMessages(forceBottom)
         line = self:ApplyFilterLineMarker(line, item)
         line = self:ApplySearchLineMarker(line, i)
         local r, g, b = self:GetLineRenderRGB(item)
-        frame.chat:AddMessage(CS_SoftenLongRuns(line), r or 1, g or 1, b or 1)
+        self:PaintChatMessage(frame.chat, item, CS_SoftenLongRuns(line), r, g, b)
         end
     end
     if shouldBottom then
@@ -4382,15 +4490,14 @@ function CS:HandleChatHyperlink(link, text, button, owner)
     if player then
         player = string.gsub(tostring(player), "^%s+", "")
         player = string.gsub(player, "%s+$", "")
-        local insertText = CS_LinkPlainDisplay(text, player)
-        if insertText == "" then insertText = player end
-
-        -- Shift-click player names should insert the visible name into the active editbox, not
-        -- force a whisper and not wipe existing text.
+        local messageID = button == "RightButton" and IsControlKeyDown and IsControlKeyDown()
+            and tonumber(link:match(":csmsg:(%d+)$"))
+        if messageID and self:ShowChatMessageActions(owner, messageID, player) then return end
+        -- All pieces of a decorated name insert the same player name.
         if IsModifiedClick and IsModifiedClick("CHATLINK") then
-            local ok, dest = self:InsertChatLinkText(insertText)
+            local ok, dest = self:InsertChatLinkText(player)
             if ok then
-                self:RememberLinkDebug("shift-insert", link, insertText, dest)
+                self:RememberLinkDebug("shift-insert", link, player, dest)
                 return
             end
         end
@@ -5414,13 +5521,24 @@ function CS:GetNativePrefixInset(edit)
     local header = edit and edit.header or (name and _G[name .. "Header"])
     if header then
         if (header.IsShown and not header:IsShown()) or (header.GetAlpha and header:GetAlpha() == 0) then return 6 end
-        local width = header.GetStringWidth and header:GetStringWidth() or (header.GetWidth and header:GetWidth())
-        if width then
-            local headerScale = header.GetEffectiveScale and header:GetEffectiveScale() or 1
-            local editScale = edit.GetEffectiveScale and edit:GetEffectiveScale() or 1
-            -- Same 15px lead-in as Blizzard, measured in the editbox's scale.
-            return math.ceil(15 + width * headerScale / math.max(0.01, editScale))
+        local width = header.GetStringWidth and header:GetStringWidth()
+        if width and width > 0 then
+            local editScale = math.max(0.01, edit.GetEffectiveScale and edit:GetEffectiveScale() or 1)
+            local headerScale = header.GetEffectiveScale and header:GetEffectiveScale() or editScale
+            local headerLeft = header.GetLeft and header:GetLeft()
+            local editLeft = edit.GetLeft and edit:GetLeft()
+            if headerLeft and editLeft and header.GetJustifyH then
+                local boxWidth = header.GetWidth and header:GetWidth() or width
+                local justify = header:GetJustifyH()
+                local offset = math.max(0, boxWidth - width)
+                if justify == "CENTER" then offset = offset / 2
+                elseif justify ~= "RIGHT" then offset = 0 end
+                local right = (headerLeft + offset + width) * headerScale / editScale - editLeft
+                if right > 0 then return math.ceil(right + 4) end
+            end
+            return math.ceil(15 + width * headerScale / editScale)
         end
+        if header.GetText and CS_Trim(header:GetText()) == "" then return 6 end
     end
     -- Until the header exists, retain Blizzard/Prat's computed inset if available.
     local left = edit and edit.GetTextInsets and edit:GetTextInsets()
@@ -5530,6 +5648,11 @@ function CS:InstallNativeEditBoxHooks()
             if name=="chatType" or name=="tellTarget" or name=="channelTarget" then CS:UpdateNativeVisualChannel(false) end
         end)
         edit:HookScript("OnTextChanged", function() CS:UpdateNativeVisualChannel(false) end)
+    end
+    if hooksecurefunc and type(ChatEdit_UpdateHeader) == "function" then
+        hooksecurefunc("ChatEdit_UpdateHeader", function(owner)
+            if owner == edit and CS._nativeEditState then CS:UpdateNativeTextInsets(edit) end
+        end)
     end
 end
 
@@ -6002,10 +6125,10 @@ function CS:SelectWatchFilter(index)
     self:RefreshControlCenter()
 end
 
-function CS:NewWatchFilter(match)
+function CS:NewWatchFilter(match, options)
     match = self:NormalizeFilterName(match or "")
     local filters = self:GetWatchFilters()
-    local name = match ~= "" and ("Watch: " .. match) or "New Watch"
+    local name = options and options.name or (match ~= "" and ("Watch: " .. match) or "New Watch")
     local base = name
     local n = 2
     local function nameExists(value)
@@ -6027,11 +6150,102 @@ function CS:NewWatchFilter(match)
         channels = nil,
         actions = { mark = true, sound = nil, tabAlert = true, block = false, copyFiltered = false, saveToStash = false },
     }
+    if options then for key, value in pairs(options) do if key ~= "name" then filter[key] = value end end end
     table.insert(filters, filter)
     self.db.control = self.db.control or {}
     self.db.control.selectedFilterIndex = table.getn(filters)
     self:RefreshControlCenter(); self:RefreshTabs(); self:ScheduleMessageRefresh()
     return filter
+end
+
+function CS:GetFilterMessageBody(record)
+    return CS_Trim((self:GetPlainDisplayText(record.rawText or ""):gsub("%s+", " ")))
+end
+
+function CS:CanBlockChatMessage(record)
+    return type(record) == "table" and type(record.event) == "string" and record.event:match("^CHAT_MSG_")
+        and type(record.rawText) == "string" and #record.rawText > 0 and #record.rawText <= 4000
+        and not record.filterBlocked and not record.diagnostic and not record.combatEvent
+        and (record.event ~= "CHAT_MSG_CHANNEL" or self:TabChannelKey(record.channelString) ~= "")
+end
+
+function CS:BlockChatMessage(record)
+    if not self:CanBlockChatMessage(record) then return end
+    local body = self:GetFilterMessageBody(record)
+    if body == "" then return end
+    local channel = record.event == "CHAT_MSG_CHANNEL" and self:TabChannelKey(record.channelString) or nil
+    local category = self:FilterEventCategory(record)
+    local filters = self:GetWatchFilters()
+    for index, rule in ipairs(filters) do
+        if rule.matchBody and rule.matchMode == "exact" and rule.eventsCSV == record.event and rule.exactChannel == channel
+            and rule.direction == "inbound" and rule.actions and rule.actions.block
+            and self:FilterMatchesText(rule, self:GetFilterPlainText(record), record) then
+            self.forgeSelection.filters = index
+            self:Print("A rule already blocks this exact message.")
+            return rule
+        end
+    end
+    if #filters >= 500 then self:Print("The message rule list is full. Remove a rule before adding another."); return end
+    local name = body:gsub("|", "")
+    if #name > 70 then name = name:sub(1, 70):gsub("[\194-\244][\128-\191]*$", "") .. "..." end
+    local rule = self:NewWatchFilter(body, {
+        name = "Block: " .. name, matchMode = "exact", matchBody = true, caseSensitive = true, eventsCSV = record.event,
+        exactChannel = channel, channels = {[category] = true},
+        actions = {block = true, mark = false, tabAlert = false, sound = false},
+    })
+    self.forgeSelection.filters = #filters
+    self:RefreshControlCenter()
+    if self.frameDB.watchFiltersEnabled == false then
+        self:Print("Rule saved. Enable filters under Filters & alerts > Message rules to apply it.")
+    else
+        self:Print("Future copies of this exact message will be hidden in ChatSmithing. Manage it under Filters & alerts > Message rules.")
+    end
+    return rule
+end
+
+function CS:FindRetainedChatMessage(tab, messageID)
+    local list = self.messages[tab] or {}
+    for i = #list, 1, -1 do
+        local record = list[i]
+        if type(record) == "table" and record.messageId == messageID then return record end
+    end
+end
+
+function CS:ShowChatMessageActions(owner, messageID, player)
+    local main = self.mainWindow and self.mainWindow.chat
+    local tab = owner ~= main and owner._csTabId or self.frameDB.activeTab
+    local record = self:FindRetainedChatMessage(tab, messageID)
+    if not self:CanBlockChatMessage(record) or CS_CleanPlayerName(record.author) ~= player then return end
+    self:HideChatHyperlinkTooltip("message-actions")
+    local profile = self.db
+    self:ForgeDropdown(owner, {{label = "Block this exact message", value = "block"}, {label = "Cancel", value = "cancel"}},
+        nil, function(action) if action == "block" and self.db == profile then self:BlockChatMessage(record) end end)
+    return true
+end
+
+function CS:ShowRecentBlockMessages(tab, anchor)
+    local list = self.messages[tab] or {}
+    local choices = {}
+    for i = #list, 1, -1 do
+        local record = list[i]
+        if self:CanBlockChatMessage(record) and record.messageId and self:IsForgeRecordVisible(tab, record) then
+            local text = self:GetFilterMessageBody(record):gsub("|", "||")
+            if text ~= "" then
+                local label = record.author and record.author ~= "" and record.author .. ": " .. text or text
+                choices[#choices + 1] = {label = label, value = record.messageId}
+                if #choices >= 60 then break end
+            end
+        end
+    end
+    if #choices == 0 then self:Print("There are no recent messages to block in this tab."); return end
+    local profile = self.db
+    self:ForgeDropdown(anchor, choices, nil, function(messageID)
+        if self.db ~= profile then return end
+        local record = self:FindRetainedChatMessage(tab, messageID)
+        if not record then self:Print("That message is no longer in the tab."); return end
+        self:ConfirmConfigAction("Block this exact message?", self:GetFilterMessageBody(record):sub(1, 180):gsub("|", "||"),
+            function() if self.db == profile then self:BlockChatMessage(record) end end)
+    end)
 end
 
 function CS:DuplicateSelectedFilter()
@@ -6146,6 +6360,9 @@ end
 
 function CS:FilterAllowsRecord(filter, record)
     if not filter then return false end
+    if filter.exactChannel and filter.exactChannel ~= "" then
+        if not record or record.event ~= "CHAT_MSG_CHANNEL" or self:TabChannelKey(record.channelString) ~= filter.exactChannel then return false end
+    end
     local channels = filter.channels
     if type(channels) ~= "table" then return true end
     if channels.all == true then return true end
@@ -7326,7 +7543,7 @@ end
 
 function CS:SetChannelNameMode(mode)
     mode = string.lower(CS_Trim(mode or "full"))
-    if mode ~= "short" then mode = "full" end
+    if mode ~= "short" and mode ~= "number" then mode = "full" end
     self.frameDB.channelNameMode = mode
     self:RefreshMessages(); self:ScheduleMessageRefresh(); self:RefreshControlCenter()
 end
@@ -8230,7 +8447,7 @@ function CS:PrintHelp()
     self:Print("/cs bracketcolor neutral|class")
     self:Print("/cs bracketstyle square|angle|paren|curly|none")
     self:Print("/cs channellabels on|off")
-    self:Print("/cs labelmode full|short")
+    self:Print("/cs labelmode full|short|number")
     self:Print("/cs labelpreset compact|minimal|reset")
     self:Print("/cs labelset guild G, /cs labelclear guild")
     self:Print("/cs whisperformat on|off")

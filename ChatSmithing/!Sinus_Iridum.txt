@@ -3,6 +3,12 @@ Maintainer: Sinus_Iridum
 GitHub profile: https://github.com/Sinus-Iridum
 Project page: https://github.com/Sinus-Iridum/ChatSmithing-WotLK
 
+v1.18.009
+- Made player names clickable alongside their class icons.
+- Added exact-message blocking from a sender or the tab menu.
+- Reconciled duplicate LocalDefense announcements and added number-only channel labels.
+- Adjusted draft spacing after the Blizzard input prefix.
+
 v1.18.008
 - Fixed achievement previews that stayed open after a chat redraw. Escape dismisses chat link previews.
 - Fixed player-name clicks that stalled when WIM did not open a whisper. Right-click menus receive a native chat frame, and whisper clicks preserve the draft.

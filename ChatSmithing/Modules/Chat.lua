@@ -88,6 +88,7 @@ function CS:FilterMatchesText(rule, text, record)
     if rule.channel and rule.channel ~= "" and not F.Lower(record and record.channelString or ""):find(F.Lower(rule.channel), 1, true) then return false end
     local needle = F.Trim(rule.match or rule.text); if needle == "" then return false end
     local hay = tostring(text or "")
+    if rule.matchBody and record then hay = self:GetFilterMessageBody(record) end
     if not rule.caseSensitive then needle = F.Lower(needle); hay = F.Lower(hay) end
     local mode = rule.matchMode or "contains"
     if mode == "exact" then return hay == needle end

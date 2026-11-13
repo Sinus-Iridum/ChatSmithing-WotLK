@@ -276,7 +276,7 @@ function CS:ValidateProfile(p)
     local filterCount=0
     for index, rule in pairs(p.filters or {}) do
         filterCount=filterCount+1
-        if filterCount>500 or type(index)~="number" or index%1~=0 or index<1 or index>500 or not fields(rule,{name="string",match="string",text="string",enabled="boolean",direction="string",matchMode="string",actions="table",channels="table",replacement="string",author="string",channel="string",hits="number",caseSensitive="boolean"}) then return nil, "Invalid filter" end
+        if filterCount>500 or type(index)~="number" or index%1~=0 or index<1 or index>500 or not fields(rule,{name="string",match="string",text="string",enabled="boolean",direction="string",matchMode="string",actions="table",channels="table",replacement="string",author="string",channel="string",hits="number",caseSensitive="boolean",matchBody="boolean",exactChannel="string"}) then return nil, "Invalid filter" end
         if rule.actions and not stringMap(rule.actions,30,"boolean") then return nil,"Invalid filter actions" end
         if rule.channels and not stringMap(rule.channels,30,"boolean") then return nil,"Invalid filter categories" end
     end

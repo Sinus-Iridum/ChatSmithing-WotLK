@@ -388,6 +388,7 @@ function CS:ForgeManagerRows(page)
         local rules = self:GetWatchFilters(); local map={}; for i,rule in ipairs(rules) do self:EnsureFilterShape(rule); map[i]=rule end
         local id,rule=selected("filters",map)
         out[#out+1]=option("Enable filters","toggle","frame.watchFiltersEnabled","Apply message rules and their actions.")
+        out[#out+1]=info("Block a repeated line","Ctrl+right-click a sender's name, or right-click a tab and choose Block a recent message. The rule uses the exact message text and its original channel.")
         out[#out+1]=selector("filters","Rule",map,function(r,i) return i.." / "..r.name.." ("..tostring(r.hits or 0)..")" end)
         out[#out+1]=action("New rule","Create a rule, then edit its match text and actions.",function() CS:NewWatchFilter("new phrase"); CS.forgeSelection.filters=#CS.db.filters; CS:RefreshControlCenter() end)
         if rule then
@@ -398,6 +399,10 @@ function CS:ForgeManagerRows(page)
                 field("Case sensitive","toggle",rule,"caseSensitive","Match uppercase and lowercase exactly."),field("Author contains","text",rule,"author","Optional player-name restriction."),field("Channel contains","text",rule,"channel","Optional channel-name restriction."),
                 field("Replacement","text",rule,"replacement","Used when Rewrite is enabled. Plain rules use literal replacement; pattern rules accept Lua captures."),
             })
+            if rule.matchBody then
+                out[#out+1]=field("Exact channel","text",rule,"exactChannel","Channel name without its number or zone. Leave blank for every channel.")
+                out[#out].set=function(_,value) rule.exactChannel=CS:TabChannelKey(F.Trim(value)) end
+            end
             for _,a in ipairs({{"mark","Mark line"},{"tabAlert","Unread tab alert"},{"sound","Play sound"},{"block","Block message"},{"copyFiltered","Copy to Filtered tab"},{"saveToStash","Save to stash"},{"rewrite","Rewrite match"},{"popup","Popup message"}}) do
                 local d=field(a[2],"toggle",rule.actions,a[1],"Independent action for this rule.")
                 if a[1]=="copyFiltered" then d.changed=function(_,enabled) if enabled then CS:EnsureFilteredTab(true) end end end
@@ -573,8 +578,8 @@ function CS:ForgePageRows(page)
         option("Custom timestamp","toggle","formats.customTimestamp","Use the format and color below."),option("Time format","text","formats.timestamp","Examples: %H:%M:%S (24h) or %I:%M %p (12h)."),option("Timestamp color","color","formats.timestampColor","Independent from message colors."),
         option("Timestamp brackets","toggle","formats.timestampBrackets","Place square brackets around a custom timestamp."),option("Space after timestamp","toggle","formats.timestampSpace","Separate the time from message text."),
         heading("Channels & colors"),option("Color mode","select","frame.colorMode","Prat-like body colors, full colors or plain presentation.",choices("prat","full","plain")),option("Channel labels","toggle","frame.channelNameBrackets","Show channel labels in messages."),
-        option("Channel name style","select","frame.channelNameMode","Full or abbreviated channel labels.",choices("full","short")),option("Label bracket style","select","frame.bracketStyle","Brackets for player and channel labels.",choices("square","angle","paren","curly","none")),
-        option("Channel number","toggle","formats.showChannelNumber","Include the numbered channel alongside its name."),
+        option("Channel name style","select","frame.channelNameMode","Full names, abbreviations such as LD, or number only, such as [3].",{{label="Full name",value="full"},{label="Abbreviated",value="short"},{label="Number only",value="number"}}),option("Label bracket style","select","frame.bracketStyle","Brackets for player and channel labels.",choices("square","angle","paren","curly","none")),
+        option("Channel number","toggle","formats.showChannelNumber","Include the channel number alongside full or abbreviated names."),
         action("Channel-name overrides","One name=label per line, for example global=G.",function() CS:EditForgeMap("Channel labels",CS.frameDB.channelLabelOverrides) end),
         action("Per-channel colors","One lowercase channel=RRGGBB per line, for example global=aaaaff. An explicit override changes the displayed body while preserving hyperlink payloads. Original captured colors remain stored.",function() CS:EditForgeMap("Channel colors",CS.forge.formats.channelColors) end),
         action("Message-type colors","One type=RRGGBB per line, for example GUILD=40ff40. Keys are normalized automatically.",function() CS:EditForgeColorTypes() end),

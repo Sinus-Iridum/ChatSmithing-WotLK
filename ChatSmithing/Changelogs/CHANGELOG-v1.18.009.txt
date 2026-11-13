@@ -1,0 +1,6 @@
+ChatSmithing v1.18.009
+
+- Player-name text and class icons have independent click regions. Left-click opens a whisper and right-click opens the player menu.
+- Ctrl+right-click a sender to block future copies of that exact message in its channel. The tab menu's Block a recent message action also works for NPC and senderless lines. Manage the resulting rules under Filters & alerts > Message rules.
+- ChatSmithing merges differently formatted native copies of the same LocalDefense announcement. Channels & links includes a Number only style and applies channel-name overrides even with numbering enabled.
+- The docked Blizzard editbox positions the draft just after the visible prefix, using the prefix's on-screen geometry.
