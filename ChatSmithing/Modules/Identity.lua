@@ -95,10 +95,12 @@ local tooltip=CS.ShowChatHyperlinkTooltip
 function CS:ShowChatHyperlinkTooltip(owner,payload,text)
  local player=tostring(payload or ""):match("^player:([^:]+)") or tostring(payload or ""):match("^csplayer:([^:]+)");local c=self.forge and self:GetEvolution("identity")
  if player and c and (c.tooltipMain or c.tooltipAlts) and self.frameDB.hyperlinkTooltip~=false and GameTooltip then
-  local main=self.forge.names.altNames[key(player)] or player;GameTooltip:SetOwner(owner or UIParent,"ANCHOR_CURSOR");GameTooltip:ClearLines();GameTooltip:AddLine(player)
+  owner=self:PrepareChatHyperlinkTooltip(owner)
+  if not owner then return end
+  local main=self.forge.names.altNames[key(player)] or player;GameTooltip:SetOwner(owner,"ANCHOR_CURSOR");GameTooltip:ClearLines();GameTooltip:AddLine(player)
   if c.tooltipMain then GameTooltip:AddLine("Main: "..main,1,1,1) end
   if c.tooltipAlts then local alts={};for a,m in pairs(self.forge.names.altNames) do if key(m)==key(main) then alts[#alts+1]=a end end;table.sort(alts);if #alts>0 then GameTooltip:AddLine("Alts: "..table.concat(alts,", "),1,1,1,true) end end
-  GameTooltip:Show();self._csHyperlinkTooltipOwner=owner;self._csHyperlinkTooltipLink=payload;self._csHyperlinkTooltipText=text;self._csLastHyperlinkOwner=owner;return
+  GameTooltip:Show();self:TrackChatHyperlinkTooltip(GameTooltip,owner,payload,text);return
  end
  return tooltip(self,owner,payload,text)
 end

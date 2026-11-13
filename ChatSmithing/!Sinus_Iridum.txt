@@ -3,6 +3,10 @@ Maintainer: Sinus_Iridum
 GitHub profile: https://github.com/Sinus-Iridum
 Project page: https://github.com/Sinus-Iridum/ChatSmithing-WotLK
 
+v1.18.008
+- Fixed achievement previews that stayed open after a chat redraw. Escape dismisses chat link previews.
+- Fixed player-name clicks that stalled when WIM did not open a whisper. Right-click menus receive a native chat frame, and whisper clicks preserve the draft.
+
 v1.18.007
 - Added the full release history and the missing per-version changelogs.
 - Updated the release version and maintainer links.

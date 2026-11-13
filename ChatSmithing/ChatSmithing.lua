@@ -5,7 +5,7 @@ ChatSmithing = ChatSmithing or {}
 local CS = ChatSmithing
 
 CS.name = "ChatSmithing"
-CS.version = "1.18.007"
+CS.version = "1.18.008"
 CS.build = "WotLK 3.3.5a v" .. CS.version
 CS.initialized = false
 CS.loaded = false
@@ -3170,11 +3170,11 @@ function CS:UpdateChannelButton()
     end
 end
 
-function CS:SetInputChannel(channel, quiet)
+function CS:SetInputChannel(channel, quiet, skipNativeParse)
     if not self.frameDB then return end
     self.frameDB.inputChannel = self:NormalizeInputChannel(channel)
     self:UpdateChannelButton()
-    self:ApplyNativeInputChannel()
+    self:ApplyNativeInputChannel(skipNativeParse)
     self:RefreshControlCenter()
     -- No chat-line notification here. Channel changes are already visible in the input selector.
 end
@@ -3525,7 +3525,12 @@ function CS:CreateMainWindow()
         CS:SendInput(text)
     end)
     if frame.input.EnableKeyboard then frame.input:EnableKeyboard(true) end
-    frame.input:SetScript("OnEscapePressed", function(self) if CS.DismissTransientMenus and CS:DismissTransientMenus() then return end; CS:HideChannelMenu(); if IsShiftKeyDown and IsShiftKeyDown() then self:SetText("") else self:ClearFocus() end end)
+    frame.input:SetScript("OnEscapePressed", function(input)
+        CS:HideChatHyperlinkTooltip("escape")
+        if CS.DismissTransientMenus and CS:DismissTransientMenus() then return end
+        CS:HideChannelMenu()
+        if IsShiftKeyDown and IsShiftKeyDown() then input:SetText("") else input:ClearFocus() end
+    end)
     frame.input:SetScript("OnKeyDown", function(self, key) if key == "ESCAPE" and IsShiftKeyDown and IsShiftKeyDown() then self:SetText(""); self:HighlightText(0, 0); CS:HideChannelMenu(); self:ClearFocus() end end)
     frame.input:SetScript("OnKeyUp", function(self, key) if key == "ESCAPE" and IsShiftKeyDown and IsShiftKeyDown() then self:SetText(""); self:HighlightText(0, 0); CS:HideChannelMenu(); self:ClearFocus() end end)
     frame.input:SetScript("OnTextChanged", function(self) CS:TryPromoteChannelCommand(self:GetText(), self) end)
@@ -4125,10 +4130,10 @@ function CS:ScheduleMessageRefresh()
     local f = self.mainWindow
     f:SetScript("OnUpdate", function(frame)
         if CS._mainResizeActive then CS._resizeNeedsRefresh=true; return end
-        if CS._csHyperlinkTooltipLink and CS._csHyperlinkTooltipOwner and CS.frameDB.hyperlinkTooltip ~= false then
-            local owner=GameTooltip and GameTooltip.GetOwner and GameTooltip:GetOwner()
-            if GameTooltip and GameTooltip:IsShown() and (not owner or owner==CS._csHyperlinkTooltipOwner) then return end
-            CS._csHyperlinkTooltipLink=nil; CS._csHyperlinkTooltipText=nil; CS._csHyperlinkTooltipOwner=nil; CS._csLastHyperlinkOwner=nil
+        local tooltip, owner = CS._csHyperlinkTooltipFrame, CS._csHyperlinkTooltipOwner
+        if tooltip then
+            if owner and owner:IsVisible() and tooltip:IsShown() and tooltip.GetOwner and tooltip:GetOwner() == owner then return end
+            CS:HideChatHyperlinkTooltip("refresh")
         end
         frame:SetScript("OnUpdate", nil)
         CS._refreshPending = nil
@@ -4139,19 +4144,20 @@ end
 function CS:TryOpenWIMWhisper(target)
     target = tostring(target or "")
     if target == "" then return false end
+    local wim = _G.WIM or _G.WIM3
+    if wim and wim.db and wim.db.enabled == false then return false end
     local function focusWin(win)
-        if not win then return false end
+        if type(win) ~= "table" and type(win) ~= "userdata" then return false end
         if win.Pop then pcall(win.Pop, win, true) end
         if win.Show then pcall(win.Show, win) end
+        if win.IsVisible and not win:IsVisible() then return false end
         local box = win.widgets and win.widgets.msg_box or (win.GetName and _G[win:GetName() .. "MsgBox"])
-        if box then
+        if box and box.SetFocus then
             if box.setText ~= nil then box.setText = 1 end
-            if box.SetFocus then pcall(box.SetFocus, box) end
-            return true
+            return pcall(box.SetFocus, box)
         end
-        return true
+        return win.IsShown and win:IsShown() or false
     end
-    local wim = _G.WIM or _G.WIM3
     -- WIM 3.3.7 places these APIs on the WIM namespace because its files use setfenv(1, WIM).
     if wim and type(wim.GetWhisperWindowByUser) == "function" then
         local ok, win = pcall(wim.GetWhisperWindowByUser, target)
@@ -4161,14 +4167,6 @@ function CS:TryOpenWIMWhisper(target)
         local ok, win = pcall(wim.CreateWhisperWindow, target)
         if ok and focusWin(win) then return true end
     end
-    -- Let WIM's own hooksecurefunc(ChatEdit_ExtractTellTarget, ...) path run.
-    if type(_G.ChatEdit_ExtractTellTarget) == "function" then
-        local edit = _G.ChatFrame1EditBox or _G.ChatFrameEditBox or (DEFAULT_CHAT_FRAME and DEFAULT_CHAT_FRAME.editBox)
-        if edit then
-            local ok = pcall(_G.ChatEdit_ExtractTellTarget, edit, target .. " ")
-            if ok then return true end
-        end
-    end
     if type(_G.GetWhisperWindowByUser) == "function" then
         local ok, win = pcall(_G.GetWhisperWindowByUser, target)
         if ok and focusWin(win) then return true end
@@ -4177,8 +4175,13 @@ function CS:TryOpenWIMWhisper(target)
     if wim then
         for _, name in ipairs(calls) do
             if type(wim[name]) == "function" then
-                local ok = pcall(wim[name], wim, target)
-                if ok then return true end
+                local previousFocus = GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus()
+                local ok, win = pcall(wim[name], wim, target)
+                if ok then
+                    if focusWin(win) then return true end
+                    local focus = GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus()
+                    if focus and focus ~= previousFocus then return true end
+                end
             end
         end
     end
@@ -4296,18 +4299,47 @@ end
 function CS:HideChatHyperlinkTooltip(reason)
     local link = self._csHyperlinkTooltipLink
     local text = self._csHyperlinkTooltipText
+    local tooltip, owner = self._csHyperlinkTooltipFrame, self._csHyperlinkTooltipOwner
     self._csHyperlinkTooltipLink = nil
     self._csHyperlinkTooltipText = nil
     self._csHyperlinkTooltipOwner = nil
-    local tooltip = self._csHyperlinkTooltipFrame or GameTooltip
     self._csHyperlinkTooltipFrame = nil
-    -- A background chat repaint must not close a tooltip owned by the inventory or another add-on.
-    if link and tooltip and tooltip.Hide then
-        local owner = tooltip.GetOwner and tooltip:GetOwner()
-        if not owner or owner == self._csLastHyperlinkOwner then tooltip:Hide() end
+    local achievement = self.achievementHoverTooltip
+    if achievement and achievement:IsShown() then achievement:Hide() end
+    -- The shared tooltip may have been reassigned to another frame.
+    if tooltip and tooltip ~= achievement and tooltip:IsShown() and owner and tooltip.GetOwner and tooltip:GetOwner() == owner then
+        tooltip:Hide()
     end
-    self._csLastHyperlinkOwner = nil
     if reason and link then self:RememberLinkDebug("tooltip-hide", link, text, reason) end
+end
+
+function CS:PrepareChatHyperlinkTooltip(owner)
+    self:HideChatHyperlinkTooltip("replace")
+    if GameMenuFrame and GameMenuFrame:IsShown() then return end
+    return owner or UIParent
+end
+
+local function CS_HideTooltipForOwner(owner)
+    if CS._csHyperlinkTooltipOwner == owner then CS:HideChatHyperlinkTooltip("owner-left") end
+end
+
+function CS:TrackChatHyperlinkTooltip(tooltip, owner, link, text)
+    self._csHyperlinkTooltipFrame, self._csHyperlinkTooltipOwner = tooltip, owner
+    self._csHyperlinkTooltipLink, self._csHyperlinkTooltipText = link, text
+    if owner ~= UIParent and owner.HookScript and not owner._csHyperlinkTooltipHooks then
+        owner:HookScript("OnLeave", CS_HideTooltipForOwner)
+        owner:HookScript("OnHide", CS_HideTooltipForOwner)
+        owner._csHyperlinkTooltipHooks = true
+    end
+end
+
+function CS:InstallChatHyperlinkEscapeHooks()
+    local function dismiss() CS:HideChatHyperlinkTooltip("escape") end
+    if hooksecurefunc then
+        if ToggleGameMenu then hooksecurefunc("ToggleGameMenu", dismiss) end
+        if ChatEdit_OnEscapePressed then hooksecurefunc("ChatEdit_OnEscapePressed", dismiss) end
+    end
+    if GameMenuFrame and GameMenuFrame.HookScript then GameMenuFrame:HookScript("OnShow", dismiss) end
 end
 
 function CS:RememberLinkDebug(action, link, text, note)
@@ -4363,20 +4395,23 @@ function CS:HandleChatHyperlink(link, text, button, owner)
             end
         end
 
-        self.lastWhisperTarget = player
-        if button == "RightButton" and SetItemRef then
-            local ok = pcall(SetItemRef, "player:" .. tostring(player), text or tostring(player), "RightButton", owner)
+        if button == "RightButton" then
+            self:HideChatHyperlinkTooltip("player-menu")
+            local chatFrame = DEFAULT_CHAT_FRAME or _G.ChatFrame1
+            local ok = SetItemRef and pcall(SetItemRef, "player:" .. player, text, button, chatFrame)
+            if not ok and FriendsFrame_ShowDropdown then
+                ok = pcall(FriendsFrame_ShowDropdown, player, 1, nil, nil, chatFrame)
+            end
             if ok then
                 self:RememberLinkDebug("player-menu", link, text, player)
-                return
             end
+            return
         end
-        -- Left-click should behave like selecting a whisper target, not auto-type /w and wipe text.
-        local existing = ""
-        if self.mainWindow and self.mainWindow.input and self.mainWindow.input.GetText then existing = self.mainWindow.input:GetText() or "" end
-        self:SetInputChannel("WHISPER:" .. tostring(player), true)
+        self.lastWhisperTarget = player
         if self:TryOpenWIMWhisper(player) then return end
-        self:OpenInput(existing)
+        -- Set the native recipient without parsing a synthetic /w or replacing a draft.
+        self:SetInputChannel("WHISPER:" .. player, true, true)
+        self:OpenInput()
         self:RememberLinkDebug("player-whisper", link, text, player)
         return
     end
@@ -4421,16 +4456,17 @@ end
 -- TipTacItemRef 10.02.27 assumes that line is non-nil in its SetHyperlink hook.
 -- Use one CS-owned, data-only hover preview; full clicks still use SetItemRef.
 function CS:ShowAchievementHyperlinkTooltip(owner, link, text)
+    owner = self:PrepareChatHyperlinkTooltip(owner)
+    if not owner then return end
     local id = tonumber(string.match(link or "", "^achievement:(%d+):"))
     if not id or id < 1 or id > 10000000 then return end
-    self:HideChatHyperlinkTooltip("replace")
     local tip = self.achievementHoverTooltip
     if not tip then
         tip = CreateFrame("GameTooltip", "ChatSmithing_AchievementHover", UIParent, "GameTooltipTemplate")
         self.achievementHoverTooltip = tip
         tip:SetFrameStrata("TOOLTIP")
     end
-    tip:SetOwner(owner or UIParent, "ANCHOR_CURSOR")
+    tip:SetOwner(owner, "ANCHOR_CURSOR")
     tip:ClearLines()
     local ok, _, title, points, completed, month, day, year, description
     if type(GetAchievementInfo) == "function" then
@@ -4446,9 +4482,7 @@ function CS:ShowAchievementHyperlinkTooltip(owner, link, text)
     -- Do not label another player's linked achievement using our own completion API.
     tip:AddLine("Click to view the full achievement.", 0.55, 0.8, 1, true)
     tip:Show()
-    self._csHyperlinkTooltipFrame = tip
-    self._csHyperlinkTooltipLink, self._csHyperlinkTooltipText = link, text
-    self._csHyperlinkTooltipOwner, self._csLastHyperlinkOwner = owner or UIParent, owner or UIParent
+    self:TrackChatHyperlinkTooltip(tip, owner, link, text)
     self:RememberLinkDebug("achievement-preview", link, text, nil)
     return true
 end
@@ -4462,25 +4496,22 @@ function CS:ShowChatHyperlinkTooltip(owner, link, text)
         self:HideChatHyperlinkTooltip("disabled")
         return
     end
-    if string.match(link, "^csnpc:") then return end
     if string.match(link, "^achievement:") then return self:ShowAchievementHyperlinkTooltip(owner, link, text) end
-    if self._csHyperlinkTooltipFrame then self:HideChatHyperlinkTooltip("replace") end
-    if not GameTooltip or not GameTooltip.SetHyperlink then return end
+    owner = self:PrepareChatHyperlinkTooltip(owner)
+    if not owner or not GameTooltip or not GameTooltip.SetHyperlink then return end
     -- ChatSmithing's virtual channel/player links use click behavior and do not need noisy hover text.
-    if string.match(link, "^cschan:") or string.match(link, "^csplayer:") or string.match(link, "^player:") or string.match(link, "^csurl:") then return end
+    if string.match(link, "^cschan:") or string.match(link, "^csplayer:") or string.match(link, "^player:") or string.match(link, "^csurl:") or string.match(link, "^csnpc:") then return end
     local ok = pcall(function()
-        GameTooltip:SetOwner(owner or UIParent, "ANCHOR_CURSOR")
+        GameTooltip:SetOwner(owner, "ANCHOR_CURSOR")
         GameTooltip:SetHyperlink(link)
         GameTooltip:Show()
     end)
     if ok then
-        self._csHyperlinkTooltipLink = link
-        self._csHyperlinkTooltipText = text
-        self._csHyperlinkTooltipOwner = owner
-        self._csLastHyperlinkOwner = owner
+        self:TrackChatHyperlinkTooltip(GameTooltip, owner, link, text)
         self:RememberLinkDebug("tooltip", link, text, nil)
     else
-        self:HideChatHyperlinkTooltip("tooltip-failed")
+        if GameTooltip.GetOwner and GameTooltip:GetOwner() == owner then GameTooltip:Hide() end
+        self:RememberLinkDebug("tooltip-failed", link, text, nil)
     end
 end
 
@@ -5539,7 +5570,7 @@ function CS:TryPromoteNativeEditBox(edit)
     return ok
 end
 
-function CS:ApplyNativeInputChannel()
+function CS:ApplyNativeInputChannel(skipNativeParse)
     if not self.frameDB or not self.frameDB.nativeInputMode then return end
     local edit = self:GetNativeEditBox()
     if not edit then return end
@@ -5548,7 +5579,7 @@ function CS:ApplyNativeInputChannel()
     local channelId = string.match(channel, "^CHANNEL:(%d+)$")
     if whisperTarget then
         edit.chatType = "WHISPER"; edit.tellTarget = whisperTarget
-        if edit.SetAttribute then pcall(edit.SetAttribute, edit, "chatType", "WHISPER"); pcall(edit.SetAttribute, edit, "tellTarget", whisperTarget) end
+        if edit.SetAttribute then pcall(edit.SetAttribute, edit, "tellTarget", whisperTarget); pcall(edit.SetAttribute, edit, "chatType", "WHISPER") end
     elseif channelId then
         edit.chatType = "CHANNEL"; edit.channelTarget = tonumber(channelId)
         if edit.SetAttribute then pcall(edit.SetAttribute, edit, "chatType", "CHANNEL"); pcall(edit.SetAttribute, edit, "channelTarget", tonumber(channelId)) end
@@ -5559,7 +5590,7 @@ function CS:ApplyNativeInputChannel()
         edit.chatType = channel
         if edit.SetAttribute then pcall(edit.SetAttribute, edit, "chatType", channel) end
     end
-    self:TryPromoteNativeEditBox(edit)
+    if not skipNativeParse then self:TryPromoteNativeEditBox(edit) end
     self.nativeVisualChannel = channel
     if ChatEdit_UpdateHeader then pcall(ChatEdit_UpdateHeader, edit) end
     self:StyleNativeEditBox(edit)
@@ -8564,6 +8595,7 @@ function CS:Initialize()
     end
     if GuildRoster then pcall(GuildRoster) end
     self:CreateMainWindow()
+    self:InstallChatHyperlinkEscapeHooks()
     self:ApplyKeyCapture()
     self:UpdateFriendButton()
     self:RegisterEvents()

@@ -1,0 +1,4 @@
+ChatSmithing v1.18.008
+
+- Fixed achievement previews that could stay visible after the hovered message disappeared. Escape dismisses chat link previews, including when Options opens or either chat editor has focus.
+- Player-name clicks fall back to the selected chat editor when WIM does not open a whisper window. The current draft is preserved, and right-click player menus use a native chat frame.

@@ -118,9 +118,18 @@ function CS:HandleChatHyperlink(payload,text,button,owner,...)
  return click(self,payload,text,button,owner,...)
 end
 local tooltip=CS.ShowChatHyperlinkTooltip
-function CS:ShowChatHyperlinkTooltip(owner,payload,...)
- if tostring(payload or ""):match("^csbookmark:") then if GameTooltip then GameTooltip:SetOwner(owner,"ANCHOR_CURSOR");GameTooltip:SetText("Bookmark this message");GameTooltip:AddLine("Save a copy and attach personal notes. Saved bookmarks survive clearing chat.",.8,.9,1,true);GameTooltip:Show() end;return end
- return tooltip(self,owner,payload,...)
+function CS:ShowChatHyperlinkTooltip(owner,payload,text)
+ if tostring(payload or ""):match("^csbookmark:") then
+  owner=self:PrepareChatHyperlinkTooltip(owner)
+  if not owner or not GameTooltip then return end
+  GameTooltip:SetOwner(owner,"ANCHOR_CURSOR")
+  GameTooltip:SetText("Bookmark this message")
+  GameTooltip:AddLine("Save a copy and attach personal notes. Saved bookmarks survive clearing chat.",.8,.9,1,true)
+  GameTooltip:Show()
+  self:TrackChatHyperlinkTooltip(GameTooltip,owner,payload,text)
+  return
+ end
+ return tooltip(self,owner,payload,text)
 end
 function CS:RefreshBookmarks()
  local f=self.bookmarksFrame;if not f or not f:IsShown() then return end
