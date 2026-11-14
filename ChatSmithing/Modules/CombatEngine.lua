@@ -21,7 +21,8 @@ events("enchant","ENCHANT_APPLIED ENCHANT_REMOVED")
 events("summon","SPELL_SUMMON SPELL_CREATE SPELL_RESURRECT")
 events("other","SPELL_DURABILITY_DAMAGE SPELL_DURABILITY_DAMAGE_ALL")
 local missKinds={ABSORB=true,BLOCK=true,DEFLECT=true,DODGE=true,EVADE=true,IMMUNE=true,MISS=true,PARRY=true,REFLECT=true,RESIST=true}
-local tokens={time=true,source=true,target=true,spell=true,event=true,amount=true,result=true,school=true,extra=true}
+local tokens={time=true,source=true,target=true,spell=true,event=true,amount=true,result=true,school=true,extra=true,message=true}
+local stackEvents={SPELL_AURA_APPLIED_DOSE=true,SPELL_AURA_REMOVED_DOSE=true}
 local schoolNames={[1]="Physical",[2]="Holy",[4]="Fire",[8]="Nature",[16]="Frost",[32]="Shadow",[64]="Arcane"}
 local schoolColors={[1]="e6ddc4",[2]="fff2a6",[4]="ff8040",[8]="80d966",[16]="80cfff",[32]="c999ff",[64]="cc99ff"}
 local palette={damage="ff8080",healing="80e699",miss="cccccc",aura="d6b3ff",cast="a6d9ff",interrupt="ffbf66",dispel="99ffee",power="80bfff",death="ff6666",enchant="ffd966",summon="a6e6a6",other="dddddd"}
@@ -94,6 +95,12 @@ local function category(guid,flags)
  return "unknown"
 end
 local function clean(value) return tostring(value or "Unknown"):gsub("|","||"):gsub("[%c]"," "):sub(1,160) end
+local function recordAmount(event,value,deduction)
+ local amount=tonumber(value)
+ event.amountMissing=amount==nil or nil
+ event.rawAmount=amount or 0
+ event.amount=deduction and math.max(0,event.rawAmount-math.max(0,deduction)) or event.rawAmount
+end
 function CS:ParseEvolutionCombatEvent(timestamp,event,srcGUID,srcName,srcFlags,dstGUID,dstName,dstFlags,...)
  if not eventFamilies[event] or not number(timestamp,0,100000000000) then return end
  local a={...};local e={timestamp=timestamp,event=event,family=eventFamilies[event],sourceGUID=srcGUID,targetGUID=dstGUID,source=clean(srcName),target=clean(dstName),sourceKind=category(srcGUID,srcFlags),targetKind=category(dstGUID,dstFlags),school=1,spell="Melee",amount=0,rawAmount=0,extra="",critical=false}
@@ -102,17 +109,24 @@ function CS:ParseEvolutionCombatEvent(timestamp,event,srcGUID,srcName,srcFlags,d
  if spell then e.spellID=tonumber(a[1]);e.spell=clean(a[2]);e.school=tonumber(a[3]) or 1;offset=3 end
  if event=="ENVIRONMENTAL_DAMAGE" then e.spell=clean(a[1]);offset=1 end
  if e.family=="damage" then
-  e.rawAmount=tonumber(a[offset+1]) or 0;e.overkill=tonumber(a[offset+2]) or 0;e.amount=math.max(0,e.rawAmount-math.max(0,e.overkill));e.school=tonumber(a[offset+3]) or e.school;e.critical=a[offset+7]==true
+  e.overkill=tonumber(a[offset+2]) or 0;recordAmount(e,a[offset+1],e.overkill)
+  e.school=tonumber(a[offset+3]) or e.school;e.critical=a[offset+7]==true
   e.resisted=tonumber(a[offset+4]) or 0;e.blocked=tonumber(a[offset+5]) or 0;e.absorbed=tonumber(a[offset+6]) or 0
  elseif e.family=="healing" then
-  e.rawAmount=tonumber(a[4]) or 0;e.overheal=tonumber(a[5]) or 0;e.absorbed=tonumber(a[6]) or 0;e.amount=math.max(0,e.rawAmount-math.max(0,e.overheal));e.critical=a[7]==true
- elseif e.family=="miss" then e.miss=clean(a[offset+1]);e.rawAmount=tonumber(a[offset+2]) or 0;e.amount=e.rawAmount
- elseif e.family=="power" then e.rawAmount=tonumber(a[4]) or 0;e.amount=e.rawAmount;e.extra=clean(a[5] or "")
+  e.overheal=tonumber(a[5]) or 0;recordAmount(e,a[4],e.overheal)
+  e.absorbed=tonumber(a[6]) or 0;e.critical=a[7]==true
+ elseif e.family=="miss" then e.miss=clean(a[offset+1]);recordAmount(e,a[offset+2])
+ elseif e.family=="power" then
+  recordAmount(e,a[4]);e.extra=clean(a[5] or "");e.extraAmount=tonumber(a[6])
  elseif e.family=="interrupt" or e.family=="dispel" or event=="SPELL_AURA_BROKEN_SPELL" then
-  e.extraSpellID=tonumber(a[4]);e.extra=clean(a[5] or "");if event=="SPELL_DISPEL_FAILED" then e.failed=true end
- elseif e.family=="aura" then e.extra=clean(a[4] or "");e.amount=tonumber(a[5]) or 0;e.rawAmount=e.amount
+  e.extraSpellID=tonumber(a[4]);e.extra=clean(a[5] or "")
+  if a[7]=="BUFF" or a[7]=="DEBUFF" then e.auraType=a[7] end
+  if event=="SPELL_DISPEL_FAILED" then e.failed=true end
+ elseif e.family=="aura" then
+  e.extra=clean(a[4] or "")
+  if stackEvents[event] then recordAmount(e,a[5]) end
  elseif e.family=="enchant" then e.spell=clean(a[1]);e.extra=clean(a[3] or "")
- elseif e.family=="death" then e.spell=event=="PARTY_KILL" and "Kill" or "Death"
+ elseif e.family=="death" and event~="SPELL_INSTAKILL" then e.spell=event=="PARTY_KILL" and "Kill" or "Death"
  elseif event=="SPELL_CAST_FAILED" then e.extra=clean(a[4] or "") end
  e.result=e.miss or (e.critical and "Critical" or e.failed and "Failed" or "")
  return e
@@ -144,29 +158,186 @@ end
 local function validUnitGUID(guid)
  return type(guid)=="string" and #guid==18 and guid:match("^0[xX]%x+$") and guid:find("[1-9a-fA-F]",3)
 end
-local function linkableName(name)
- return plain(name,160) and name~="" and name~="Unknown"
+local function hasName(name) return name and name~="" and name~="Unknown" end
+local function linkableName(name) return hasName(name) and plain(name,160) end
+local function spellLink(spellID,name,label)
+ label=label or name
+ if validSpellID(spellID) and linkableName(name) then return "|Hspell:"..spellID.."|h"..label.."|h" end
+ return label
 end
-local function spellLink(spellID,name)
- if validSpellID(spellID) and linkableName(name) then return "|Hspell:"..spellID.."|h"..name.."|h" end
- return name
+local function unitLink(guid,name,label)
+ label=label or name
+ if validUnitGUID(guid) and linkableName(name) then return "|Hcscombatunit:"..guid..":"..name.."|h"..label.."|h" end
+ return label
 end
-local function unitLink(guid,name)
- if linkableName(name) and validUnitGUID(guid) then return "|Hcscombatunit:"..guid..":"..name.."|h"..name.."|h" end
- return name
+local function eventAmount(c,e)
+ if e.amountMissing then return end
+ local family=e.family
+ if family=="damage" or family=="healing" or family=="power" or stackEvents[e.event] or (family=="miss" and e.rawAmount>0) then
+  return c.amountMode=="raw" and e.rawAmount or e.amount
+ end
 end
+
+local damageDetails={
+ {"resisted","RESIST","(%d Resisted)"}, {"blocked","BLOCK","(%d Blocked)"}, {"absorbed","ABSORB","(%d Absorbed)"},
+ {"overheal","OVERHEALING","(%d Overhealed)"}, {"overkill","OVERKILLING","(%d Overkill)"},
+}
+local missAmounts={ABSORB="(%d Absorbed)",BLOCK="(%d Blocked)",RESIST="(%d Resisted)"}
+local function amountDetail(kind,amount,fallback)
+ return string.format(_G["TEXT_MODE_A_STRING_RESULT_"..kind] or fallback,amount)
+end
+local function eventDetails(e,amount)
+ if e.event=="SPELL_CAST_FAILED" and hasName(e.extra) then return " ("..e.extra..")" end
+ if e.family=="miss" and amount and missAmounts[e.miss] then
+  return " "..amountDetail(e.miss,amount,missAmounts[e.miss])
+ end
+ if e.family~="damage" and e.family~="healing" then return "" end
+ local text=""
+ if e.resisted and e.resisted<0 then text=" "..amountDetail("VULNERABILITY",-e.resisted,"(%d Vulnerability Damage)") end
+ for _,detail in ipairs(damageDetails) do
+  local value=e[detail[1]]
+  if value and value>0 then text=text.." "..amountDetail(detail[2],value,detail[3]) end
+ end
+ if e.critical then text=text.." "..(TEXT_MODE_A_STRING_RESULT_CRITICAL or "(Critical)") end
+ return text
+end
+
+local auraEvents={SPELL_AURA_APPLIED=true,SPELL_AURA_REMOVED=true,SPELL_AURA_REFRESH=true,SPELL_AURA_APPLIED_DOSE=true,SPELL_AURA_REMOVED_DOSE=true,SPELL_AURA_BROKEN=true}
+local environmentalTypes={DROWNING=true,FALLING=true,FATIGUE=true,FIRE=true,LAVA=true,SLIME=true}
+local powerNames={[0]="MANA","RAGE","FOCUS","ENERGY","HAPPINESS","RUNES","RUNIC_POWER"}
+local noTargetTemplates={
+ SPELL_CAST_START="%1$s begins casting %2$s.",
+ SPELL_CAST_SUCCESS="%1$s casts %2$s.",
+}
+local fallbackTemplates={
+ SPELL_AURA_APPLIED="%4$s gains %1$s %2$s.",
+ SPELL_AURA_APPLIED_DOSE="%4$s gains %1$s %2$s (%9$s).",
+ SPELL_AURA_REMOVED="%1$s %2$s fades from %4$s.",
+ SPELL_AURA_REMOVED_DOSE="%1$s %2$s diminishes on %4$s (%9$s).",
+ SPELL_AURA_REFRESH="%1$s %2$s is refreshed on %4$s.",
+ SPELL_AURA_BROKEN="%1$s breaks %2$s on %4$s.",
+ SPELL_AURA_BROKEN_SPELL="%1$s breaks %2$s on %4$s with %5$s.",
+ SPELL_CAST_START="%1$s begins casting %2$s at %4$s.",
+ SPELL_CAST_SUCCESS="%1$s casts %2$s at %4$s.",
+ SPELL_CAST_FAILED="%1$s fails to cast %2$s.%6$s",
+ SPELL_INTERRUPT="%1$s %2$s interrupts %4$s %5$s.",
+ SPELL_SUMMON="%1$s %2$s summons %4$s.",
+ SPELL_CREATE="%1$s %2$s creates %4$s.",
+ SPELL_RESURRECT="%1$s %2$s resurrects %4$s.",
+ SPELL_INSTAKILL="%1$s %2$s kills %4$s.",
+ UNIT_DIED="%4$s died.",
+ UNIT_DESTROYED="%4$s was destroyed.",
+ UNIT_DISSIPATES="%4$s dissipates.",
+ PARTY_KILL="%1$s has slain %4$s!",
+ SPELL_DURABILITY_DAMAGE="%4$s loses item durability from %2$s.",
+ SPELL_DURABILITY_DAMAGE_ALL="%4$s loses durability on all items from %2$s.",
+}
+local familyTemplates={
+ damage="%1$s %2$s hits %4$s for %5$s.%6$s",
+ healing="%1$s %2$s heals %4$s for %9$s.%6$s",
+ miss="%1$s %2$s missed %4$s (%3$s).%6$s",
+ dispel="%1$s %2$s dispels %4$s %5$s.",
+ power="%4$s gains %9$s %8$s from %1$s %2$s.",
+}
+local sentenceTemplates={}
+local templateOverrides={
+ ACTION_SPELL_DURABILITY_DAMAGE_FULL_TEXT=fallbackTemplates.SPELL_DURABILITY_DAMAGE,
+ ACTION_SPELL_STOLEN_DEBUFF_FULL_TEXT="%1$s %2$s transfers %4$s %5$s to %1$s.",
+ ACTION_SPELL_STOLEN_DEBUFF_FULL_TEXT_NO_SOURCE="%2$s transfers %4$s %5$s.",
+}
+local function clientTemplate(key) return templateOverrides[key] or _G[key] end
+local function localizedSentence(key,source,target)
+ local full=key.."_FULL_TEXT"
+ if not target and _G[full.."_NO_DEST"] then return _G[full.."_NO_DEST"] end
+ if not source and clientTemplate(full.."_NO_SOURCE") then return clientTemplate(full.."_NO_SOURCE") end
+ return clientTemplate(full)
+end
+local function sentenceTemplate(event,family,action,base,source,target)
+ local template=localizedSentence(action,source,target)
+ if not template and action~=base then template=localizedSentence(base,source,target) end
+ if event=="SPELL_CAST_START" and source and target and template and not template:find("%1$s",1,true) then
+  template=_G[base.."_FULL_TEXT_NO_SOURCE"] or template
+ end
+ template=template or (not target and noTargetTemplates[event]) or fallbackTemplates[event]
+     or familyTemplates[family] or "%1$s %2$s: %4$s."
+ local pieces=sentenceTemplates[template]
+ if not pieces then
+  -- The client uses positional placeholders such as %4$s.
+  pieces={}
+  local start=1
+  for first,index,last in template:gmatch("()%%(%d+)%$s()") do
+   if first>start then pieces[#pieces+1]=template:sub(start,first-1) end
+   pieces[#pieces+1]=tonumber(index)
+   start=last
+  end
+  if start<=#template then pieces[#pieces+1]=template:sub(start) end
+  sentenceTemplates[template]=pieces
+ end
+ return pieces
+end
+local function sentenceUnit(guid,name,possessive,interactive)
+ if not hasName(name) then return UNKNOWN or "Unknown" end
+ local label=possessive and string.format(TEXT_MODE_A_STRING_POSSESSIVE or "%s's",name) or name
+ label="["..label.."]"
+ return interactive and unitLink(guid,name,label) or label
+end
+local function sentenceSpell(id,name,interactive)
+ if not hasName(name) then return "" end
+ if not validSpellID(id) then return name end
+ local label="["..name.."]"
+ return interactive and spellLink(id,name,label) or label
+end
+local function combatSentence(e,amount,interactive)
+ local event,source,target=e.event,hasName(e.source),hasName(e.target)
+ local base="ACTION_"..event
+ local action=base
+ local auraType=e.auraType or (auraEvents[event] and e.extra)
+ if auraType=="BUFF" or auraType=="DEBUFF" then action=base.."_"..auraType
+ elseif e.family=="miss" and missKinds[e.miss] then action=base.."_"..e.miss
+ elseif event=="ENVIRONMENTAL_DAMAGE" and environmentalTypes[e.spell] then action=base.."_"..e.spell end
+ local template=sentenceTemplate(event,e.family,action,base,source,target)
+
+ local possessive=_G[action.."_POSSESSIVE"] or _G[base.."_POSSESSIVE"]
+ local name=sentenceUnit(e.sourceGUID,e.source,possessive=="1",interactive)
+ local targetName=sentenceUnit(e.targetGUID,e.target,e.extraSpellID~=nil or e.family=="enchant",interactive)
+ local spell=e.spell
+ if event=="SPELL_INSTAKILL" and spell=="Death" then spell=nil end -- Older saved records.
+ if event=="ENVIRONMENTAL_DAMAGE" and action~=base then spell=_G[action] or spell end
+ local spellText=sentenceSpell(e.spellID,spell,interactive)
+ local extraText=(e.extraSpellID or e.family=="dispel" or e.family=="interrupt" or e.family=="enchant") and sentenceSpell(e.extraSpellID,e.extra,interactive) or ""
+ local school=schoolNames[e.school]
+ if school then school=_G["STRING_SCHOOL_"..school:upper()] or school end
+ local value=amount
+ if amount and e.family=="damage" and school then value=amount.." "..school end
+ local power=e.family=="power" and powerNames[tonumber(e.extra)]
+ local values={name,spellText,_G[action] or e.miss or "",targetName,extraText~="" and extraText or value,
+  eventDetails(e,amount),school,power and (_G[power] or power:lower()),amount,e.extraAmount}
+ local output={}
+ for i,piece in ipairs(template) do output[i]=type(piece)=="number" and (values[piece] or "") or piece end
+ local text=table.concat(output)
+ return (text:gsub(" +([.,])","%1"):gsub("  +"," "):gsub("^ +",""):gsub(" +$",""))
+end
+
 function CS:FormatEvolutionCombat(c,e,interactive)
  local second=math.floor(e.timestamp)
  if self._combatClockSecond~=second then self._combatClockSecond=second;self._combatClockText=date and date("%H:%M:%S",second) or tostring(second) end
  local clock=self._combatClockText
- local values={time=clock,source=e.source,target=e.target,spell=e.spell,event=e.event,amount=tostring(c.amountMode=="raw" and e.rawAmount or e.amount),result=e.result,school=schoolNames[e.school] or tostring(e.school),extra=e.extra}
- if interactive then
-  values.source=unitLink(e.sourceGUID,e.source)
-  values.target=unitLink(e.targetGUID,e.target)
-  if e.family~="death" then values.spell=spellLink(e.spellID,e.spell) end
-  values.extra=spellLink(e.extraSpellID,e.extra)
+ local amount=eventAmount(c,e)
+ local line
+ if c.format=="{message}" then line=combatSentence(e,amount,interactive)
+ else
+  local values={time=clock,source=e.source,target=e.target,spell=e.spell,event=e.event,amount=amount,result=e.result,school=schoolNames[e.school] or tostring(e.school),extra=e.extra}
+  if interactive then
+   values.source=unitLink(e.sourceGUID,e.source)
+   values.target=unitLink(e.targetGUID,e.target)
+   if e.event~="SPELL_INSTAKILL" or e.spell~="Death" then values.spell=spellLink(e.spellID,e.spell) end
+   values.extra=spellLink(e.extraSpellID,e.extra)
+  end
+  line=c.format:gsub("{([%a]+)}",function(key)
+   if key=="message" then return combatSentence(e,amount,interactive) end
+   return values[key] or ""
+  end):gsub(" +$","")
  end
- local line=c.format:gsub("{([%a]+)}",function(key) return values[key] or "" end)
  if c.timestamp then line="["..clock.."] "..line end
  local color=c.colorMode=="custom" and c.color or c.colorMode=="school" and (schoolColors[e.school] or c.color) or c.colors[e.family] or c.color
  return line,tonumber(color:sub(1,2),16)/255,tonumber(color:sub(3,4),16)/255,tonumber(color:sub(5,6),16)/255
@@ -240,7 +411,10 @@ function CS:HandleEvolutionCombatHyperlink(owner,link,text,button)
   end
   if not name and spellID then
    local label=F.Plain(text)
-   if label~=link and linkableName(label) then name="|cff71d5ff|Hspell:"..spellID.."|h["..label.."]|h|r" end
+   if label~=link and plain(label,162) and label~="" then
+    if label:sub(1,1)~="[" or label:sub(-1)~="]" then label="["..label.."]" end
+    name="|cff71d5ff|Hspell:"..spellID.."|h"..label.."|h|r"
+   end
   end
   if name then self:InsertChatLinkText(name) end
   return true
@@ -450,7 +624,7 @@ CS:RegisterEvolutionRows(function(self,page)
   control("Amount display & filter","select","amountMode","Formatting","Effective subtracts overkill/overhealing using the original-client payload.",choices({"effective","raw"})),
   control("Color policy","select","colorMode","Colors","Type colors are independently editable; school uses original school bits.",choices({"type","school","custom"})),
   control("Custom / fallback color","color","color","Colors","Applies to this profile only."),
-  control("Line format","text","format","Formatting","Tokens: {time} {source} {target} {spell} {event} {amount} {result} {school} {extra}. Plain data only."),
+  control("Line format","text","format","Formatting","Use {message} for full combat sentences. Custom tokens: {time} {source} {target} {spell} {event} {amount} {result} {school} {extra}."),
   control("Timestamp prefix","toggle","timestamp","Formatting","Use this event's original timestamp with local clock formatting."),
   control("Pane line limit","number","maxLines","Settings","Visible line limit for this profile. Combat tabs have a separate retained-event limit; independent profile panes use the shared raw ring.",nil,50,2000),
   {kind="info",label="Combat status",section="Preview",desc=self:GetEvolutionCombatSummary()},
@@ -503,7 +677,7 @@ end,"/cs combat tab [name]\n/cs combat preset self|everything|tome|kills\n/cs co
 local tabPresets={self="Self",everything="Everything",tome="What happened to me?",kills="Kills",custom="Custom profile"}
 local tabPresetProfiles={}
 for _,key in ipairs({"self","everything","tome","kills"}) do
- local p=F.Copy(profile);p.name=tabPresets[key];p.timestamp=true
+ local p=F.Copy(profile);p.name=tabPresets[key];p.timestamp=true;p.format="{message}"
  if key=="self" then p.doneBy="self,pet";p.doneTo="self,pet";p.relation="either"
  elseif key=="tome" then p.doneTo="self,pet";p.relation="both"
  elseif key=="kills" then p.events="death" end
@@ -723,7 +897,7 @@ function CS:DuplicateForgeTab(id,...)
  return new,why
 end
 
-local archiveFields={timestamp="number",event="string",family="string",sourceGUID="string",targetGUID="string",source="string",target="string",sourceKind="string",targetKind="string",school="number",spell="string",spellID="number",extraSpellID="number",amount="number",rawAmount="number",extra="string",critical="boolean",overkill="number",overheal="number",absorbed="number",resisted="number",blocked="number",failed="boolean",miss="string",result="string"}
+local archiveFields={timestamp="number",event="string",family="string",sourceGUID="string",targetGUID="string",source="string",target="string",sourceKind="string",targetKind="string",school="number",spell="string",spellID="number",extraSpellID="number",amount="number",rawAmount="number",amountMissing="boolean",extra="string",extraAmount="number",auraType="string",critical="boolean",overkill="number",overheal="number",absorbed="number",resisted="number",blocked="number",failed="boolean",miss="string",result="string"}
 local function archiveEvent(e)
  if type(e)~="table" or not eventFamilies[e.event] or e.family~=eventFamilies[e.event] or not categories[e.sourceKind] or not categories[e.targetKind] or not number(e.timestamp,0,100000000000) then return end
  local out={}

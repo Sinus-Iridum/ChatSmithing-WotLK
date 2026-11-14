@@ -3,6 +3,10 @@ Maintainer: Sinus_Iridum
 GitHub profile: https://github.com/Sinus-Iridum
 Project page: https://github.com/Sinus-Iridum/ChatSmithing-WotLK
 
+v1.18.011
+- Built-in combat presets now use full sentences with bracketed player, NPC, and spell links.
+- Removed placeholder zeros from casts, aura changes, summons, and deaths. Real zero damage and healing remain visible.
+
 v1.18.010
 - Added clickable spells and unit names to independent combat views.
 - Added temporary filters for a spell or unit in the current combat pane.

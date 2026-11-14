@@ -5,7 +5,7 @@ ChatSmithing = ChatSmithing or {}
 local CS = ChatSmithing
 
 CS.name = "ChatSmithing"
-CS.version = "1.18.010"
+CS.version = "1.18.011"
 CS.build = "WotLK 3.3.5a v" .. CS.version
 CS.initialized = false
 CS.loaded = false

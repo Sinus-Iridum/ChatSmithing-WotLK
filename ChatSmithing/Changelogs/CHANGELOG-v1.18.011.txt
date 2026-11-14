@@ -1,0 +1,5 @@
+ChatSmithing v1.18.011
+
+- Built-in combat presets use the client's full-text wording. Player, NPC, and spell names are bracketed and clickable. The combat view uses ChatSmithing's event colors and filters.
+- Casts without a target, aura changes, summons, and deaths display their action without a placeholder amount. Numeric events still show real zeros, stack counts, and damage or healing amounts.
+- Custom combat profiles keep their line templates. Use {message} in Line format to use the full sentence in a custom profile.
