@@ -5,9 +5,9 @@
 ## Title: ChatSmithing
 ## Notes: A custom chat workspace for WotLK 3.3.5a with searchable settings, profiles, detailed tabs and routes, floating/tiled panes, writing assistance, Copy Stack, configurable formatting, filters, panels, header shortcuts, native color capture and WIM-aware whispers.
 ## Author: Sinus_Iridum
-## Version: 1.18.009
+## Version: 1.18.010
 ## SavedVariables: ChatSmithingDB
-## X-ChatSmithingBuild: WotLK 3.3.5a v1.18.009
+## X-ChatSmithingBuild: WotLK 3.3.5a v1.18.010
 ## X-WotLK-Safe: true
 ChatSmithing.lua
 Modules\Data.lua

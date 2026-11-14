@@ -3,6 +3,10 @@ Maintainer: Sinus_Iridum
 GitHub profile: https://github.com/Sinus-Iridum
 Project page: https://github.com/Sinus-Iridum/ChatSmithing-WotLK
 
+v1.18.010
+- Added clickable spells and unit names to independent combat views.
+- Added temporary filters for a spell or unit in the current combat pane.
+
 v1.18.009
 - Made player names clickable alongside their class icons.
 - Added exact-message blocking from a sender or the tab menu.

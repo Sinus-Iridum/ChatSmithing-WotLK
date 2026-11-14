@@ -5,7 +5,7 @@ ChatSmithing = ChatSmithing or {}
 local CS = ChatSmithing
 
 CS.name = "ChatSmithing"
-CS.version = "1.18.009"
+CS.version = "1.18.010"
 CS.build = "WotLK 3.3.5a v" .. CS.version
 CS.initialized = false
 CS.loaded = false
@@ -4463,6 +4463,8 @@ function CS:HandleChatHyperlink(link, text, button, owner)
     button = button or "LeftButton"
     owner = owner or (self.mainWindow and self.mainWindow.chat) or DEFAULT_CHAT_FRAME or UIParent
 
+    if self.HandleEvolutionCombatHyperlink and self:HandleEvolutionCombatHyperlink(owner, link, text, button) then return end
+
     if string.match(link, "^csnpc:") then
         if self.HandleNPCDialogueLink then self:HandleNPCDialogueLink(link, owner)
         else self:ForgeStatus("Enable NPC dialogue under Integration & settings > Feature modules, then reload.", false) end
@@ -4607,7 +4609,7 @@ function CS:ShowChatHyperlinkTooltip(owner, link, text)
     owner = self:PrepareChatHyperlinkTooltip(owner)
     if not owner or not GameTooltip or not GameTooltip.SetHyperlink then return end
     -- ChatSmithing's virtual channel/player links use click behavior and do not need noisy hover text.
-    if string.match(link, "^cschan:") or string.match(link, "^csplayer:") or string.match(link, "^player:") or string.match(link, "^csurl:") or string.match(link, "^csnpc:") then return end
+    if string.match(link, "^cschan:") or string.match(link, "^csplayer:") or string.match(link, "^player:") or string.match(link, "^csurl:") or string.match(link, "^csnpc:") or string.match(link, "^cscombatunit:") then return end
     local ok = pcall(function()
         GameTooltip:SetOwner(owner, "ANCHOR_CURSOR")
         GameTooltip:SetHyperlink(link)

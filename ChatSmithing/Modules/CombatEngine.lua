@@ -109,7 +109,7 @@ function CS:ParseEvolutionCombatEvent(timestamp,event,srcGUID,srcName,srcFlags,d
  elseif e.family=="miss" then e.miss=clean(a[offset+1]);e.rawAmount=tonumber(a[offset+2]) or 0;e.amount=e.rawAmount
  elseif e.family=="power" then e.rawAmount=tonumber(a[4]) or 0;e.amount=e.rawAmount;e.extra=clean(a[5] or "")
  elseif e.family=="interrupt" or e.family=="dispel" or event=="SPELL_AURA_BROKEN_SPELL" then
-  e.extra=clean(a[5] or "");if event=="SPELL_DISPEL_FAILED" then e.failed=true end
+  e.extraSpellID=tonumber(a[4]);e.extra=clean(a[5] or "");if event=="SPELL_DISPEL_FAILED" then e.failed=true end
  elseif e.family=="aura" then e.extra=clean(a[4] or "");e.amount=tonumber(a[5]) or 0;e.rawAmount=e.amount
  elseif e.family=="enchant" then e.spell=clean(a[1]);e.extra=clean(a[3] or "")
  elseif e.family=="death" then e.spell=event=="PARTY_KILL" and "Kill" or "Death"
@@ -138,11 +138,34 @@ function CS:EvolutionCombatMatches(c,e)
  if c.spell~="" and not (e.spell:lower():find(c.spell,1,true) or tostring(e.spellID or "")==c.spell) then return false end
  return true
 end
-function CS:FormatEvolutionCombat(c,e)
+local function validSpellID(value)
+ return number(value,1,2147483647) and value%1==0
+end
+local function validUnitGUID(guid)
+ return type(guid)=="string" and #guid==18 and guid:match("^0[xX]%x+$") and guid:find("[1-9a-fA-F]",3)
+end
+local function linkableName(name)
+ return plain(name,160) and name~="" and name~="Unknown"
+end
+local function spellLink(spellID,name)
+ if validSpellID(spellID) and linkableName(name) then return "|Hspell:"..spellID.."|h"..name.."|h" end
+ return name
+end
+local function unitLink(guid,name)
+ if linkableName(name) and validUnitGUID(guid) then return "|Hcscombatunit:"..guid..":"..name.."|h"..name.."|h" end
+ return name
+end
+function CS:FormatEvolutionCombat(c,e,interactive)
  local second=math.floor(e.timestamp)
  if self._combatClockSecond~=second then self._combatClockSecond=second;self._combatClockText=date and date("%H:%M:%S",second) or tostring(second) end
  local clock=self._combatClockText
  local values={time=clock,source=e.source,target=e.target,spell=e.spell,event=e.event,amount=tostring(c.amountMode=="raw" and e.rawAmount or e.amount),result=e.result,school=schoolNames[e.school] or tostring(e.school),extra=e.extra}
+ if interactive then
+  values.source=unitLink(e.sourceGUID,e.source)
+  values.target=unitLink(e.targetGUID,e.target)
+  if e.family~="death" then values.spell=spellLink(e.spellID,e.spell) end
+  values.extra=spellLink(e.extraSpellID,e.extra)
+ end
  local line=c.format:gsub("{([%a]+)}",function(key) return values[key] or "" end)
  if c.timestamp then line="["..clock.."] "..line end
  local color=c.colorMode=="custom" and c.color or c.colorMode=="school" and (schoolColors[e.school] or c.color) or c.colors[e.family] or c.color
@@ -175,6 +198,82 @@ local function selected(self,pane)
  local key=type(cfg.paneProfiles)=="table" and cfg.paneProfiles[pane.cfg and pane.cfg.id or "main"]
  local p=type(cfg.profiles)=="table" and cfg.profiles[key]
  return key,type(p)=="table" and p or nil,cfg
+end
+local function linkFilter(self,pane,key,tabId)
+ local filter=pane._csCombatLinkFilter
+ if filter and filter.profile==self.db and filter.key==key and filter.tab==tabId then return filter end
+end
+local function matchesLinkFilter(filter,event)
+ if not filter then return true end
+ if filter.spellID then return event.spellID==filter.spellID or event.extraSpellID==filter.spellID end
+ return (filter.direction~="target" and event.sourceGUID==filter.guid)
+     or (filter.direction~="source" and event.targetGUID==filter.guid)
+end
+local function paneFrame(self,pane)
+ return pane.cfg and pane.cfg.id=="main" and self.mainWindow or pane
+end
+local function setLinkFilter(self,pane,filter)
+ self:HideChatHyperlinkTooltip("combat-filter")
+ pane._csCombatLinkFilter=filter
+ pane.pending=0
+ self:RenderEvolutionCombatPane(pane)
+ chat(pane):ScrollToBottom()
+ if pane.bottom then pane.bottom.text:SetText("End") end
+ self:LayoutCombatTabBar(paneFrame(self,pane))
+end
+function CS:HandleEvolutionCombatHyperlink(owner,link,text,button)
+ local guid,name=link:match("^cscombatunit:([^:]+):(.+)$")
+ local spellID
+ if not guid then
+  spellID=tonumber(link:match("^spell:(%d+)$"))
+  if not validSpellID(spellID) then return end
+ elseif not validUnitGUID(guid) or not linkableName(name) then return true end
+
+ local pane=self.evolutionCombat and self.evolutionCombat.views[owner._csViewId or "main"]
+ if not pane or chat(pane)~=owner then return guid~=nil end
+ local key,p,_,tabId=selected(self,pane)
+ if not p then return guid~=nil end
+ if IsModifiedClick and IsModifiedClick("CHATLINK") then
+  if spellID and GetSpellLink then
+   local ok,spell=pcall(GetSpellLink,spellID)
+   if ok and type(spell)=="string" and spell~="" then name=spell end
+  end
+  if not name and spellID then
+   local label=F.Plain(text)
+   if label~=link and linkableName(label) then name="|cff71d5ff|Hspell:"..spellID.."|h["..label.."]|h|r" end
+  end
+  if name then self:InsertChatLinkText(name) end
+  return true
+ end
+ if spellID and button~="RightButton" then return end
+ if button~="LeftButton" and button~="RightButton" then return true end
+ self:HideChatHyperlinkTooltip("combat-link-menu")
+ self:DismissTransientMenus()
+ local anchor=self.combatLinkMenuAnchor
+ if not anchor then
+  anchor=CreateFrame("Frame",nil,UIParent);anchor:SetWidth(1);anchor:SetHeight(1)
+  self.combatLinkMenuAnchor=anchor
+ end
+ local x,y=GetCursorPosition();local scale=UIParent:GetEffectiveScale()
+ anchor:ClearAllPoints();anchor:SetPoint("BOTTOMLEFT",UIParent,"BOTTOMLEFT",x/scale,y/scale)
+ local options
+ if spellID then
+  options={{label="Show only this spell",value="spell"}}
+ else
+  options={{label="Show events involving "..name,value="either"},
+           {label="Show events by "..name,value="source"},
+           {label="Show events to "..name,value="target"}}
+ end
+ if linkFilter(self,pane,key,tabId) then options[#options+1]={label="Clear combat filter",value="clear"} end
+ local profile=self.db
+ self:ForgeDropdown(anchor,options,nil,function(value)
+  local currentKey,currentProfile,_,currentTab=selected(self,pane)
+  if self.db~=profile or not currentProfile or currentKey~=key or currentTab~=tabId or not shown(pane) then return end
+  local filter
+  if value~="clear" then filter={profile=profile,key=key,tab=tabId,guid=guid,spellID=spellID,direction=value} end
+  setLinkFilter(self,pane,filter)
+ end)
+ return true
 end
 function CS:IsEvolutionCombatPane(paneId)
  if self:GetCombatTabForPane(paneId) then return true end
@@ -215,8 +314,8 @@ function CS:CaptureEvolutionCombatEvent(...)
  self:StoreCombatTabEvent(e)
  for _,pane in pairs(s.views) do
   local key,p,_,tabId=selected(self,pane);local output=chat(pane)
-  if p and matched[key] and output and shown(pane) then
-   local c=s.compiled[key];local text,r,g,b=self:FormatEvolutionCombat(c,e)
+  if p and matched[key] and output and shown(pane) and matchesLinkFilter(linkFilter(self,pane,key,tabId),e) then
+   local c=s.compiled[key];local text,r,g,b=self:FormatEvolutionCombat(c,e,true)
    local query = combatTabQuery(self, pane, tabId)
    if query=="" or F.Lower(F.Plain(text)):find(query,1,true) then
     local offset=output.GetCurrentScroll and output:GetCurrentScroll() or 0;output:AddMessage(text,r,g,b)
@@ -245,12 +344,16 @@ function CS:RenderEvolutionCombatPane(pane,incoming)
  output._csViewId=paneId
  self:ApplyForgeFont(output,pane.cfg and pane.cfg.fontSize and pane.cfg.fontSize>0 and pane.cfg.fontSize or nil)
  output:SetMaxLines(p.maxLines);output:Clear()
+ local filter=linkFilter(self,pane,key,tabId)
  if tabId then
   local query = combatTabQuery(self, pane, tabId)
   for _,record in ipairs(self.messages[tabId] or {}) do
-   if self:IsForgeRecordVisible(tabId,record) and (query=="" or F.Lower(F.Plain(self:GetRenderableLine(record,tabId))):find(query,1,true)) then output:AddMessage(self:FormatEvolutionCombat(c,record.combatEvent)) end
+   if self:IsForgeRecordVisible(tabId,record) and matchesLinkFilter(filter,record.combatEvent) then
+    local text,r,g,b=self:FormatEvolutionCombat(c,record.combatEvent,true)
+    if query=="" or F.Lower(F.Plain(text)):find(query,1,true) then output:AddMessage(text,r,g,b) end
+   end
   end
- else for i=1,s.count do local e=s.records[(s.head+i-2)%cfg.capacity+1];if e and self:EvolutionCombatMatches(c,e) then output:AddMessage(self:FormatEvolutionCombat(c,e)) end end end
+ else for i=1,s.count do local e=s.records[(s.head+i-2)%cfg.capacity+1];if e and matchesLinkFilter(filter,e) and self:EvolutionCombatMatches(c,e) then output:AddMessage(self:FormatEvolutionCombat(c,e,true)) end end end
  self:RenderCombatDiagnosticLines(output,tabId or pane.cfg and pane.cfg.tab or self.frameDB.activeTab)
  if offset>0 and output.SetScrollOffset then output:SetScrollOffset(offset) elseif output.ScrollToBottom then output:ScrollToBottom() end
  pane._csCombatSerial=s.serial;pane._csCombatGeneration=s.generation
@@ -273,10 +376,11 @@ function CS:SetPaneCombatProfile(paneId,profileId)
  cfg.paneProfiles[paneId]=profileId
  local s=state(self);local pane=s.views[paneId]
  if pane then
-  pane.pending=0
+  pane.pending=0;pane._csCombatLinkFilter=nil
   if profileId then self:RenderEvolutionCombatPane(pane)
   elseif paneId=="main" and self.RefreshMessages then self:RefreshMessages()
   elseif self.RefreshForgePane then self:RefreshForgePane(pane) end
+  self:LayoutCombatTabBar(paneFrame(self,pane))
  end
  self:UpdateEvolutionCombatCollector();return true
 end
@@ -350,6 +454,7 @@ CS:RegisterEvolutionRows(function(self,page)
   control("Timestamp prefix","toggle","timestamp","Formatting","Use this event's original timestamp with local clock formatting."),
   control("Pane line limit","number","maxLines","Settings","Visible line limit for this profile. Combat tabs have a separate retained-event limit; independent profile panes use the shared raw ring.",nil,50,2000),
   {kind="info",label="Combat status",section="Preview",desc=self:GetEvolutionCombatSummary()},
+  {kind="info",label="Combat links",section="Preview",desc="Click a spell for details. Click a player or NPC name, or right-click a spell, to filter that view. Shift-click inserts the spell link or name into the active chat input."},
   {kind="info",label="Sample line",section="Preview",desc=self:FormatEvolutionCombat(self:CompileEvolutionCombatProfile(p),{timestamp=0,source="Player",target="Target",spell="Fireball",event="SPELL_DAMAGE",amount=900,rawAmount=1000,result="Critical",school=4,extra="",family="damage"})},
   {kind="action",label="Clear session combat",section="Settings",run=function() CS:ClearEvolutionCombat() end},
   {kind="action",label="Reset selected combat profile",section="Settings",run=function() local name=p.name;cfg.profiles[cfg.selected]=F.Copy(profile);cfg.profiles[cfg.selected].name=name;apply(CS);CS:RefreshControlCenter() end},
@@ -446,6 +551,9 @@ function CS:SetCombatTabPreset(tabId,preset,custom)
  local cfg=settings(self);custom=custom or cfg.selected
  if preset=="custom" and not cfg.profiles[custom] then return nil,"Choose an existing custom combat profile." end
  cfg.tabProfiles[tabId]={preset=preset,profile=custom or "all"}
+ for _,pane in pairs(state(self).views) do
+  if pane._csCombatLinkFilter and pane._csCombatLinkFilter.tab==tabId then pane._csCombatLinkFilter=nil end
+ end
  self.unread[tabId]=0;if self.watchUnread then self.watchUnread[tabId]=0 end
  self:RefreshMessages();for _,pane in pairs(self.forgePanes or {}) do if pane:IsShown() and pane.cfg.tab==tabId then self:RefreshForgePane(pane) end end
  self:RefreshTabs();self:UpdateCombatTabBars();return true
@@ -494,8 +602,33 @@ function CS:LayoutCombatTabBar(frame)
  if not frame or not frame.chat then return end
  local id=frame==self.mainWindow and self.frameDB.activeTab or frame.cfg and frame.cfg.tab
  local active=self:IsCombatTab(id)
+ local pane=frame==self.mainWindow and self.evolutionMainCombatView or frame
+ local filter=pane._csCombatLinkFilter
+ if filter then
+  local key,p,_,tabId=selected(self,pane)
+  filter=p and linkFilter(self,pane,key,tabId)
+  pane._csCombatLinkFilter=filter or nil
+ end
+ local clear=frame.clearCombatLinkFilter
+ if filter and not clear then
+  clear=self:CreateButton(frame,"Clear filter",90,21);frame.clearCombatLinkFilter=clear
+  clear:SetFrameLevel(frame.chat:GetFrameLevel()+2)
+  clear:SetScript("OnClick",function() setLinkFilter(CS,pane,nil) end)
+  self:SetSimpleTooltip(clear,"Clear combat filter","Show all retained events matching the selected combat preset or profile.")
+ end
+ local width=frame.chat:GetWidth()
+ local reserved=0
+ if filter then
+  local clearWidth=math.min(90,width/2)
+  clear:SetWidth(clearWidth);clear.text:SetText(clearWidth>=80 and "Clear filter" or "Clear");clear:Show()
+  reserved=clearWidth+6
+ elseif clear then clear:Hide() end
  local bar=frame.combatTabBar
- if not active then if bar then bar:Hide() end;return end
+ if not active then
+  if bar then bar:Hide() end
+  if filter then clear:ClearAllPoints();clear:SetPoint("TOPRIGHT",frame.chat,"TOPRIGHT",0,0) end
+  return
+ end
  if not bar then
   bar=CreateFrame("Frame",nil,frame);frame.combatTabBar=bar;bar:SetHeight(23);bar.buttons={}
   for _,preset in ipairs({"self","everything","tome","kills"}) do
@@ -511,13 +644,15 @@ function CS:LayoutCombatTabBar(frame)
   end)
  end
  bar.tabId=id;bar:ClearAllPoints();bar:SetPoint("BOTTOMLEFT",frame.chat,"TOPLEFT",0,3);bar:SetPoint("BOTTOMRIGHT",frame.chat,"TOPRIGHT",0,3)
- local width=math.max(100,frame.chat:GetWidth());local cfg=settings(self);local spec=cfg.tabProfiles[id] or {preset="everything"};local long=width>=420
+ if filter then clear:ClearAllPoints();clear:SetPoint("TOPRIGHT",bar,"TOPRIGHT",0,0) end
+ width=math.max(1,width-reserved);local cfg=settings(self);local spec=cfg.tabProfiles[id] or {preset="everything"};local long=width>=420
  local widths={self=44,everything=78,tome=long and 146 or 55,kills=42};local total=44+78+widths.tome+42+12
  local x=0
  if width>=total+36 then
   for _,key in ipairs({"self","everything","tome","kills"}) do local b=bar.buttons[key];b:ClearAllPoints();b:SetPoint("TOPLEFT",bar,"TOPLEFT",x,0);b:SetWidth(widths[key]);b.text:SetWidth(widths[key]-6);b.text:SetText(key=="tome" and not long and "To me" or tabPresets[key]);self:StyleChromeButton(b,spec.preset==key);b:Show();x=x+widths[key]+4 end
   bar.dropdown:SetWidth(28);bar.dropdown.text:SetText("...")
  else for _,b in pairs(bar.buttons) do b:Hide() end;bar.dropdown:SetWidth(math.min(250,width));bar.dropdown.text:SetText("View: "..(tabPresets[spec.preset] or "Everything"));x=0 end
+ bar.dropdown.text:SetWidth(math.max(1,bar.dropdown:GetWidth()-6))
  bar.dropdown:ClearAllPoints();bar.dropdown:SetPoint("TOPLEFT",bar,"TOPLEFT",x,0);bar:Show()
 end
 function CS:UpdateCombatTabBars()
@@ -588,7 +723,7 @@ function CS:DuplicateForgeTab(id,...)
  return new,why
 end
 
-local archiveFields={timestamp="number",event="string",family="string",sourceGUID="string",targetGUID="string",source="string",target="string",sourceKind="string",targetKind="string",school="number",spell="string",spellID="number",amount="number",rawAmount="number",extra="string",critical="boolean",overkill="number",overheal="number",absorbed="number",resisted="number",blocked="number",failed="boolean",miss="string",result="string"}
+local archiveFields={timestamp="number",event="string",family="string",sourceGUID="string",targetGUID="string",source="string",target="string",sourceKind="string",targetKind="string",school="number",spell="string",spellID="number",extraSpellID="number",amount="number",rawAmount="number",extra="string",critical="boolean",overkill="number",overheal="number",absorbed="number",resisted="number",blocked="number",failed="boolean",miss="string",result="string"}
 local function archiveEvent(e)
  if type(e)~="table" or not eventFamilies[e.event] or e.family~=eventFamilies[e.event] or not categories[e.sourceKind] or not categories[e.targetKind] or not number(e.timestamp,0,100000000000) then return end
  local out={}

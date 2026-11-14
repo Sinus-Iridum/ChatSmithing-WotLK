@@ -1,0 +1,5 @@
+ChatSmithing v1.18.010
+
+- Click a combat spell to open its Blizzard details. Shift-click inserts a spell link or a unit name into the active chat input.
+- Click a player or NPC name to filter events by source, target, or either. Right-click a spell to see events involving that spell.
+- Use Clear filter to return to the selected combat preset. These filters apply to the pane where they are opened.
