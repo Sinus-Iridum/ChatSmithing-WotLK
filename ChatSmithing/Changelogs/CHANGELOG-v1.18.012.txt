@@ -1,0 +1,4 @@
+ChatSmithing v1.18.012
+
+- Left-click a player or NPC name in an independent combat view to open Blizzard's unit card and any installed tooltip add-on details.
+- Right-click a unit name to filter events by, to, or involving that unit in the current pane. Shift-click inserts the name into the active chat input.

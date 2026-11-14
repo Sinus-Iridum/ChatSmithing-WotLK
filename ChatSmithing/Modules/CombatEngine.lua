@@ -419,8 +419,23 @@ function CS:HandleEvolutionCombatHyperlink(owner,link,text,button)
   if name then self:InsertChatLinkText(name) end
   return true
  end
- if spellID and button~="RightButton" then return end
- if button~="LeftButton" and button~="RightButton" then return true end
+ if guid and button=="LeftButton" then
+  self:HideChatHyperlinkTooltip("combat-unit-details")
+  self:DismissTransientMenus()
+  -- The left click uses the native unit card. Right-click filtering stays in this pane.
+  local unit="unit:"..guid..":"..name
+  local label=F.Plain(text)
+  if label==link or label=="" then label=name end
+  local origin=self:GetForgeCombatSource() or DEFAULT_CHAT_FRAME
+  if SetItemRef and pcall(SetItemRef,unit,"|H"..unit.."|h"..label.."|h",button,origin) then
+   self:RememberLinkDebug("combat-unit-details",unit,label,button)
+  else
+   local message="Unit details are unavailable for "..name.."."
+   if self.AppendDiagnosticLine then self:AppendDiagnosticLine(message,.85,.85,.85) else self:Print(message) end
+  end
+  return true
+ end
+ if button~="RightButton" then return guid~=nil end
  self:HideChatHyperlinkTooltip("combat-link-menu")
  self:DismissTransientMenus()
  local anchor=self.combatLinkMenuAnchor
@@ -628,7 +643,7 @@ CS:RegisterEvolutionRows(function(self,page)
   control("Timestamp prefix","toggle","timestamp","Formatting","Use this event's original timestamp with local clock formatting."),
   control("Pane line limit","number","maxLines","Settings","Visible line limit for this profile. Combat tabs have a separate retained-event limit; independent profile panes use the shared raw ring.",nil,50,2000),
   {kind="info",label="Combat status",section="Preview",desc=self:GetEvolutionCombatSummary()},
-  {kind="info",label="Combat links",section="Preview",desc="Click a spell for details. Click a player or NPC name, or right-click a spell, to filter that view. Shift-click inserts the spell link or name into the active chat input."},
+  {kind="info",label="Combat links",section="Preview",desc="Left-click a spell, player, or NPC for details. Right-click for filters in that view. Shift-click inserts the spell link or name into the active chat input."},
   {kind="info",label="Sample line",section="Preview",desc=self:FormatEvolutionCombat(self:CompileEvolutionCombatProfile(p),{timestamp=0,source="Player",target="Target",spell="Fireball",event="SPELL_DAMAGE",amount=900,rawAmount=1000,result="Critical",school=4,extra="",family="damage"})},
   {kind="action",label="Clear session combat",section="Settings",run=function() CS:ClearEvolutionCombat() end},
   {kind="action",label="Reset selected combat profile",section="Settings",run=function() local name=p.name;cfg.profiles[cfg.selected]=F.Copy(profile);cfg.profiles[cfg.selected].name=name;apply(CS);CS:RefreshControlCenter() end},

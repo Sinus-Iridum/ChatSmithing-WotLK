@@ -3,6 +3,9 @@ Maintainer: Sinus_Iridum
 GitHub profile: https://github.com/Sinus-Iridum
 Project page: https://github.com/Sinus-Iridum/ChatSmithing-WotLK
 
+v1.18.012
+- Left-click a player or NPC in the combat log to open Blizzard's unit details. Right-click opens ChatSmithing's combat filters.
+
 v1.18.011
 - Built-in combat presets now use full sentences with bracketed player, NPC, and spell links.
 - Removed placeholder zeros from casts, aura changes, summons, and deaths. Real zero damage and healing remain visible.
